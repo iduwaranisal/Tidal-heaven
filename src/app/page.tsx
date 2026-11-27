@@ -24,6 +24,8 @@ import {
   ShieldCheck,
   Bath,
   Home,
+  Globe,
+  UserCheck,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -597,7 +599,7 @@ export default function HomePage() {
                 <div className="md:col-span-8 space-y-4">
                   <div>
                     <span className="text-xs uppercase tracking-[0.22em] text-[#9E7334] font-semibold">
-                      Your Host
+                      {PROPERTY_INFO.hostType}
                     </span>
                     <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#0D3B52] mt-1">
                       Hosted by {PROPERTY_INFO.hostName}
@@ -610,12 +612,20 @@ export default function HomePage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-[#0D3B52]">
                     <div className="flex items-center gap-2 bg-[#EFE2CC] px-3.5 py-2.5 rounded-xl border border-[#D6BE99]">
+                      <UserCheck className="w-4 h-4 text-[#9E7334] shrink-0" />
+                      <span>{PROPERTY_INFO.hostType} (not a hotel group)</span>
+                    </div>
+                    <div className="flex items-center gap-2 bg-[#EFE2CC] px-3.5 py-2.5 rounded-xl border border-[#D6BE99]">
+                      <Globe className="w-4 h-4 text-[#9E7334] shrink-0" />
+                      <span>Speaks {PROPERTY_INFO.hostLanguages}</span>
+                    </div>
+                    <div className="flex items-center gap-2 bg-[#EFE2CC] px-3.5 py-2.5 rounded-xl border border-[#D6BE99]">
                       <ShieldCheck className="w-4 h-4 text-[#9E7334] shrink-0" />
-                      <span>Always nearby for easy check in &amp; help</span>
+                      <span>{PROPERTY_INFO.hostBackground}</span>
                     </div>
                     <div className="flex items-center gap-2 bg-[#EFE2CC] px-3.5 py-2.5 rounded-xl border border-[#D6BE99]">
                       <MessageCircle className="w-4 h-4 text-[#9E7334] shrink-0" />
-                      <span>Fast replies on WhatsApp &amp; phone</span>
+                      <span>Full privacy with help right across the road</span>
                     </div>
                   </div>
 

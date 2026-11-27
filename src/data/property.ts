@@ -35,9 +35,12 @@ export const PROPERTY_INFO = {
   address: "Tidal Haven, 2B Peiris Road, Mount Lavinia, Sri Lanka",
   shortAddress: "2B Peiris Road, Mount Lavinia",
   hostName: "Chanaka",
+  hostType: "Private Host",
+  hostLanguages: "English, Sinhalese and Tamil",
+  hostBackground: "Frequent traveler who lived in the USA & Australia",
   hostImage: "/images/host-chanaka.jpg",
   hostBio:
-    "I live in the house right across the street from Tidal Haven. I am always nearby to welcome you, share food tips or help with anything you need.",
+    "Hi there! I'm Chanaka, and I'm excited to welcome you to Tidal Haven in Mount Lavinia. Having lived in both the USA and Australia, I know what makes a stay feel easy and truly like home. I live right across the street, giving you full privacy to relax while knowing I'm just steps away for local beach tips, food spots or a quick fix.",
   phones: [
     { display: "077 944 9555", raw: "94779449555", tel: "+94779449555" },
     { display: "077 369 9555", raw: "94773699555", tel: "+94773699555" },
