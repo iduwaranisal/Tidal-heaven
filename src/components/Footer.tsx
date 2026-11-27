@@ -10,17 +10,17 @@ export default function Footer() {
         {/* Brand */}
         <div className="space-y-3">
           <div className="flex items-center gap-3">
-            <div className="relative w-11 h-11 rounded-full overflow-hidden border border-[#DFC89F]/50 bg-[#FAF8F4] shrink-0">
+            <div className="relative w-11 h-11 rounded-full overflow-hidden border border-[#DFC89F]/50 bg-[#FBF7F0] shrink-0">
               <Image
                 src="/images/logo.jpeg"
-                alt="Tidal Heaven"
+                alt="Tidal Haven"
                 fill
                 className="object-cover"
               />
             </div>
             <div>
               <h3 className="font-serif-display text-2xl font-semibold text-white leading-none">
-                Tidal Heaven
+                Tidal Haven
               </h3>
               <p className="text-[11px] text-[#DFC89F] tracking-wider uppercase mt-1">
                 {PROPERTY_INFO.tagline}
@@ -28,7 +28,7 @@ export default function Footer() {
             </div>
           </div>
           <p className="text-sm text-white/75 leading-relaxed">
-            A clean, peaceful coastal apartment in Mount Lavinia, 3 minutes from
+            A warm, peaceful coastal apartment in Mount Lavinia, 3 minutes from
             the beach and steps from Galle Road.
           </p>
         </div>
@@ -121,20 +121,20 @@ export default function Footer() {
           </div>
           <a
             href={`https://wa.me/${PROPERTY_INFO.phones[0].raw}?text=${encodeURIComponent(
-              "Hello Chanaka! I would like to ask about staying at Tidal Heaven in Mount Lavinia."
+              "Hello Chanaka! I would like to ask about staying at Tidal Haven in Mount Lavinia."
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-2 px-4 py-2.5 rounded-xl bg-[#156173] hover:bg-[#1b798f] text-white text-sm font-medium transition-colors"
+            className="inline-flex items-center gap-2 mt-2 px-4 py-2.5 rounded-xl bg-[#B69156] hover:bg-[#a37f46] text-white text-sm font-medium transition-colors"
           >
-            <MessageCircle className="w-4 h-4 text-[#DFC89F]" />
+            <MessageCircle className="w-4 h-4 text-[#FFFDF9]" />
             WhatsApp Host
           </a>
         </div>
       </div>
 
       <div className="border-t border-white/10 py-4 px-4 text-center text-xs text-white/60">
-        © 2026 Tidal Heaven, Mount Lavinia. 2B Peiris Road, Mount Lavinia, Sri Lanka.
+        © 2026 Tidal Haven, Mount Lavinia. 2B Peiris Road, Mount Lavinia, Sri Lanka.
       </div>
     </footer>
   );

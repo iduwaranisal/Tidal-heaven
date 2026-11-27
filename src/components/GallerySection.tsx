@@ -20,7 +20,7 @@ export default function GallerySection() {
       : GALLERY_IMAGES.filter((img) => img.category === activeCategory);
 
   return (
-    <section id="gallery" className="py-14 sm:py-20 bg-white">
+    <section id="gallery" className="py-14 sm:py-20 bg-[#FFFDF9]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-xl mx-auto mb-8 sm:mb-10">
           <span className="text-xs uppercase tracking-[0.22em] text-[#B69156] font-semibold">
@@ -29,8 +29,8 @@ export default function GallerySection() {
           <h2 className="font-serif-display text-3xl sm:text-5xl font-semibold text-[#0D3B52] mt-1.5">
             Inside the Apartment
           </h2>
-          <p className="text-[#4B6875] mt-2 text-sm sm:text-base">
-            Take a look at our king bedrooms, work bar, kitchenette, and modern bathroom.
+          <p className="text-[#566970] mt-2 text-sm sm:text-base">
+            Take a look at our Super King bedrooms, Coffee &amp; Bar Corner, kitchenette and 3-zone bathroom.
           </p>
         </div>
 
@@ -44,7 +44,7 @@ export default function GallerySection() {
               className={`shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
                 activeCategory === cat
                   ? "bg-[#0D3B52] text-white shadow-sm"
-                  : "bg-[#FAF8F4] text-[#355563] hover:bg-[#EDF4F6] border border-[#E5DEC9]"
+                  : "bg-[#F5EFE4] text-[#3B5560] hover:bg-[#EFE4D2] border border-[#E6DAC4]"
               }`}
             >
               {cat}
@@ -59,7 +59,7 @@ export default function GallerySection() {
               key={item.src}
               type="button"
               onClick={() => setSelectedImage({ src: item.src, title: item.title })}
-              className="group relative aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden bg-[#EDF4F6] shadow-xs hover:shadow-xl transition-all duration-300 text-left"
+              className="group relative aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden bg-[#F4EBDC] shadow-xs hover:shadow-xl transition-all duration-300 text-left"
             >
               <Image
                 src={item.src}
@@ -117,7 +117,7 @@ export default function GallerySection() {
                 {selectedImage.title}
               </span>
               <span className="text-[11px] text-[#DFC89F] uppercase tracking-wider">
-                Tidal Heaven
+                Tidal Haven
               </span>
             </div>
           </div>

@@ -14,7 +14,7 @@ export default function FaqAccordion() {
         return (
           <div
             key={item.question}
-            className="rounded-2xl border border-[#E5DEC9] bg-white overflow-hidden transition-shadow hover:shadow-md"
+            className="rounded-2xl border border-[#E6DAC4] bg-[#FFFDF9] overflow-hidden transition-shadow hover:shadow-md"
           >
             <button
               type="button"
@@ -31,7 +31,7 @@ export default function FaqAccordion() {
               />
             </button>
             {isOpen && (
-              <div className="px-6 pb-5 text-sm sm:text-base text-[#4B6875] leading-relaxed border-t border-[#F3EFE6] pt-4">
+              <div className="px-6 pb-5 text-sm sm:text-base text-[#566970] leading-relaxed border-t border-[#F3E9D8] pt-4">
                 {item.answer}
               </div>
             )}

@@ -18,20 +18,20 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#FAF8F4]/95 backdrop-blur-md border-b border-[#E5DEC9]">
+    <header className="sticky top-0 z-50 bg-[#FBF7F0]/95 backdrop-blur-md border-b border-[#E6DAC4]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group">
-          <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border border-[#B69156]/40 shadow-sm bg-[#F5F0E6] shrink-0">
+          <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border border-[#B69156]/50 shadow-sm bg-[#F5EFE4] shrink-0">
             <Image
               src="/images/logo.jpeg"
-              alt="Tidal Heaven Mount Lavinia Logo"
+              alt="Tidal Haven Mount Lavinia Logo"
               fill
               className="object-cover group-hover:scale-105 transition-transform duration-300"
             />
           </div>
           <div>
             <span className="font-serif-display text-xl sm:text-2xl font-semibold tracking-wide text-[#0D3B52] block leading-none">
-              Tidal Heaven
+              Tidal Haven
             </span>
             <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#B69156] font-medium">
               Mount Lavinia
@@ -64,7 +64,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2.5 rounded-xl text-[#0D3B52] hover:bg-[#EDF4F6] active:scale-95 transition-all"
+            className="lg:hidden p-2.5 rounded-xl text-[#0D3B52] hover:bg-[#F4EBDC] active:scale-95 transition-all"
             aria-label="Toggle navigation menu"
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -74,13 +74,13 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#FAF8F4] border-b border-[#E5DEC9] px-5 py-5 space-y-1.5 shadow-lg">
+        <div className="lg:hidden bg-[#FBF7F0] border-b border-[#E6DAC4] px-5 py-5 space-y-1.5 shadow-lg">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="block py-2.5 px-3 rounded-xl text-base font-medium text-[#0D3B52] hover:bg-[#EDF4F6] transition-colors"
+              className="block py-2.5 px-3 rounded-xl text-base font-medium text-[#0D3B52] hover:bg-[#F4EBDC] transition-colors"
             >
               {item.label}
             </Link>

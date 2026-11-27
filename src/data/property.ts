@@ -1,6 +1,8 @@
 export interface RoomOption {
   id: string;
   name: string;
+  priceUsd: number;
+  accessLabel: string;
   tagline: string;
   beds: string[];
   maxGuests: number;
@@ -18,6 +20,7 @@ export interface DestinationItem {
   category: string;
   description: string;
   image: string;
+  highlights?: string[];
 }
 
 export interface FaqItem {
@@ -26,12 +29,15 @@ export interface FaqItem {
 }
 
 export const PROPERTY_INFO = {
-  name: "Tidal Heaven",
+  name: "Tidal Haven",
   subtitle: "Mount Lavinia, Sri Lanka",
-  tagline: "Where cosy meets the coast",
-  address: "Tidal Heaven, 2B Peiris Road, Mount Lavinia, Sri Lanka",
+  tagline: "Where Cozy Meets the Coast",
+  address: "Tidal Haven, 2B Peiris Road, Mount Lavinia, Sri Lanka",
   shortAddress: "2B Peiris Road, Mount Lavinia",
   hostName: "Chanaka",
+  hostImage: "/images/host-chanaka.jpg",
+  hostBio:
+    "I live in the house directly opposite Tidal Haven, so I am always right across the street to welcome you, share local dining tips or help with anything you need during your stay.",
   phones: [
     { display: "077 944 9555", raw: "94779449555", tel: "+94779449555" },
     { display: "077 369 9555", raw: "94773699555", tel: "+94773699555" },
@@ -39,47 +45,81 @@ export const PROPERTY_INFO = {
   wifiName: "SLT fiber 5G",
   checkOutTime: "Strictly by 10:00 AM",
   googleMapsEmbedUrl:
-    "https://www.google.com/maps?q=2B+Peiris+Road,+Mount+Lavinia,+Sri+Lanka&output=embed",
+    "https://maps.google.com/maps?q=Tidal+Heaven+%40+Mount+Lavinia,+2B+Peiris+Rd,+Mount+Lavinia&t=&z=17&ie=UTF8&iwloc=&output=embed",
   googleMapsLink:
-    "https://www.google.com/maps/search/?api=1&query=2B+Peiris+Road+Mount+Lavinia+Sri+Lanka",
+    "https://www.google.com/maps/place/Tidal+Heaven+@+Mount+Lavinia,+2B+Peiris+Rd,+Dehiwala-Mount+Lavinia+10370/data=!4m2!3m1!1s0x3ae25be6b0ee4731:0x6fe69bdfe144505a",
 };
+
+export const SHARED_BATHROOM_NOTE =
+  "For individual room bookings, the shared bathroom is thoughtfully designed with 3 separate zones (Shower, Vanity Area and Toilet) with independent access — allowing up to three guests to use them simultaneously without any interruption.";
 
 export const ROOMS: RoomOption[] = [
   {
-    id: "two-bedroom-apartment",
-    name: "Two Bedroom Apartment",
-    tagline: "Private two bedroom apartment for families and friends",
-    beds: ["1 King Bed", "1 King Bed"],
+    id: "two-bedroom-full-apartment",
+    name: "2 Bedroom Full Apartment",
+    priceUsd: 50,
+    accessLabel: "Exclusive Full Access",
+    tagline: "Private full apartment for families and friends",
+    beds: ['2 Super King Beds (6 × 6.5 ft / 72" × 78")'],
     maxGuests: 4,
-    sizeNote: "2 Bedrooms • Lounge & Desk • Kitchenette",
+    sizeNote: "Full Apartment • Exclusive Access • 2 Bedrooms • Lounge & Kitchen",
     description:
-      "A bright, private apartment for up to 4 guests. Includes two comfortable king bedrooms, air conditioning, a work bar with international sockets, a clean kitchenette, and a modern hot water shower.",
-    image: "/images/bedroom-1-main.jpeg",
+      "Enjoy exclusive, private access to the entire apartment for up to 4 guests. Features two Super King bedrooms, air conditioning, a lounge and sitting area, a dedicated workspace with international sockets, a clean kitchen and a 3-zone hot water bathroom.",
+    image: "/images/lounge-workspace.jpeg",
     gallery: [
+      "/images/lounge-workspace.jpeg",
       "/images/bedroom-1-main.jpeg",
       "/images/bedroom-2-main.jpeg",
-      "/images/lounge-workspace.jpeg",
       "/images/kitchenette-window.jpeg",
       "/images/bathroom-shower.jpeg",
     ],
     highlights: [
-      "2 King Beds (up to 4 guests)",
+      '2 Super King Beds (6 × 6.5 ft / 72" × 78")',
+      "Exclusive use of all facilities (up to 4 guests)",
       "Air conditioning in both rooms",
-      "SLT Fiber 5G & workspace bar",
-      "Monitor connection on request",
-      "Kitchenette with fridge & kettle",
+      "SLT Fiber 5G & dedicated workspace",
+      "Private lounge, sitting area & kitchen",
       "Free on-site parking",
     ],
   },
   {
-    id: "superior-king-room",
-    name: "Superior King Room",
-    tagline: "Quiet king room for couples and solo travelers",
-    beds: ["1 King Bed"],
+    id: "superior-king-room-1",
+    name: "Superior King Room 1",
+    priceUsd: 30,
+    accessLabel: "Shared Facilities",
+    tagline: "Spacious Super King suite for couples and solo travelers",
+    beds: ['1 Super King Bed (6 × 6.5 ft / 72" × 78")'],
     maxGuests: 2,
-    sizeNote: "1 King Bed • Vanity & Wardrobe • Private Comfort",
+    sizeNote: "Super King Bed • Shared Lounge, Kitchen, Workspace & Bathroom",
     description:
-      "A peaceful king room made for up to 2 guests. Comes with a soft king bed, light tropical sheets, air conditioning, ceiling fan, dressing mirror, and fast SLT Fiber 5G Wi-Fi.",
+      "A peaceful, cozy bedroom made for up to 2 guests with a plush Super King Bed, light tropical sheets, air conditioning, ceiling fan and wardrobe. Includes shared access to the dedicated workspace, kitchen, lounge, sitting area and 3-zone bathroom.",
+    image: "/images/bedroom-1-main.jpeg",
+    gallery: [
+      "/images/bedroom-1-main.jpeg",
+      "/images/bedroom-1-wide.jpeg",
+      "/images/vanity-1.jpeg",
+      "/images/bathroom-vanity.jpeg",
+    ],
+    highlights: [
+      '1 Super King Bed (6 × 6.5 ft / 72" × 78")',
+      "Shared Dedicated Workspace & SLT Fiber 5G",
+      "Shared Kitchen, Lounge & Sitting Area",
+      "Shared 3-zone bathroom (Shower, Vanity & Toilet)",
+      "Air conditioning & ceiling fan",
+      "3 minutes to Mount Lavinia Beach",
+    ],
+  },
+  {
+    id: "superior-king-room-2",
+    name: "Superior King Room 2",
+    priceUsd: 30,
+    accessLabel: "Shared Facilities",
+    tagline: "Bright Super King suite with warm coastal comfort",
+    beds: ['1 Super King Bed (6 × 6.5 ft / 72" × 78")'],
+    maxGuests: 2,
+    sizeNote: "Super King Bed • Shared Lounge, Kitchen, Workspace & Bathroom",
+    description:
+      "A restful suite for up to 2 guests featuring a comfortable Super King Bed, light tropical sheets, air conditioning, ceiling fan, vanity mirror and wardrobe. Includes shared access to the dedicated workspace, kitchen, lounge, sitting area and 3-zone bathroom.",
     image: "/images/bedroom-2-main.jpeg",
     gallery: [
       "/images/bedroom-2-main.jpeg",
@@ -88,11 +128,11 @@ export const ROOMS: RoomOption[] = [
       "/images/bathroom-vanity.jpeg",
     ],
     highlights: [
-      "1 King Bed (up to 2 guests)",
+      '1 Super King Bed (6 × 6.5 ft / 72" × 78")',
+      "Shared Dedicated Workspace & SLT Fiber 5G",
+      "Shared Kitchen, Lounge & Sitting Area",
+      "Shared 3-zone bathroom (Shower, Vanity & Toilet)",
       "Air conditioning & ceiling fan",
-      "SLT Fiber 5G Wi-Fi",
-      "Modern bathroom with hot water",
-      "Vanity mirror & wardrobe",
       "3 minutes to Mount Lavinia Beach",
     ],
   },
@@ -101,12 +141,12 @@ export const ROOMS: RoomOption[] = [
 export const GALLERY_IMAGES = [
   {
     src: "/images/bedroom-1-wide.jpeg",
-    title: "Master King Bedroom",
+    title: "Superior King Room 1",
     category: "Bedrooms",
   },
   {
     src: "/images/bedroom-2-main.jpeg",
-    title: "Superior King Room",
+    title: "Superior King Room 2",
     category: "Bedrooms",
   },
   {
@@ -131,12 +171,17 @@ export const GALLERY_IMAGES = [
   },
   {
     src: "/images/bathroom-shower.jpeg",
-    title: "Rain Shower",
+    title: "Rain Shower Zone",
     category: "Bathroom",
   },
   {
     src: "/images/bathroom-vanity.jpeg",
-    title: "Bathroom Vanity",
+    title: "Separate Vanity Area",
+    category: "Bathroom",
+  },
+  {
+    src: "/images/bathroom-wc.jpeg",
+    title: "Separate Commode & LED Niche",
     category: "Bathroom",
   },
   {
@@ -146,11 +191,11 @@ export const GALLERY_IMAGES = [
   },
   {
     src: "/images/balcony-nook.jpeg",
-    title: "Coffee Corner",
+    title: "Coffee & Bar Corner",
     category: "Living",
   },
   {
-    src: "/images/hallway-arch.jpeg",
+    src: "/images/led-mirror-hall.jpeg",
     title: "Hallway",
     category: "Exterior",
   },
@@ -163,28 +208,28 @@ export const GALLERY_IMAGES = [
 
 export const STEP_OUT_CONVENIENCES = [
   {
-    title: "Groceries Next Door",
-    distance: "Within 50m",
+    title: "Groceries",
+    distance: "Next Door",
     description:
-      "Family Super Supermarket is right next door for fresh fruit, snacks, and daily items.",
+      "Family Super Supermarket is right next door for fresh fruit, snacks and daily essentials.",
   },
   {
     title: "Coffee & Meals",
-    distance: "Within 50m",
+    distance: "Next Door",
     description:
-      "Family Baker and Casserole Restaurant are next door for morning coffee, pastries, lunch, or dinner.",
+      "Family Baker and Casserole Restaurant are next door for morning coffee, pastries, lunch or dinner.",
   },
   {
     title: "Easy Transport",
     distance: "10m to Galle Road",
     description:
-      "Main Galle Road is steps away for TukTuks, buses, Uber, and PickMe rides.",
+      "Main Galle Road is steps away for TukTuks, buses, Uber and PickMe rides.",
   },
   {
     title: "Banks & Supermarkets",
-    distance: "200m to 1 km",
+    distance: "50 meters to 1 km",
     description:
-      "Commercial Bank, NTB, and DFCC ATMs, plus Cargills, Keells, Glomark, Barista, and Burger King nearby.",
+      "Commercial Bank, NTB and DFCC ATMs are right across the road, plus Cargills, Keells, Glomark, Barista and Burger King nearby.",
   },
 ];
 
@@ -195,7 +240,7 @@ export const TOURISM_DESTINATIONS: DestinationItem[] = [
     distance: "3 min walk (300m)",
     category: "Beach & Sunset",
     description:
-      "Walk down Beach Road for golden sand, calm waves, and sunset drinks by the ocean.",
+      "Walk down Beach Road for golden sand, calm waves and sunset drinks by the ocean.",
     image: "/images/destinations/mount-lavinia-beach.jpg",
   },
   {
@@ -245,6 +290,30 @@ export const TOURISM_DESTINATIONS: DestinationItem[] = [
   },
 ];
 
+export const ALL_DESTINATIONS: DestinationItem[] = [
+  ...TOURISM_DESTINATIONS,
+  {
+    id: "bellanwila-rajamaha-viharaya",
+    name: "Bellanwila Rajamaha Viharaya",
+    distance: "10–15 min TukTuk ride",
+    category: "Culture & Heritage",
+    description:
+      "One of Sri Lanka's most revered Buddhist temples, renowned for its sacred Bodhi tree, serene murals and vibrant annual Esala Perahera.",
+    image: "/images/destinations/bellanwila-wetland.jpg",
+    highlights: ["Sacred Bodhi Tree", "Peaceful Temple Grounds", "Cultural Murals"],
+  },
+  {
+    id: "nedimala-sri-pushparama",
+    name: "Galle Face Green & Colombo Fort",
+    distance: "20–25 min by train or car",
+    category: "City & Oceanfront",
+    description:
+      "Take the scenic coastal train or a quick ride north to experience Colombo's iconic oceanfront promenade, street food and colonial architecture.",
+    image: "/images/destinations/coastal-train.jpg",
+    highlights: ["Sunset Promenade", "Street Food", "Historic Architecture"],
+  },
+];
+
 export const GUEST_TESTIMONIALS = [
   {
     quote:
@@ -254,13 +323,13 @@ export const GUEST_TESTIMONIALS = [
   },
   {
     quote:
-      "Having a bakery, supermarket, and Galle Road right outside made our stay super easy. Chanaka was always helpful on WhatsApp.",
+      "Having a bakery, supermarket and Galle Road right outside made our stay super easy. Chanaka lives right across the street and was always helpful on WhatsApp.",
     author: "Rohan Perera",
     origin: "Melbourne, Australia",
   },
   {
     quote:
-      "Comfortable king beds, great hot shower, and sunset dinners on the beach just minutes away.",
+      "Comfortable Super King beds, great hot shower and sunset dinners on the beach just minutes away.",
     author: "Sophie Laurent",
     origin: "France",
   },
@@ -268,14 +337,19 @@ export const GUEST_TESTIMONIALS = [
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
+    question: "How is the shared bathroom arranged when booking a single room?",
+    answer:
+      "When booking Superior King Room 1 or Superior King Room 2 individually, the bathroom is shared, but the Shower, Vanity Area and Toilet are built as 3 separate zones with independent access — so three guests can use them at the same time without waiting.",
+  },
+  {
     question: "How fast is the Wi-Fi and can I work from the apartment?",
     answer:
-      "Yes, we have SLT Fiber 5G Wi-Fi throughout the apartment. There is a dedicated workspace with international power strips under the desk. You can also request a monitor connection, or rent a laptop for an extra fee and security deposit.",
+      "Yes, we have SLT Fiber 5G Wi-Fi throughout the apartment. There is a dedicated workspace with international power strips under the desk. You can also request a monitor connection or rent a laptop for an extra fee and security deposit.",
   },
   {
     question: "Are bath towels and toiletries provided?",
     answer:
-      "We provide a starter set of toiletries when you arrive, though we do not restock mid-stay items like extra toilet paper or toothpaste. Please bring your own bath towels, as bath towels are not provided. Beds have light sheets suited for Sri Lanka's warm weather.",
+      "We provide a starter set of toiletries when you arrive, though we do not restock mid-stay items like extra toilet paper or toothpaste. Please bring your own bath towels, as bath towels are not provided. Super King Beds have light sheets suited for Sri Lanka's warm weather.",
   },
   {
     question: "How do the AC and hot water geyser work?",
@@ -285,7 +359,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What time is check out and how do I return the keys?",
     answer:
-      "Check out is strictly by 10:00 AM. Before leaving, please switch off the monitor, AC units, and lights, drop the keys into the downstairs Key Box, and pull the door shut.",
+      "Check out is strictly by 10:00 AM. Before leaving, please switch off the monitor, AC units and lights, drop the keys into the downstairs Key Box and pull the door shut.",
   },
   {
     question: "Is parking available?",
@@ -295,6 +369,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How close is the beach and public transport?",
     answer:
-      "Mount Lavinia Beach is a 3 minute walk (300m) down Beach Road. Main Galle Road is 10 to 20 meters away for TukTuks, buses, Uber, and PickMe. Mount Lavinia and Dehiwala train stations are within 2 km.",
+      "Mount Lavinia Beach is a 3 minute walk (300m) down Beach Road. Main Galle Road is 10 to 20 meters away for TukTuks, buses, Uber and PickMe. Mount Lavinia and Dehiwala train stations are within 2 km.",
   },
 ];

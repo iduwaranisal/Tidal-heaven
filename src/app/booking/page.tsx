@@ -98,7 +98,7 @@ function SingleCalendar({
       : "bg-[#0D3B52] text-white shadow-sm";
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E5DEC9] p-5 sm:p-6 shadow-xs">
+    <div className="bg-[#FFFDF9] rounded-2xl border border-[#E6DAC4] p-5 sm:p-6 shadow-xs">
       <div className="flex items-center justify-between mb-4">
         <div>
           <span className="text-[11px] uppercase tracking-widest font-semibold text-[#B69156]">
@@ -108,17 +108,17 @@ function SingleCalendar({
             {title}
           </h3>
         </div>
-        <div className="px-3 py-1.5 rounded-lg bg-[#FAF8F4] border border-[#E5DEC9] text-xs font-semibold text-[#0D3B52]">
+        <div className="px-3 py-1.5 rounded-lg bg-[#FBF7F0] border border-[#E6DAC4] text-xs font-semibold text-[#0D3B52]">
           {selectedDate ? formatReadableDate(selectedDate) : "Not selected"}
         </div>
       </div>
 
       {/* Month Navigator */}
-      <div className="flex items-center justify-between py-2 px-1 mb-3 border-b border-[#F3EFE6]">
+      <div className="flex items-center justify-between py-2 px-1 mb-3 border-b border-[#F3E9D8]">
         <button
           type="button"
           onClick={() => setViewMonth(new Date(year, month - 1, 1))}
-          className="p-1.5 rounded-lg hover:bg-[#EDF4F6] text-[#0D3B52]"
+          className="p-1.5 rounded-lg hover:bg-[#F4EBDC] text-[#0D3B52]"
           aria-label="Previous month"
         >
           <ChevronLeft className="w-5 h-5" />
@@ -129,7 +129,7 @@ function SingleCalendar({
         <button
           type="button"
           onClick={() => setViewMonth(new Date(year, month + 1, 1))}
-          className="p-1.5 rounded-lg hover:bg-[#EDF4F6] text-[#0D3B52]"
+          className="p-1.5 rounded-lg hover:bg-[#F4EBDC] text-[#0D3B52]"
           aria-label="Next month"
         >
           <ChevronRight className="w-5 h-5" />
@@ -141,7 +141,7 @@ function SingleCalendar({
         {WEEKDAYS.map((wd) => (
           <span
             key={wd}
-            className="text-[11px] font-semibold uppercase text-[#6B8591] py-1"
+            className="text-[11px] font-semibold uppercase text-[#6B7E86] py-1"
           >
             {wd}
           </span>
@@ -171,7 +171,7 @@ function SingleCalendar({
                   ? selectedBg
                   : isDisabled
                   ? "text-gray-300 cursor-not-allowed"
-                  : "text-[#0D3B52] hover:bg-[#EDF4F6]"
+                  : "text-[#0D3B52] hover:bg-[#F4EBDC]"
               }`}
             >
               {day}
@@ -261,12 +261,13 @@ function BookingContent() {
       .join(", ");
 
     return [
-      `Hello ${PROPERTY_INFO.hostName}! I would like to book *Tidal Heaven @ Mount Lavinia*:`,
-      `• Suite: ${selectedRoom.name}`,
+      `Hello ${PROPERTY_INFO.hostName}! I would like to book *Tidal Haven @ Mount Lavinia*:`,
+      `• Option: ${selectedRoom.name} ($${selectedRoom.priceUsd} USD/night)`,
       `• Check-In: ${formatReadableDate(checkIn)}`,
       `• Check-Out: ${formatReadableDate(checkOut)} (${nights} night${
         nights === 1 ? "" : "s"
       })`,
+      nights > 0 ? `• Estimated Total: $${selectedRoom.priceUsd * nights} USD` : null,
       `• Guests: ${guests}`,
       guestName ? `• Name: ${guestName}` : null,
       guestPhone ? `• Phone/WhatsApp: ${guestPhone}` : null,
@@ -278,6 +279,7 @@ function BookingContent() {
       .join("\n");
   }, [
     selectedRoom.name,
+    selectedRoom.priceUsd,
     checkIn,
     checkOut,
     nights,
@@ -303,14 +305,15 @@ function BookingContent() {
           className="inline-flex items-center gap-2 text-sm font-medium text-[#156173] hover:text-[#0D3B52]"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to Tidal Heaven Home
+          Back to Tidal Haven Home
         </Link>
         <h1 className="font-serif-display text-3xl sm:text-5xl font-semibold text-[#0D3B52] mt-3">
           Book Your Stay
         </h1>
-        <p className="text-[#4B6875] mt-2 max-w-xl text-sm sm:text-base">
-          Choose your room, pick your Check In and Check Out dates on the two
-          calendars below, and send your request to {PROPERTY_INFO.hostName}.
+        <p className="text-[#566970] mt-2 max-w-xl text-sm sm:text-base">
+          Choose your room or full apartment, pick your Check In and Check Out
+          dates on the two calendars below and send your request to{" "}
+          {PROPERTY_INFO.hostName}.
         </p>
       </div>
 
@@ -323,9 +326,9 @@ function BookingContent() {
               <span className="w-7 h-7 rounded-full bg-[#0D3B52] text-white text-xs font-sans flex items-center justify-center">
                 1
               </span>
-              Choose Your Suite
+              Choose Your Stay Option
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {ROOMS.map((room) => {
                 const active = room.id === selectedRoomId;
                 return (
@@ -333,39 +336,50 @@ function BookingContent() {
                     key={room.id}
                     type="button"
                     onClick={() => handleRoomSelect(room.id)}
-                    className={`text-left rounded-2xl overflow-hidden border-2 transition-all bg-white ${
+                    className={`text-left rounded-2xl overflow-hidden border-2 transition-all bg-[#FFFDF9] flex flex-col ${
                       active
                         ? "border-[#0D3B52] shadow-md ring-2 ring-[#0D3B52]/10"
-                        : "border-[#E5DEC9] hover:border-[#B69156]"
+                        : "border-[#E6DAC4] hover:border-[#B69156]"
                     }`}
                   >
-                    <div className="relative h-40 w-full">
+                    <div className="relative h-36 w-full">
                       <Image
                         src={room.image}
                         alt={room.name}
                         fill
                         className="object-cover"
                       />
+                      <span className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#B69156] text-white text-xs font-bold shadow-sm">
+                        ${room.priceUsd} / night
+                      </span>
                     </div>
-                    <div className="p-4">
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-serif-display text-xl font-semibold text-[#0D3B52]">
-                          {room.name}
-                        </h3>
-                        {active && (
-                          <CheckCircle2 className="w-5 h-5 text-[#156173] shrink-0" />
-                        )}
+                    <div className="p-4 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <h3 className="font-serif-display text-xl font-semibold text-[#0D3B52] leading-snug">
+                            {room.name}
+                          </h3>
+                          {active && (
+                            <CheckCircle2 className="w-5 h-5 text-[#B69156] shrink-0" />
+                          )}
+                        </div>
+                        <p className="text-[11px] uppercase tracking-wider font-semibold text-[#B69156] mt-1">
+                          {room.accessLabel}
+                        </p>
                       </div>
-                      <div className="mt-2 flex flex-wrap gap-2 text-xs text-[#4B6875]">
-                        <span className="inline-flex items-center gap-1">
-                          <BedDouble className="w-3.5 h-3.5 text-[#B69156]" />
-                          {room.beds.length === 2 ? "2 King Beds" : "1 King Bed"}
-                        </span>
-                        <span>•</span>
-                        <span className="inline-flex items-center gap-1">
-                          <Users className="w-3.5 h-3.5 text-[#B69156]" />
-                          Max {room.maxGuests} Guests
-                        </span>
+                      <div className="mt-3 space-y-1 text-xs text-[#566970]">
+                        <div className="flex items-center gap-1.5">
+                          <BedDouble className="w-3.5 h-3.5 text-[#B69156] shrink-0" />
+                          <span>
+                            {room.id === "two-bedroom-full-apartment"
+                              ? "2 Super King Beds"
+                              : "1 Super King Bed"}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <Users className="w-3.5 h-3.5 text-[#B69156] shrink-0" />
+                          <span>Max {room.maxGuests} Guests</span>
+                        </div>
                       </div>
                     </div>
                   </button>
@@ -404,7 +418,7 @@ function BookingContent() {
           </div>
 
           {/* Step 3: Guest Details & Workspace Options */}
-          <div className="bg-white rounded-2xl border border-[#E5DEC9] p-6 sm:p-8 space-y-5">
+          <div className="bg-[#FFFDF9] rounded-2xl border border-[#E6DAC4] p-6 sm:p-8 space-y-5">
             <h2 className="font-serif-display text-2xl font-semibold text-[#0D3B52] flex items-center gap-2">
               <span className="w-7 h-7 rounded-full bg-[#0D3B52] text-white text-xs font-sans flex items-center justify-center">
                 3
@@ -558,11 +572,25 @@ function BookingContent() {
                 </span>
               </div>
               <div className="border-t border-white/15 pt-2.5 flex items-center justify-between">
+                <span className="text-white/70">Rate</span>
+                <span className="font-semibold">
+                  ${selectedRoom.priceUsd} USD / night
+                </span>
+              </div>
+              <div className="flex items-center justify-between">
                 <span className="text-white/70">Duration</span>
                 <span className="font-semibold text-[#DFC89F]">
                   {nights} {nights === 1 ? "Night" : "Nights"}
                 </span>
               </div>
+              {nights > 0 && (
+                <div className="flex items-center justify-between">
+                  <span className="text-white/70">Estimated Total</span>
+                  <span className="font-bold text-base text-[#DFC89F]">
+                    ${selectedRoom.priceUsd * nights} USD
+                  </span>
+                </div>
+              )}
               <div className="flex items-center justify-between">
                 <span className="text-white/70">Guests</span>
                 <span className="font-semibold">
@@ -627,7 +655,7 @@ function BookingContent() {
 
 export default function BookingPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F4]">
+    <div className="min-h-screen flex flex-col bg-[#FBF7F0]">
       <Navbar />
       <main className="flex-1">
         <Suspense
