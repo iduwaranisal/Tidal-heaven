@@ -30,7 +30,11 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${jakarta.variable} scroll-smooth`}
     >
-      <body className="min-h-screen flex flex-col bg-[#FBF7F0] text-[#123342] font-sans antialiased selection:bg-[#B69156] selection:text-white">
+      <body className="relative min-h-screen flex flex-col bg-[#F2E5D0] text-[#123342] font-sans antialiased selection:bg-[#B68945] selection:text-white">
+        <div
+          className="sand-grain-overlay pointer-events-none fixed inset-0 z-30 opacity-[0.05]"
+          aria-hidden="true"
+        />
         {children}
       </body>
     </html>

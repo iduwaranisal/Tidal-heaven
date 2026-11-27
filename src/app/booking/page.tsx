@@ -98,7 +98,7 @@ function SingleCalendar({
       : "bg-[#0D3B52] text-white shadow-sm";
 
   return (
-    <div className="bg-[#FFFDF9] rounded-2xl border border-[#E6DAC4] p-5 sm:p-6 shadow-xs">
+    <div className="bg-[#F8EFE0] rounded-2xl border border-[#D6BE99] p-5 sm:p-6 shadow-xs">
       <div className="flex items-center justify-between mb-4">
         <div>
           <span className="text-[11px] uppercase tracking-widest font-semibold text-[#B69156]">
@@ -108,17 +108,17 @@ function SingleCalendar({
             {title}
           </h3>
         </div>
-        <div className="px-3 py-1.5 rounded-lg bg-[#FBF7F0] border border-[#E6DAC4] text-xs font-semibold text-[#0D3B52]">
+        <div className="px-3 py-1.5 rounded-lg bg-[#F2E5D0] border border-[#D6BE99] text-xs font-semibold text-[#0D3B52]">
           {selectedDate ? formatReadableDate(selectedDate) : "Not selected"}
         </div>
       </div>
 
       {/* Month Navigator */}
-      <div className="flex items-center justify-between py-2 px-1 mb-3 border-b border-[#F3E9D8]">
+      <div className="flex items-center justify-between py-2 px-1 mb-3 border-b border-[#E2CEAD]">
         <button
           type="button"
           onClick={() => setViewMonth(new Date(year, month - 1, 1))}
-          className="p-1.5 rounded-lg hover:bg-[#F4EBDC] text-[#0D3B52]"
+          className="p-1.5 rounded-lg hover:bg-[#E9D7BC] text-[#0D3B52]"
           aria-label="Previous month"
         >
           <ChevronLeft className="w-5 h-5" />
@@ -129,7 +129,7 @@ function SingleCalendar({
         <button
           type="button"
           onClick={() => setViewMonth(new Date(year, month + 1, 1))}
-          className="p-1.5 rounded-lg hover:bg-[#F4EBDC] text-[#0D3B52]"
+          className="p-1.5 rounded-lg hover:bg-[#E9D7BC] text-[#0D3B52]"
           aria-label="Next month"
         >
           <ChevronRight className="w-5 h-5" />
@@ -171,7 +171,7 @@ function SingleCalendar({
                   ? selectedBg
                   : isDisabled
                   ? "text-gray-300 cursor-not-allowed"
-                  : "text-[#0D3B52] hover:bg-[#F4EBDC]"
+                  : "text-[#0D3B52] hover:bg-[#E9D7BC]"
               }`}
             >
               {day}
@@ -336,10 +336,10 @@ function BookingContent() {
                     key={room.id}
                     type="button"
                     onClick={() => handleRoomSelect(room.id)}
-                    className={`text-left rounded-2xl overflow-hidden border-2 transition-all bg-[#FFFDF9] flex flex-col ${
+                    className={`text-left rounded-2xl overflow-hidden border-2 transition-all bg-[#F8EFE0] flex flex-col ${
                       active
                         ? "border-[#0D3B52] shadow-md ring-2 ring-[#0D3B52]/10"
-                        : "border-[#E6DAC4] hover:border-[#B69156]"
+                        : "border-[#D6BE99] hover:border-[#B69156]"
                     }`}
                   >
                     <div className="relative h-36 w-full">
@@ -418,7 +418,7 @@ function BookingContent() {
           </div>
 
           {/* Step 3: Guest Details & Workspace Options */}
-          <div className="bg-[#FFFDF9] rounded-2xl border border-[#E6DAC4] p-6 sm:p-8 space-y-5">
+          <div className="bg-[#F8EFE0] rounded-2xl border border-[#D6BE99] p-6 sm:p-8 space-y-5">
             <h2 className="font-serif-display text-2xl font-semibold text-[#0D3B52] flex items-center gap-2">
               <span className="w-7 h-7 rounded-full bg-[#0D3B52] text-white text-xs font-sans flex items-center justify-center">
                 3
@@ -437,7 +437,7 @@ function BookingContent() {
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
                   placeholder="e.g., Kasun Perera"
-                  className="w-full px-4 py-3 rounded-xl border border-[#D8D0BC] bg-[#FAF8F4] text-sm focus:outline-none focus:border-[#0D3B52]"
+                  className="w-full px-4 py-3 rounded-xl border border-[#D6BE99] bg-[#EFE2CC] text-sm focus:outline-none focus:border-[#0D3B52]"
                 />
               </div>
 
@@ -451,7 +451,7 @@ function BookingContent() {
                   value={guestPhone}
                   onChange={(e) => setGuestPhone(e.target.value)}
                   placeholder="+94 77 123 4567"
-                  className="w-full px-4 py-3 rounded-xl border border-[#D8D0BC] bg-[#FAF8F4] text-sm focus:outline-none focus:border-[#0D3B52]"
+                  className="w-full px-4 py-3 rounded-xl border border-[#D6BE99] bg-[#EFE2CC] text-sm focus:outline-none focus:border-[#0D3B52]"
                 />
               </div>
 
@@ -464,7 +464,7 @@ function BookingContent() {
                   value={guestEmail}
                   onChange={(e) => setGuestEmail(e.target.value)}
                   placeholder="guest@example.com"
-                  className="w-full px-4 py-3 rounded-xl border border-[#D8D0BC] bg-[#FAF8F4] text-sm focus:outline-none focus:border-[#0D3B52]"
+                  className="w-full px-4 py-3 rounded-xl border border-[#D6BE99] bg-[#EFE2CC] text-sm focus:outline-none focus:border-[#0D3B52]"
                 />
               </div>
 
@@ -475,7 +475,7 @@ function BookingContent() {
                 <select
                   value={guests}
                   onChange={(e) => setGuests(Number(e.target.value))}
-                  className="w-full px-4 py-3 rounded-xl border border-[#D8D0BC] bg-[#FAF8F4] text-sm focus:outline-none focus:border-[#0D3B52]"
+                  className="w-full px-4 py-3 rounded-xl border border-[#D6BE99] bg-[#EFE2CC] text-sm focus:outline-none focus:border-[#0D3B52]"
                 >
                   {Array.from(
                     { length: selectedRoom.maxGuests },
@@ -494,7 +494,7 @@ function BookingContent() {
               <span className="block text-xs font-semibold uppercase tracking-wider text-[#4B6875]">
                 Remote Work Setup (Optional)
               </span>
-              <label className="flex items-center gap-3 p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E5DEC9] cursor-pointer">
+              <label className="flex items-center gap-3 p-3.5 rounded-xl bg-[#EFE2CC] border border-[#D6BE99] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={monitorRequested}
@@ -507,7 +507,7 @@ function BookingContent() {
                 </span>
               </label>
 
-              <label className="flex items-center gap-3 p-3.5 rounded-xl bg-[#FAF8F4] border border-[#E5DEC9] cursor-pointer">
+              <label className="flex items-center gap-3 p-3.5 rounded-xl bg-[#EFE2CC] border border-[#D6BE99] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={laptopRentalRequested}
@@ -531,7 +531,7 @@ function BookingContent() {
                 value={specialNotes}
                 onChange={(e) => setSpecialNotes(e.target.value)}
                 placeholder="Share your estimated arrival time, parking needs, or any questions..."
-                className="w-full px-4 py-3 rounded-xl border border-[#D8D0BC] bg-[#FAF8F4] text-sm focus:outline-none focus:border-[#0D3B52]"
+                className="w-full px-4 py-3 rounded-xl border border-[#D6BE99] bg-[#EFE2CC] text-sm focus:outline-none focus:border-[#0D3B52]"
               />
             </div>
           </div>
@@ -655,7 +655,7 @@ function BookingContent() {
 
 export default function BookingPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF7F0]">
+    <div className="min-h-screen flex flex-col bg-[#F2E5D0]">
       <Navbar />
       <main className="flex-1">
         <Suspense

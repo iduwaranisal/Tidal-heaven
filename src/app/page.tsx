@@ -29,6 +29,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import GallerySection from "@/components/GallerySection";
 import FaqAccordion from "@/components/FaqAccordion";
+import CoastalWaveDivider from "@/components/CoastalWaveDivider";
+import ScrollReveal from "@/components/ScrollReveal";
 import {
   PROPERTY_INFO,
   ROOMS,
@@ -40,56 +42,95 @@ import {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#FBF7F0]">
+    <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#F2E5D0]">
       <Navbar />
 
       <main className="flex-1">
         {/* HERO SECTION */}
-        <section className="relative min-h-[78vh] sm:min-h-[84vh] flex items-center overflow-hidden bg-[#0D3B52]">
+        <section className="relative min-h-[82vh] sm:min-h-[88vh] flex items-center overflow-hidden bg-[#0D3B52] pb-16 sm:pb-24">
           <Image
             src="/images/destinations/mount-lavinia-beach.jpg"
             alt="Mount Lavinia Beach near Tidal Haven"
             fill
             priority
-            className="object-cover opacity-50 scale-105"
+            className="object-cover opacity-50 scale-105 transition-transform duration-[2000ms]"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0D3B52]/75 via-[#133D52]/55 to-[#2B2218]/85" />
+
+          {/* Sunlit golden coastal shimmer & lightweight drifting sand motes */}
+          <div
+            className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-radial from-[#DFC89F]/35 via-[#B69156]/15 to-transparent blur-3xl animate-sand-shimmer"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+            aria-hidden="true"
+          >
+            <span className="absolute top-[22%] left-[14%] w-1.5 h-1.5 rounded-full bg-[#DFC89F]/70 animate-float-mote" />
+            <span
+              className="absolute top-[36%] right-[18%] w-2 h-2 rounded-full bg-[#DFC89F]/60 animate-float-mote"
+              style={{ animationDelay: "1.8s", animationDuration: "9.5s" }}
+            />
+            <span
+              className="absolute bottom-[30%] left-[26%] w-1 h-1 rounded-full bg-[#F8EFE0]/70 animate-float-mote"
+              style={{ animationDelay: "3.2s", animationDuration: "7.5s" }}
+            />
+            <span
+              className="absolute bottom-[26%] right-[28%] w-1.5 h-1.5 rounded-full bg-[#DFC89F]/65 animate-float-mote"
+              style={{ animationDelay: "0.9s", animationDuration: "10.5s" }}
+            />
+          </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 w-full">
             <div className="max-w-3xl mx-auto text-center">
               {/* Line 1: Address */}
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-[#DFC89F]/40 text-[#DFC89F] text-[11px] sm:text-xs uppercase tracking-[0.2em] font-semibold mb-4">
+              <div
+                className="animate-hero-up inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-[#DFC89F]/40 text-[#DFC89F] text-[11px] sm:text-xs uppercase tracking-[0.2em] font-semibold mb-4"
+                style={{ animationDelay: "60ms" }}
+              >
                 <MapPin className="w-3.5 h-3.5 shrink-0" />
                 {PROPERTY_INFO.shortAddress}
               </div>
 
               {/* Line 2: Brand Name */}
-              <h1 className="font-serif-display text-5xl sm:text-7xl lg:text-8xl font-semibold text-white leading-[1.02] tracking-tight drop-shadow-sm">
+              <h1
+                className="animate-hero-up font-serif-display text-5xl sm:text-7xl lg:text-8xl font-semibold text-white leading-[1.02] tracking-tight drop-shadow-sm"
+                style={{ animationDelay: "160ms" }}
+              >
                 {PROPERTY_INFO.name}
               </h1>
 
               {/* Line 3: Tagline */}
-              <p className="mt-3 sm:mt-4 font-serif-display text-xl sm:text-3xl text-[#DFC89F] italic tracking-wide">
+              <p
+                className="animate-hero-up mt-3 sm:mt-4 font-serif-display text-xl sm:text-3xl text-[#DFC89F] italic tracking-wide"
+                style={{ animationDelay: "260ms" }}
+              >
                 {PROPERTY_INFO.tagline}
               </p>
 
-              <p className="mt-4 sm:mt-5 text-sm sm:text-base text-white/90 max-w-xl mx-auto leading-relaxed">
+              <p
+                className="animate-hero-up mt-4 sm:mt-5 text-sm sm:text-base text-white/90 max-w-xl mx-auto leading-relaxed"
+                style={{ animationDelay: "360ms" }}
+              >
                 A warm, peaceful coastal stay just a 3 minute walk from Mount
                 Lavinia Beach, with fast SLT Fiber 5G and plush Super King beds
                 (6 × 6.5 ft / 72&quot; × 78&quot;).
               </p>
 
-              <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+              <div
+                className="animate-hero-up mt-7 sm:mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
+                style={{ animationDelay: "460ms" }}
+              >
                 <Link
                   href="/booking"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 sm:py-4 rounded-xl bg-[#B69156] hover:bg-[#a37f46] text-white font-semibold text-sm sm:text-base shadow-lg shadow-black/25 transition-all"
+                  className="btn-coastal-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 sm:py-4 rounded-xl bg-[#B69156] hover:bg-[#a37f46] hover:-translate-y-0.5 text-white font-semibold text-sm sm:text-base shadow-lg shadow-black/25 transition-all duration-300"
                 >
                   Book Your Stay
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="#rooms"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 sm:py-4 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white font-semibold text-sm sm:text-base transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 sm:py-4 rounded-xl bg-white/15 hover:bg-white/25 hover:-translate-y-0.5 backdrop-blur-md border border-white/25 text-white font-semibold text-sm sm:text-base transition-all duration-300"
                 >
                   View Rooms &amp; Rates
                 </Link>
@@ -97,8 +138,11 @@ export default function HomePage() {
             </div>
 
             {/* Quick Highlights Strip */}
-            <div className="mt-10 sm:mt-14 max-w-4xl mx-auto bg-[#FFFDF9]/10 backdrop-blur-md border border-[#DFC89F]/25 rounded-2xl p-3.5 sm:p-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-white">
-              <div className="flex items-center gap-2.5 sm:gap-3">
+            <div
+              className="animate-hero-up mt-10 sm:mt-14 max-w-4xl mx-auto bg-[#F8EFE0]/10 backdrop-blur-md border border-[#DFC89F]/25 rounded-2xl p-3.5 sm:p-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-white"
+              style={{ animationDelay: "580ms" }}
+            >
+              <div className="flex items-center gap-2.5 sm:gap-3 p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-300">
                 <div className="p-2 sm:p-2.5 rounded-xl bg-[#B69156]/30 text-[#DFC89F] shrink-0">
                   <Navigation className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
@@ -109,7 +153,7 @@ export default function HomePage() {
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="flex items-center gap-2.5 sm:gap-3 p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-300">
                 <div className="p-2 sm:p-2.5 rounded-xl bg-[#B69156]/30 text-[#DFC89F] shrink-0">
                   <Wifi className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
@@ -120,7 +164,7 @@ export default function HomePage() {
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="flex items-center gap-2.5 sm:gap-3 p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-300">
                 <div className="p-2 sm:p-2.5 rounded-xl bg-[#B69156]/30 text-[#DFC89F] shrink-0">
                   <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
@@ -131,7 +175,7 @@ export default function HomePage() {
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="flex items-center gap-2.5 sm:gap-3 p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-300">
                 <div className="p-2 sm:p-2.5 rounded-xl bg-[#B69156]/30 text-[#DFC89F] shrink-0">
                   <Car className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
@@ -144,136 +188,139 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+
+          <CoastalWaveDivider />
         </section>
 
         {/* ROOMS & SUITES SECTION */}
-        <section id="rooms" className="py-14 sm:py-20 bg-[#FBF7F0]">
+        <section id="rooms" className="py-14 sm:py-20 bg-[#F2E5D0]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-              <span className="text-xs uppercase tracking-[0.22em] text-[#B69156] font-semibold">
+            <ScrollReveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+              <span className="text-xs uppercase tracking-[0.22em] text-[#9E7334] font-semibold">
                 Your Stay
               </span>
               <h2 className="font-serif-display text-3xl sm:text-5xl font-semibold text-[#0D3B52] mt-1.5">
                 Choose Your Stay Option
               </h2>
-              <p className="text-[#566970] mt-2 text-sm sm:text-base">
+              <p className="text-[#4E4337] mt-2 text-sm sm:text-base">
                 Book the 2 Bedroom Full Apartment exclusively for up to 4 guests
                 or reserve Superior King Room 1 or 2 individually.
               </p>
-            </div>
+            </ScrollReveal>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-7">
-              {ROOMS.map((room) => (
-                <div
-                  key={room.id}
-                  className="bg-[#FFFDF9] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E6DAC4] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col"
-                >
-                  <div className="relative h-60 sm:h-64 w-full overflow-hidden">
-                    <Image
-                      src={room.image}
-                      alt={room.name}
-                      fill
-                      className="object-cover hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute top-3.5 left-3.5 px-3 py-1.5 rounded-full bg-[#0D3B52]/90 backdrop-blur-xs text-white text-xs font-semibold flex items-center gap-1.5">
-                      <Users className="w-3.5 h-3.5 text-[#DFC89F]" />
-                      Up to {room.maxGuests} Guests
-                    </div>
-                    <div className="absolute top-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-[#B69156] text-white text-sm font-bold shadow-md">
-                      ${room.priceUsd}{" "}
-                      <span className="text-[11px] font-normal text-white/90">
-                        / night
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-5 sm:p-7 flex-1 flex flex-col">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#F4EBDC] text-[#8C6B37] text-[11px] font-semibold uppercase tracking-wider">
-                        {room.accessLabel}
-                      </span>
-                    </div>
-
-                    <h3 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#0D3B52] mt-2.5">
-                      {room.name}
-                    </h3>
-                    <p className="text-[11px] uppercase tracking-wider text-[#B69156] font-semibold mt-1">
-                      {room.sizeNote}
-                    </p>
-
-                    <div className="mt-3.5 flex flex-wrap gap-2">
-                      {room.beds.map((bed, idx) => (
-                        <span
-                          key={`${room.id}-bed-${idx}`}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F5EFE4] text-[#0D3B52] text-xs font-semibold border border-[#E6DAC4]"
-                        >
-                          <BedDouble className="w-4 h-4 text-[#B69156] shrink-0" />
-                          {bed}
-                        </span>
-                      ))}
-                    </div>
-
-                    <p className="mt-3.5 text-sm text-[#566970] leading-relaxed">
-                      {room.description}
-                    </p>
-
-                    <ul className="mt-5 space-y-2 text-xs sm:text-sm text-[#2A4A58] flex-1">
-                      {room.highlights.map((feat) => (
-                        <li key={feat} className="flex items-start gap-2">
-                          <Check className="w-4 h-4 text-[#B69156] shrink-0 mt-0.5" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-6 pt-5 border-t border-[#F0E6D6] flex items-center justify-between gap-3">
-                      <div>
-                        <span className="text-xl font-bold text-[#0D3B52]">
-                          ${room.priceUsd}
-                        </span>
-                        <span className="text-xs text-[#566970]"> / night</span>
+              {ROOMS.map((room, idx) => (
+                <ScrollReveal key={room.id} delay={idx * 110} className="flex">
+                  <div className="coastal-card-hover bg-[#F8EFE0] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#D6BE99] shadow-xs flex flex-col w-full">
+                    <div className="relative h-60 sm:h-64 w-full overflow-hidden">
+                      <Image
+                        src={room.image}
+                        alt={room.name}
+                        fill
+                        className="object-cover hover:scale-105 transition-transform duration-700 ease-out"
+                      />
+                      <div className="absolute top-3.5 left-3.5 px-3 py-1.5 rounded-full bg-[#0D3B52]/90 backdrop-blur-xs text-white text-xs font-semibold flex items-center gap-1.5">
+                        <Users className="w-3.5 h-3.5 text-[#DFC89F]" />
+                        Up to {room.maxGuests} Guests
                       </div>
-                      <Link
-                        href={`/booking?room=${room.id}`}
-                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0D3B52] hover:bg-[#156173] text-white text-sm font-semibold transition-colors shadow-sm"
-                      >
-                        Book Now
-                        <ArrowRight className="w-4 h-4" />
-                      </Link>
+                      <div className="absolute top-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-[#B69156] text-white text-sm font-bold shadow-md">
+                        ${room.priceUsd}{" "}
+                        <span className="text-[11px] font-normal text-white/90">
+                          / night
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-5 sm:p-7 flex-1 flex flex-col">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#E9D7BC] text-[#8C6B37] text-[11px] font-semibold uppercase tracking-wider">
+                          {room.accessLabel}
+                        </span>
+                      </div>
+
+                      <h3 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#0D3B52] mt-2.5">
+                        {room.name}
+                      </h3>
+                      <p className="text-[11px] uppercase tracking-wider text-[#9E7334] font-semibold mt-1">
+                        {room.sizeNote}
+                      </p>
+
+                      <div className="mt-3.5 flex flex-wrap gap-2">
+                        {room.beds.map((bed, bIdx) => (
+                          <span
+                            key={`${room.id}-bed-${bIdx}`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EFE2CC] text-[#0D3B52] text-xs font-semibold border border-[#D6BE99]"
+                          >
+                            <BedDouble className="w-4 h-4 text-[#9E7334] shrink-0" />
+                            {bed}
+                          </span>
+                        ))}
+                      </div>
+
+                      <p className="mt-3.5 text-sm text-[#4E4337] leading-relaxed">
+                        {room.description}
+                      </p>
+
+                      <ul className="mt-5 space-y-2 text-xs sm:text-sm text-[#2A4A58] flex-1">
+                        {room.highlights.map((feat) => (
+                          <li key={feat} className="flex items-start gap-2">
+                            <Check className="w-4 h-4 text-[#9E7334] shrink-0 mt-0.5" />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="mt-6 pt-5 border-t border-[#E2CEAD] flex items-center justify-between gap-3">
+                        <div>
+                          <span className="text-xl font-bold text-[#0D3B52]">
+                            ${room.priceUsd}
+                          </span>
+                          <span className="text-xs text-[#4E4337]"> / night</span>
+                        </div>
+                        <Link
+                          href={`/booking?room=${room.id}`}
+                          className="btn-coastal-shine inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0D3B52] hover:bg-[#156173] text-white text-sm font-semibold transition-all duration-300 shadow-sm group"
+                        >
+                          Book Now
+                          <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
 
             {/* 3-Zone Shared Bathroom Highlight */}
-            <div className="mt-8 bg-[#F4EBDC] border border-[#DFC89F] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 max-w-4xl mx-auto">
-              <div className="w-11 h-11 rounded-xl bg-[#0D3B52] text-[#DFC89F] flex items-center justify-center shrink-0">
-                <Bath className="w-5 h-5" />
+            <ScrollReveal delay={150}>
+              <div className="mt-8 bg-[#E9D7BC] border border-[#DFC89F] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 max-w-4xl mx-auto shadow-xs">
+                <div className="w-11 h-11 rounded-xl bg-[#0D3B52] text-[#DFC89F] flex items-center justify-center shrink-0">
+                  <Bath className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-serif-display text-xl font-semibold text-[#0D3B52]">
+                    Smart 3-Zone Shared Bathroom Design
+                  </h3>
+                  <p className="text-sm text-[#495B63] mt-0.5 leading-relaxed">
+                    {SHARED_BATHROOM_NOTE}
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="font-serif-display text-xl font-semibold text-[#0D3B52]">
-                  Smart 3-Zone Shared Bathroom Design
-                </h3>
-                <p className="text-sm text-[#495B63] mt-0.5 leading-relaxed">
-                  {SHARED_BATHROOM_NOTE}
-                </p>
-              </div>
-            </div>
+            </ScrollReveal>
           </div>
         </section>
 
         {/* STEP-OUT CONVENIENCE */}
-        <section className="py-14 sm:py-20 bg-[#FFFDF9]">
+        <section className="py-14 sm:py-20 bg-[#F8EFE0]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <span className="text-xs uppercase tracking-[0.22em] text-[#B69156] font-semibold">
+            <ScrollReveal variant="fade-left" className="lg:col-span-6 space-y-5">
+              <span className="text-xs uppercase tracking-[0.22em] text-[#9E7334] font-semibold">
                 Right Outside
               </span>
               <h2 className="font-serif-display text-3xl sm:text-5xl font-semibold text-[#0D3B52] leading-tight">
                 Everything at Your Doorstep
               </h2>
-              <p className="text-[#566970] text-sm sm:text-base leading-relaxed">
+              <p className="text-[#4E4337] text-sm sm:text-base leading-relaxed">
                 Quiet coastal comfort inside with a café, bakery, restaurant and
                 supermarket just steps outside.
               </p>
@@ -282,15 +329,15 @@ export default function HomePage() {
                 {STEP_OUT_CONVENIENCES.map((item) => (
                   <div
                     key={item.title}
-                    className="p-4 rounded-2xl bg-[#FBF7F0] border border-[#E6DAC4]"
+                    className="coastal-card-hover p-4 rounded-2xl bg-[#F2E5D0] border border-[#D6BE99]"
                   >
-                    <span className="text-[11px] uppercase tracking-wider font-semibold text-[#B69156]">
+                    <span className="text-[11px] uppercase tracking-wider font-semibold text-[#9E7334]">
                       {item.distance}
                     </span>
                     <h3 className="font-semibold text-[#0D3B52] mt-1 text-sm sm:text-base">
                       {item.title}
                     </h3>
-                    <p className="text-xs text-[#566970] mt-1 leading-relaxed">
+                    <p className="text-xs text-[#4E4337] mt-1 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
@@ -300,90 +347,97 @@ export default function HomePage() {
               <div className="pt-2">
                 <Link
                   href="/booking"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#0D3B52] hover:bg-[#156173] text-white font-semibold text-sm transition-colors"
+                  className="btn-coastal-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#0D3B52] hover:bg-[#156173] hover:-translate-y-0.5 text-white font-semibold text-sm transition-all duration-300 group"
                 >
                   Check Available Dates
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </div>
-            </div>
+            </ScrollReveal>
 
-            <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4 items-center">
-              <div className="relative h-56 sm:h-96 rounded-2xl sm:rounded-3xl overflow-hidden shadow-md sm:translate-y-4">
+            <ScrollReveal
+              variant="fade-right"
+              delay={120}
+              className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4 items-center"
+            >
+              <div className="relative h-56 sm:h-96 rounded-2xl sm:rounded-3xl overflow-hidden shadow-md sm:translate-y-4 group">
                 <Image
                   src="/images/exterior-entrance.jpeg"
                   alt="Tidal Haven Entrance"
                   fill
-                  className="object-cover"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
-              <div className="relative h-64 sm:h-[26rem] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg sm:-translate-y-4">
+              <div className="relative h-64 sm:h-[26rem] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg sm:-translate-y-4 group">
                 <Image
                   src="/images/beach-sign.jpeg"
                   alt="Happiness is Barefoot on the Beach"
                   fill
-                  className="object-cover"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </section>
 
         {/* NEARBY TOURISM DESTINATIONS */}
-        <section id="destinations" className="py-14 sm:py-20 bg-[#F4EBDC]">
+        <section id="destinations" className="py-14 sm:py-20 bg-[#E9D7BC]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14">
-              <span className="text-xs uppercase tracking-[0.22em] text-[#B69156] font-semibold">
+            <ScrollReveal className="text-center max-w-xl mx-auto mb-10 sm:mb-14">
+              <span className="text-xs uppercase tracking-[0.22em] text-[#9E7334] font-semibold">
                 Explore Nearby
               </span>
               <h2 className="font-serif-display text-3xl sm:text-5xl font-semibold text-[#0D3B52] mt-1.5">
                 Places to Visit Around You
               </h2>
-              <p className="text-[#566970] mt-2 text-sm sm:text-base">
+              <p className="text-[#4E4337] mt-2 text-sm sm:text-base">
                 Golden beaches, oceanfront dining, nature parks and scenic
                 coastal train rides are all close by.
               </p>
-            </div>
+            </ScrollReveal>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
-              {TOURISM_DESTINATIONS.map((dest) => (
-                <div
+              {TOURISM_DESTINATIONS.map((dest, idx) => (
+                <ScrollReveal
                   key={dest.id}
-                  className="group bg-[#FFFDF9] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E6DAC4] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col"
+                  delay={(idx % 3) * 100}
+                  className="flex"
                 >
-                  <div className="relative h-52 sm:h-56 overflow-hidden">
-                    <Image
-                      src={dest.image}
-                      alt={dest.name}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0D3B52]/85 via-[#0D3B52]/20 to-transparent" />
-                    <div className="absolute bottom-3.5 left-4 right-4 text-white">
-                      <span className="text-[11px] uppercase tracking-widest text-[#DFC89F] font-semibold">
-                        {dest.category} • {dest.distance}
-                      </span>
-                      <h3 className="font-serif-display text-2xl font-semibold mt-0.5">
-                        {dest.name}
-                      </h3>
+                  <div className="coastal-card-hover group bg-[#F8EFE0] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#D6BE99] shadow-xs flex flex-col w-full">
+                    <div className="relative h-52 sm:h-56 overflow-hidden">
+                      <Image
+                        src={dest.image}
+                        alt={dest.name}
+                        fill
+                        className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0D3B52]/85 via-[#0D3B52]/20 to-transparent" />
+                      <div className="absolute bottom-3.5 left-4 right-4 text-white transition-transform duration-300 group-hover:-translate-y-0.5">
+                        <span className="text-[11px] uppercase tracking-widest text-[#DFC89F] font-semibold">
+                          {dest.category} • {dest.distance}
+                        </span>
+                        <h3 className="font-serif-display text-2xl font-semibold mt-0.5">
+                          {dest.name}
+                        </h3>
+                      </div>
+                    </div>
+                    <div className="p-5 text-sm text-[#4E4337] leading-relaxed flex-1">
+                      {dest.description}
                     </div>
                   </div>
-                  <div className="p-5 text-sm text-[#566970] leading-relaxed flex-1">
-                    {dest.description}
-                  </div>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
 
-            <div className="mt-10 text-center">
+            <ScrollReveal delay={150} className="mt-10 text-center">
               <Link
                 href="/places"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#0D3B52] hover:bg-[#156173] text-white font-semibold text-sm transition-colors shadow-sm"
+                className="btn-coastal-shine inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#0D3B52] hover:bg-[#156173] hover:-translate-y-0.5 text-white font-semibold text-sm transition-all duration-300 shadow-sm group"
               >
                 View All Places to Visit
-                <ArrowRight className="w-4 h-4 text-[#DFC89F]" />
+                <ArrowRight className="w-4 h-4 text-[#DFC89F] transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
-            </div>
+            </ScrollReveal>
           </div>
         </section>
 
@@ -391,251 +445,270 @@ export default function HomePage() {
         <GallerySection />
 
         {/* QUICK GUEST GUIDE */}
-        <section id="guest-guide" className="py-14 sm:py-20 bg-[#FBF7F0]">
+        <section id="guest-guide" className="py-14 sm:py-20 bg-[#F2E5D0]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14">
-              <span className="text-xs uppercase tracking-[0.22em] text-[#B69156] font-semibold">
+            <ScrollReveal className="text-center max-w-xl mx-auto mb-10 sm:mb-14">
+              <span className="text-xs uppercase tracking-[0.22em] text-[#9E7334] font-semibold">
                 Guest Guide
               </span>
               <h2 className="font-serif-display text-3xl sm:text-5xl font-semibold text-[#0D3B52] mt-1.5">
                 Good to Know Before You Arrive
               </h2>
-              <p className="text-[#566970] mt-2 text-sm sm:text-base">
+              <p className="text-[#4E4337] mt-2 text-sm sm:text-base">
                 Simple house notes to help you settle in smoothly.
               </p>
-            </div>
+            </ScrollReveal>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-              <div className="bg-[#FFFDF9] p-5 sm:p-7 rounded-2xl border border-[#E6DAC4] shadow-xs space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#F4EBDC] text-[#B69156] flex items-center justify-center">
-                  <Laptop className="w-5 h-5" />
+              <ScrollReveal delay={0}>
+                <div className="coastal-card-hover h-full bg-[#F8EFE0] p-5 sm:p-7 rounded-2xl border border-[#D6BE99] shadow-xs space-y-2.5">
+                  <div className="w-10 h-10 rounded-xl bg-[#E9D7BC] text-[#9E7334] flex items-center justify-center">
+                    <Laptop className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif-display text-xl sm:text-2xl font-semibold text-[#0D3B52]">
+                    Wi-Fi &amp; Workspace
+                  </h3>
+                  <p className="text-sm text-[#4E4337] leading-relaxed">
+                    Network:{" "}
+                    <span className="font-semibold text-[#0D3B52]">
+                      {PROPERTY_INFO.wifiName}
+                    </span>
+                    . International power strips sit right under the desk. A
+                    monitor connection is available on request and laptops can be
+                    rented for a small fee and deposit.
+                  </p>
                 </div>
-                <h3 className="font-serif-display text-xl sm:text-2xl font-semibold text-[#0D3B52]">
-                  Wi-Fi &amp; Workspace
-                </h3>
-                <p className="text-sm text-[#566970] leading-relaxed">
-                  Network:{" "}
-                  <span className="font-semibold text-[#0D3B52]">
-                    {PROPERTY_INFO.wifiName}
-                  </span>
-                  . International power strips sit right under the desk. A
-                  monitor connection is available on request and laptops can be
-                  rented for a small fee and deposit.
-                </p>
-              </div>
+              </ScrollReveal>
 
-              <div className="bg-[#FFFDF9] p-5 sm:p-7 rounded-2xl border border-[#E6DAC4] shadow-xs space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#F4EBDC] text-[#B69156] flex items-center justify-center">
-                  <Snowflake className="w-5 h-5" />
+              <ScrollReveal delay={80}>
+                <div className="coastal-card-hover h-full bg-[#F8EFE0] p-5 sm:p-7 rounded-2xl border border-[#D6BE99] shadow-xs space-y-2.5">
+                  <div className="w-10 h-10 rounded-xl bg-[#E9D7BC] text-[#9E7334] flex items-center justify-center">
+                    <Snowflake className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif-display text-xl sm:text-2xl font-semibold text-[#0D3B52]">
+                    AC &amp; Super King Bedding
+                  </h3>
+                  <p className="text-sm text-[#4E4337] leading-relaxed">
+                    AC remotes are inside the rooms. Keep it at{" "}
+                    <span className="font-semibold text-[#0D3B52]">22°C to 24°C</span>{" "}
+                    with doors shut and turn off AC and lights when going out.
+                    Super King Beds have light sheets.{" "}
+                    <span className="font-semibold text-[#0D3B52]">
+                      Bath towels are not provided.
+                    </span>
+                  </p>
                 </div>
-                <h3 className="font-serif-display text-xl sm:text-2xl font-semibold text-[#0D3B52]">
-                  AC &amp; Super King Bedding
-                </h3>
-                <p className="text-sm text-[#566970] leading-relaxed">
-                  AC remotes are inside the rooms. Keep it at{" "}
-                  <span className="font-semibold text-[#0D3B52]">22°C to 24°C</span>{" "}
-                  with doors shut and turn off AC and lights when going out.
-                  Super King Beds have light sheets.{" "}
-                  <span className="font-semibold text-[#0D3B52]">
-                    Bath towels are not provided.
-                  </span>
-                </p>
-              </div>
+              </ScrollReveal>
 
-              <div className="bg-[#FFFDF9] p-5 sm:p-7 rounded-2xl border border-[#E6DAC4] shadow-xs space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#F4EBDC] text-[#B69156] flex items-center justify-center">
-                  <Flame className="w-5 h-5" />
+              <ScrollReveal delay={160}>
+                <div className="coastal-card-hover h-full bg-[#F8EFE0] p-5 sm:p-7 rounded-2xl border border-[#D6BE99] shadow-xs space-y-2.5">
+                  <div className="w-10 h-10 rounded-xl bg-[#E9D7BC] text-[#9E7334] flex items-center justify-center">
+                    <Flame className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif-display text-xl sm:text-2xl font-semibold text-[#0D3B52]">
+                    Hot Water Shower
+                  </h3>
+                  <p className="text-sm text-[#4E4337] leading-relaxed">
+                    The geyser switch is just outside the bathroom door with a{" "}
+                    <span className="font-semibold text-[#0D3B52]">
+                      red indicator light
+                    </span>
+                    . Switch it on before your shower and switch it off right
+                    after.
+                  </p>
                 </div>
-                <h3 className="font-serif-display text-xl sm:text-2xl font-semibold text-[#0D3B52]">
-                  Hot Water Shower
-                </h3>
-                <p className="text-sm text-[#566970] leading-relaxed">
-                  The geyser switch is just outside the bathroom door with a{" "}
-                  <span className="font-semibold text-[#0D3B52]">
-                    red indicator light
-                  </span>
-                  . Switch it on before your shower and switch it off right
-                  after.
-                </p>
-              </div>
+              </ScrollReveal>
 
-              <div className="bg-[#FFFDF9] p-5 sm:p-7 rounded-2xl border border-[#E6DAC4] shadow-xs space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#F4EBDC] text-[#B69156] flex items-center justify-center">
-                  <AlertCircle className="w-5 h-5" />
+              <ScrollReveal delay={80}>
+                <div className="coastal-card-hover h-full bg-[#F8EFE0] p-5 sm:p-7 rounded-2xl border border-[#D6BE99] shadow-xs space-y-2.5">
+                  <div className="w-10 h-10 rounded-xl bg-[#E9D7BC] text-[#9E7334] flex items-center justify-center">
+                    <AlertCircle className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif-display text-xl sm:text-2xl font-semibold text-[#0D3B52]">
+                    Parking &amp; Supplies
+                  </h3>
+                  <p className="text-sm text-[#4E4337] leading-relaxed">
+                    Free on-site parking is included. Starter toiletries are
+                    waiting on arrival (mid-stay refills are not provided). If
+                    anything breaks, just let us know right away.
+                  </p>
                 </div>
-                <h3 className="font-serif-display text-xl sm:text-2xl font-semibold text-[#0D3B52]">
-                  Parking &amp; Supplies
-                </h3>
-                <p className="text-sm text-[#566970] leading-relaxed">
-                  Free on-site parking is included. Starter toiletries are
-                  waiting on arrival (mid-stay refills are not provided). If
-                  anything breaks, just let us know right away.
-                </p>
-              </div>
+              </ScrollReveal>
 
-              <div className="bg-[#FFFDF9] p-5 sm:p-7 rounded-2xl border border-[#E6DAC4] shadow-xs space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#F4EBDC] text-[#B69156] flex items-center justify-center">
-                  <Clock className="w-5 h-5" />
+              <ScrollReveal delay={160}>
+                <div className="coastal-card-hover h-full bg-[#F8EFE0] p-5 sm:p-7 rounded-2xl border border-[#D6BE99] shadow-xs space-y-2.5">
+                  <div className="w-10 h-10 rounded-xl bg-[#E9D7BC] text-[#9E7334] flex items-center justify-center">
+                    <Clock className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif-display text-xl sm:text-2xl font-semibold text-[#0D3B52]">
+                    Check Out at 10:00 AM
+                  </h3>
+                  <p className="text-sm text-[#4E4337] leading-relaxed">
+                    Check out is{" "}
+                    <span className="font-semibold text-[#0D3B52]">
+                      strictly by 10:00 AM
+                    </span>
+                    . Turn off the monitor, AC and lights, drop the keys in the
+                    downstairs Key Box and pull the door shut.
+                  </p>
                 </div>
-                <h3 className="font-serif-display text-xl sm:text-2xl font-semibold text-[#0D3B52]">
-                  Check Out at 10:00 AM
-                </h3>
-                <p className="text-sm text-[#566970] leading-relaxed">
-                  Check out is{" "}
-                  <span className="font-semibold text-[#0D3B52]">
-                    strictly by 10:00 AM
-                  </span>
-                  . Turn off the monitor, AC and lights, drop the keys in the
-                  downstairs Key Box and pull the door shut.
-                </p>
-              </div>
+              </ScrollReveal>
 
-              <div className="bg-[#FFFDF9] p-5 sm:p-7 rounded-2xl border border-[#E6DAC4] shadow-xs space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#F4EBDC] text-[#B69156] flex items-center justify-center">
-                  <Train className="w-5 h-5" />
+              <ScrollReveal delay={240}>
+                <div className="coastal-card-hover h-full bg-[#F8EFE0] p-5 sm:p-7 rounded-2xl border border-[#D6BE99] shadow-xs space-y-2.5">
+                  <div className="w-10 h-10 rounded-xl bg-[#E9D7BC] text-[#9E7334] flex items-center justify-center">
+                    <Train className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif-display text-xl sm:text-2xl font-semibold text-[#0D3B52]">
+                    Cafés &amp; Coastal Rail
+                  </h3>
+                  <p className="text-sm text-[#4E4337] leading-relaxed">
+                    Family Baker and Casserole Restaurant are next door, and
+                    Barista and Burger King are 50m to 100m away. Mount Lavinia
+                    and Dehiwala train stations are within 2 km.
+                  </p>
                 </div>
-                <h3 className="font-serif-display text-xl sm:text-2xl font-semibold text-[#0D3B52]">
-                  Cafés &amp; Coastal Rail
-                </h3>
-                <p className="text-sm text-[#566970] leading-relaxed">
-                  Family Baker and Casserole Restaurant are next door, and
-                  Barista and Burger King are 50m to 100m away. Mount Lavinia
-                  and Dehiwala train stations are within 2 km.
-                </p>
-              </div>
+              </ScrollReveal>
             </div>
           </div>
         </section>
 
         {/* MEET YOUR HOST SECTION */}
-        <section id="host" className="py-14 sm:py-20 bg-[#FFFDF9]">
+        <section id="host" className="py-14 sm:py-20 bg-[#F8EFE0]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-[#FBF7F0] border border-[#E6DAC4] rounded-3xl p-6 sm:p-10 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
-              <div className="md:col-span-4 flex flex-col items-center text-center">
-                <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-[#DFC89F] shadow-md">
-                  <Image
-                    src={PROPERTY_INFO.hostImage}
-                    alt={`Host ${PROPERTY_INFO.hostName}`}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D3B52] text-[#DFC89F] text-xs font-semibold">
-                  <Home className="w-3.5 h-3.5" />
-                  Lives Directly Opposite
-                </span>
-              </div>
-
-              <div className="md:col-span-8 space-y-4">
-                <div>
-                  <span className="text-xs uppercase tracking-[0.22em] text-[#B69156] font-semibold">
-                    Your Host
+            <ScrollReveal variant="zoom-in">
+              <div className="coastal-card-hover bg-[#F2E5D0] border border-[#D6BE99] rounded-3xl p-6 sm:p-10 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+                <div className="md:col-span-4 flex flex-col items-center text-center">
+                  <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-[#DFC89F] shadow-md transition-transform duration-500 hover:scale-105">
+                    <Image
+                      src={PROPERTY_INFO.hostImage}
+                      alt={`Host ${PROPERTY_INFO.hostName}`}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D3B52] text-[#DFC89F] text-xs font-semibold shadow-xs">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <Home className="w-3.5 h-3.5" />
+                    Lives Directly Opposite
                   </span>
-                  <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#0D3B52] mt-1">
-                    Hosted by {PROPERTY_INFO.hostName}
-                  </h2>
                 </div>
 
-                <p className="text-sm sm:text-base text-[#495B63] leading-relaxed">
-                  {PROPERTY_INFO.hostBio}
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-[#0D3B52]">
-                  <div className="flex items-center gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-[#E6DAC4]">
-                    <ShieldCheck className="w-4 h-4 text-[#B69156] shrink-0" />
-                    <span>Always nearby for smooth check-in &amp; support</span>
+                <div className="md:col-span-8 space-y-4">
+                  <div>
+                    <span className="text-xs uppercase tracking-[0.22em] text-[#9E7334] font-semibold">
+                      Your Host
+                    </span>
+                    <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#0D3B52] mt-1">
+                      Hosted by {PROPERTY_INFO.hostName}
+                    </h2>
                   </div>
-                  <div className="flex items-center gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-[#E6DAC4]">
-                    <MessageCircle className="w-4 h-4 text-[#B69156] shrink-0" />
-                    <span>Fast replies on WhatsApp &amp; phone</span>
-                  </div>
-                </div>
 
-                <div className="pt-2 flex flex-wrap gap-3">
-                  <a
-                    href={`https://wa.me/${PROPERTY_INFO.phones[0].raw}?text=${encodeURIComponent(
-                      "Hello Chanaka! I would like to inquire about staying at Tidal Haven."
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0D3B52] hover:bg-[#156173] text-white text-sm font-semibold transition-colors"
-                  >
-                    <MessageCircle className="w-4 h-4 text-[#DFC89F]" />
-                    Message {PROPERTY_INFO.hostName} on WhatsApp
-                  </a>
-                  <a
-                    href={`tel:${PROPERTY_INFO.phones[0].tel}`}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-[#F4EBDC] text-[#0D3B52] border border-[#E6DAC4] text-sm font-semibold transition-colors"
-                  >
-                    <Phone className="w-4 h-4 text-[#B69156]" />
-                    Call {PROPERTY_INFO.phones[0].display}
-                  </a>
+                  <p className="text-sm sm:text-base text-[#495B63] leading-relaxed">
+                    {PROPERTY_INFO.hostBio}
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-[#0D3B52]">
+                    <div className="flex items-center gap-2 bg-[#EFE2CC] px-3.5 py-2.5 rounded-xl border border-[#D6BE99]">
+                      <ShieldCheck className="w-4 h-4 text-[#9E7334] shrink-0" />
+                      <span>Always nearby for smooth check-in &amp; support</span>
+                    </div>
+                    <div className="flex items-center gap-2 bg-[#EFE2CC] px-3.5 py-2.5 rounded-xl border border-[#D6BE99]">
+                      <MessageCircle className="w-4 h-4 text-[#9E7334] shrink-0" />
+                      <span>Fast replies on WhatsApp &amp; phone</span>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 flex flex-wrap gap-3">
+                    <a
+                      href={`https://wa.me/${PROPERTY_INFO.phones[0].raw}?text=${encodeURIComponent(
+                        "Hello Chanaka! I would like to inquire about staying at Tidal Haven."
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-coastal-shine inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0D3B52] hover:bg-[#156173] hover:-translate-y-0.5 text-white text-sm font-semibold transition-all duration-300"
+                    >
+                      <MessageCircle className="w-4 h-4 text-[#DFC89F]" />
+                      Message {PROPERTY_INFO.hostName} on WhatsApp
+                    </a>
+                    <a
+                      href={`tel:${PROPERTY_INFO.phones[0].tel}`}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#F8EFE0] hover:bg-[#E9D7BC] hover:-translate-y-0.5 text-[#0D3B52] border border-[#D6BE99] text-sm font-semibold transition-all duration-300"
+                    >
+                      <Phone className="w-4 h-4 text-[#9E7334]" />
+                      Call {PROPERTY_INFO.phones[0].display}
+                    </a>
+                  </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </section>
 
         {/* GUEST TESTIMONIALS */}
-        <section className="py-14 sm:py-20 bg-[#F4EBDC]">
+        <section className="py-14 sm:py-20 bg-[#E9D7BC]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-xl mx-auto mb-10 sm:mb-12">
-              <span className="text-xs uppercase tracking-[0.22em] text-[#B69156] font-semibold">
+            <ScrollReveal className="text-center max-w-xl mx-auto mb-10 sm:mb-12">
+              <span className="text-xs uppercase tracking-[0.22em] text-[#9E7334] font-semibold">
                 Guest Stories
               </span>
               <h2 className="font-serif-display text-3xl sm:text-5xl font-semibold text-[#0D3B52] mt-1.5">
                 What Guests Loved
               </h2>
-            </div>
+            </ScrollReveal>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-              {GUEST_TESTIMONIALS.map((t) => (
-                <div
-                  key={t.author}
-                  className="bg-[#FFFDF9] rounded-2xl p-6 sm:p-7 shadow-xs border border-[#E6DAC4] flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center gap-1 text-[#B69156] mb-3.5">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-current" />
-                      ))}
+              {GUEST_TESTIMONIALS.map((t, idx) => (
+                <ScrollReveal key={t.author} delay={idx * 100} className="flex">
+                  <div className="coastal-card-hover bg-[#F8EFE0] rounded-2xl p-6 sm:p-7 shadow-xs border border-[#D6BE99] flex flex-col justify-between w-full">
+                    <div>
+                      <div className="flex items-center gap-1 text-[#9E7334] mb-3.5">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star key={i} className="w-4 h-4 fill-current" />
+                        ))}
+                      </div>
+                      <p className="text-sm sm:text-base text-[#2A4A58] leading-relaxed">
+                        &ldquo;{t.quote}&rdquo;
+                      </p>
                     </div>
-                    <p className="text-sm sm:text-base text-[#2A4A58] leading-relaxed">
-                      &ldquo;{t.quote}&rdquo;
-                    </p>
+                    <div className="mt-5 pt-3.5 border-t border-[#E2CEAD]">
+                      <p className="font-semibold text-[#0D3B52] text-sm">
+                        {t.author}
+                      </p>
+                      <p className="text-xs text-[#6B7E86]">{t.origin}</p>
+                    </div>
                   </div>
-                  <div className="mt-5 pt-3.5 border-t border-[#F0E6D6]">
-                    <p className="font-semibold text-[#0D3B52] text-sm">
-                      {t.author}
-                    </p>
-                    <p className="text-xs text-[#6B7E86]">{t.origin}</p>
-                  </div>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
         </section>
 
         {/* FAQ SECTION */}
-        <section id="faq" className="py-14 sm:py-20 bg-[#FBF7F0]">
+        <section id="faq" className="py-14 sm:py-20 bg-[#F2E5D0]">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-10">
-              <span className="text-xs uppercase tracking-[0.22em] text-[#B69156] font-semibold">
+            <ScrollReveal className="text-center mb-10">
+              <span className="text-xs uppercase tracking-[0.22em] text-[#9E7334] font-semibold">
                 Questions
               </span>
               <h2 className="font-serif-display text-3xl sm:text-5xl font-semibold text-[#0D3B52] mt-1.5">
                 Frequently Asked Questions
               </h2>
-            </div>
-            <FaqAccordion />
+            </ScrollReveal>
+            <ScrollReveal delay={100}>
+              <FaqAccordion />
+            </ScrollReveal>
           </div>
         </section>
 
         {/* GOOGLE MAP & LOCATION SECTION */}
-        <section id="location" className="py-14 sm:py-20 bg-[#FFFDF9]">
+        <section id="location" className="py-14 sm:py-20 bg-[#F8EFE0]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
-              <div className="lg:col-span-7 rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E6DAC4] shadow-sm min-h-[300px] sm:min-h-[380px] bg-[#F4EBDC]">
+              <ScrollReveal
+                variant="fade-left"
+                className="lg:col-span-7 rounded-2xl sm:rounded-3xl overflow-hidden border border-[#D6BE99] shadow-sm min-h-[300px] sm:min-h-[380px] bg-[#E9D7BC]"
+              >
                 <iframe
                   title="Tidal Haven Mount Lavinia Map"
                   src={PROPERTY_INFO.googleMapsEmbedUrl}
@@ -644,9 +717,13 @@ export default function HomePage() {
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen
                 />
-              </div>
+              </ScrollReveal>
 
-              <div className="lg:col-span-5 bg-[#0D3B52] text-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 flex flex-col justify-between shadow-xl">
+              <ScrollReveal
+                variant="fade-right"
+                delay={120}
+                className="lg:col-span-5 bg-[#0D3B52] text-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 flex flex-col justify-between shadow-xl"
+              >
                 <div className="space-y-4">
                   <span className="text-xs uppercase tracking-[0.22em] text-[#DFC89F] font-semibold">
                     Location
@@ -680,7 +757,7 @@ export default function HomePage() {
                 <div className="mt-7 space-y-3">
                   <Link
                     href="/booking"
-                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#B69156] hover:bg-[#a37f46] text-white font-semibold text-sm transition-colors"
+                    className="btn-coastal-shine w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#B69156] hover:bg-[#a37f46] text-white font-semibold text-sm transition-colors"
                   >
                     Book Your Stay
                     <ArrowRight className="w-4 h-4" />
@@ -706,25 +783,25 @@ export default function HomePage() {
                     </a>
                   </div>
                 </div>
-              </div>
+              </ScrollReveal>
             </div>
           </div>
         </section>
       </main>
 
       {/* Mobile Sticky Bottom CTA Bar */}
-      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FBF7F0]/95 backdrop-blur-md border-t border-[#E6DAC4] px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
+      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#F2E5D0]/95 backdrop-blur-md border-t border-[#D6BE99] px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
         <div>
           <p className="font-serif-display text-lg font-semibold text-[#0D3B52] leading-none">
             Tidal Haven
           </p>
-          <p className="text-[11px] text-[#566970] mt-0.5">
+          <p className="text-[11px] text-[#4E4337] mt-0.5">
             From $30 / night • 3 min to Beach
           </p>
         </div>
         <Link
           href="/booking"
-          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0D3B52] text-white text-xs font-semibold shadow-sm"
+          className="btn-coastal-shine inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0D3B52] text-white text-xs font-semibold shadow-sm"
         >
           <CalendarCheck className="w-4 h-4 text-[#DFC89F]" />
           Book Now

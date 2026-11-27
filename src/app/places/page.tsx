@@ -7,7 +7,7 @@ import { ALL_DESTINATIONS, PROPERTY_INFO } from "@/data/property";
 
 export default function PlacesPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF7F0]">
+    <div className="min-h-screen flex flex-col bg-[#F2E5D0]">
       <Navbar />
 
       <main className="flex-1 py-12 sm:py-16">
@@ -40,7 +40,7 @@ export default function PlacesPage() {
             {ALL_DESTINATIONS.map((dest) => (
               <div
                 key={dest.id}
-                className="group bg-[#FFFDF9] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E6DAC4] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col"
+                className="group bg-[#F8EFE0] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#D6BE99] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col"
               >
                 <div className="relative h-56 overflow-hidden">
                   <Image

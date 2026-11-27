@@ -3,11 +3,11 @@
 @theme inline {
   --color-ocean: #0D3B52;
   --color-teal: #156173;
-  --color-sand: #B69156;
+  --color-sand: #B68945;
   --color-sand-light: #DFC89F;
-  --color-ivory: #FBF7F0;
-  --color-linen: #F4EBDC;
-  --color-mist: #F5EFE4;
+  --color-ivory: #F2E5D0;
+  --color-linen: #E9D7BC;
+  --color-mist: #F8EFE0;
   --font-serif: var(--font-serif);
   --font-sans: var(--font-sans);
 }
@@ -18,4 +18,161 @@ html {
 
 .font-serif-display {
   font-family: var(--font-serif), Georgia, serif;
+}
+
+/* Lightweight realistic beach sand grain texture (cached SVG pattern, zero JS) */
+.sand-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='sandNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23sandNoise)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  mix-blend-mode: multiply;
+}
+
+/* GPU-composited lightweight coastal animations */
+@keyframes waveDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-2.5%, 3px, 0);
+  }
+}
+
+@keyframes waveDriftSlow {
+  0%,
+  100% {
+    transform: translate3d(-1.5%, 0, 0);
+  }
+  50% {
+    transform: translate3d(1.5%, -3px, 0);
+  }
+}
+
+@keyframes sandShimmer {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translate3d(2%, -1%, 0) scale(1.05);
+  }
+}
+
+@keyframes floatMote {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(10px, -16px, 0);
+    opacity: 0.7;
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-wave-drift {
+  animation: waveDrift 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-wave-drift-slow {
+  animation: waveDriftSlow 13s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sand-shimmer {
+  animation: sandShimmer 10s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-float-mote {
+  animation: floatMote 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-hero-up {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-in {
+  animation: modalZoomIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Warm coastal shine sweep on primary buttons */
+.btn-coastal-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-coastal-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+}
+
+.btn-coastal-shine:hover::after {
+  left: 140%;
+}
+
+/* Interactive warm sand card lift */
+.coastal-card-hover {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.coastal-card-hover:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: 0 20px 40px -15px rgba(13, 59, 82, 0.16);
+  border-color: #b68945;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave-drift,
+  .animate-wave-drift-slow,
+  .animate-sand-shimmer,
+  .animate-float-mote,
+  .animate-hero-up,
+  .animate-modal-in {
+    animation: none !important;
+  }
+  .coastal-card-hover:hover {
+    transform: none !important;
+  }
 }

@@ -14,7 +14,11 @@ export default function FaqAccordion() {
         return (
           <div
             key={item.question}
-            className="rounded-2xl border border-[#E6DAC4] bg-[#FFFDF9] overflow-hidden transition-shadow hover:shadow-md"
+            className={`rounded-2xl border overflow-hidden transition-all duration-300 ${
+              isOpen
+                ? "border-[#B68945] bg-[#F8EFE0] shadow-md"
+                : "border-[#D6BE99] bg-[#F8EFE0]/85 hover:bg-[#F8EFE0] hover:shadow-sm"
+            }`}
           >
             <button
               type="button"
@@ -25,16 +29,22 @@ export default function FaqAccordion() {
                 {item.question}
               </span>
               <ChevronDown
-                className={`w-5 h-5 text-[#B69156] shrink-0 transition-transform duration-200 ${
-                  isOpen ? "rotate-180" : ""
+                className={`w-5 h-5 text-[#9E7334] shrink-0 transition-transform duration-300 ${
+                  isOpen ? "rotate-180 text-[#0D3B52]" : ""
                 }`}
               />
             </button>
-            {isOpen && (
-              <div className="px-6 pb-5 text-sm sm:text-base text-[#566970] leading-relaxed border-t border-[#F3E9D8] pt-4">
-                {item.answer}
+            <div
+              className={`grid transition-all duration-300 ease-out ${
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="px-6 pb-5 text-sm sm:text-base text-[#4E4337] leading-relaxed border-t border-[#E6D4B5] pt-4">
+                  {item.answer}
+                </div>
               </div>
-            )}
+            </div>
           </div>
         );
       })}
