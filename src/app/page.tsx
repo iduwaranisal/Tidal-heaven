@@ -112,9 +112,9 @@ export default function HomePage() {
                 className="animate-hero-up mt-4 sm:mt-5 text-sm sm:text-base text-white/90 max-w-xl mx-auto leading-relaxed"
                 style={{ animationDelay: "360ms" }}
               >
-                A warm, peaceful coastal stay just a 3 minute walk from Mount
-                Lavinia Beach, with fast SLT Fiber 5G and plush Super King beds
-                (6 × 6.5 ft / 72&quot; × 78&quot;).
+                A warm, quiet coastal home just a 3 minute walk from Mount
+                Lavinia Beach. Wake up to soft sea breezes, cozy rooms and
+                golden sunsets by the shore.
               </p>
 
               <div
