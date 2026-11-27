@@ -30,8 +30,8 @@ export default function PlacesPage() {
               </h1>
               <p className="text-[#566970] mt-2.5 text-sm sm:text-base leading-relaxed">
                 From golden beaches 3 minutes away to Bellanwila Rajamaha
-                Viharaya, wetland walks and scenic coastal train rides — discover
-                everything nearby during your stay at {PROPERTY_INFO.name}.
+                Viharaya, wetland walks and coastal train rides. See everything
+                nearby during your stay at {PROPERTY_INFO.name}.
               </p>
             </div>
           </div>
@@ -87,7 +87,7 @@ export default function PlacesPage() {
                 Ready to explore Mount Lavinia?
               </h2>
               <p className="text-sm text-white/80 mt-1">
-                Book your stay at {PROPERTY_INFO.name} — starting at $30 USD per
+                Book your stay at {PROPERTY_INFO.name}, starting at $30 USD per
                 night.
               </p>
             </div>

@@ -299,7 +299,7 @@ export default function HomePage() {
                 </div>
                 <div>
                   <h3 className="font-serif-display text-xl font-semibold text-[#0D3B52]">
-                    Smart 3-Zone Shared Bathroom Design
+                    3 Separate Bathroom Spaces
                   </h3>
                   <p className="text-sm text-[#495B63] mt-0.5 leading-relaxed">
                     {SHARED_BATHROOM_NOTE}
@@ -611,7 +611,7 @@ export default function HomePage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-[#0D3B52]">
                     <div className="flex items-center gap-2 bg-[#EFE2CC] px-3.5 py-2.5 rounded-xl border border-[#D6BE99]">
                       <ShieldCheck className="w-4 h-4 text-[#9E7334] shrink-0" />
-                      <span>Always nearby for smooth check-in &amp; support</span>
+                      <span>Always nearby for easy check in &amp; help</span>
                     </div>
                     <div className="flex items-center gap-2 bg-[#EFE2CC] px-3.5 py-2.5 rounded-xl border border-[#D6BE99]">
                       <MessageCircle className="w-4 h-4 text-[#9E7334] shrink-0" />
