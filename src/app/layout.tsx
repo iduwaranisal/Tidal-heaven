@@ -32,7 +32,7 @@ export default function RootLayout({
     >
       <body className="relative min-h-screen flex flex-col bg-[#F2E5D0] text-[#123342] font-sans antialiased selection:bg-[#B68945] selection:text-white">
         <div
-          className="sand-grain-overlay pointer-events-none fixed inset-0 z-30 opacity-[0.05]"
+          className="sand-grain-overlay pointer-events-none fixed inset-0 z-0 opacity-[0.05]"
           aria-hidden="true"
         />
         {children}

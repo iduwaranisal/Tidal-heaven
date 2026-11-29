@@ -49,23 +49,19 @@ export default function HomePage() {
 
       <main className="flex-1">
         {/* HERO SECTION */}
-        <section className="relative min-h-[82vh] sm:min-h-[88vh] flex items-center overflow-hidden bg-[#0D3B52] pb-16 sm:pb-24">
+        <section className="relative z-10 min-h-[82vh] sm:min-h-[88vh] flex items-center overflow-hidden bg-[#0D3B52] pb-16 sm:pb-24">
           <Image
             src="/images/destinations/mount-lavinia-beach.jpg"
             alt="Mount Lavinia Beach near Tidal Haven"
             fill
             priority
-            className="object-cover opacity-50 scale-105 transition-transform duration-[2000ms]"
+            className="object-cover z-0 scale-105 transition-transform duration-[2000ms]"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0D3B52]/75 via-[#133D52]/55 to-[#2B2218]/85" />
+          <div className="absolute inset-0 z-10 bg-gradient-to-b from-[#082230]/40 via-[#082230]/20 to-[#082230]/45" />
 
-          {/* Sunlit golden coastal shimmer & lightweight drifting sand motes */}
+          {/* Lightweight drifting coastal sunlight motes */}
           <div
-            className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-radial from-[#DFC89F]/35 via-[#B69156]/15 to-transparent blur-3xl animate-sand-shimmer"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute inset-0 overflow-hidden"
+            className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
             aria-hidden="true"
           >
             <span className="absolute top-[22%] left-[14%] w-1.5 h-1.5 rounded-full bg-[#DFC89F]/70 animate-float-mote" />
@@ -83,20 +79,20 @@ export default function HomePage() {
             />
           </div>
 
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 w-full">
+          <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 w-full">
             <div className="max-w-3xl mx-auto text-center">
               {/* Line 1: Address */}
               <div
-                className="animate-hero-up inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-[#DFC89F]/40 text-[#DFC89F] text-[11px] sm:text-xs uppercase tracking-[0.2em] font-semibold mb-4"
+                className="animate-hero-up inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0D3B52]/70 backdrop-blur-md border border-[#DFC89F]/50 text-[#FFF5E1] text-[11px] sm:text-xs uppercase tracking-[0.2em] font-semibold mb-4 shadow-sm"
                 style={{ animationDelay: "60ms" }}
               >
-                <MapPin className="w-3.5 h-3.5 shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-[#DFC89F] shrink-0" />
                 {PROPERTY_INFO.shortAddress}
               </div>
 
               {/* Line 2: Brand Name */}
               <h1
-                className="animate-hero-up font-serif-display text-5xl sm:text-7xl lg:text-8xl font-semibold text-white leading-[1.02] tracking-tight drop-shadow-sm"
+                className="animate-hero-up font-serif-display text-5xl sm:text-7xl lg:text-8xl font-semibold text-white leading-[1.02] tracking-tight drop-shadow-[0_4px_20px_rgba(8,34,48,0.85)]"
                 style={{ animationDelay: "160ms" }}
               >
                 {PROPERTY_INFO.name}
@@ -104,14 +100,14 @@ export default function HomePage() {
 
               {/* Line 3: Tagline */}
               <p
-                className="animate-hero-up mt-3 sm:mt-4 font-serif-display text-xl sm:text-3xl text-[#DFC89F] italic tracking-wide"
+                className="animate-hero-up mt-3 sm:mt-4 font-serif-display text-xl sm:text-3xl text-[#FFF5E1] italic tracking-wide drop-shadow-[0_2px_12px_rgba(8,34,48,0.9)]"
                 style={{ animationDelay: "260ms" }}
               >
                 {PROPERTY_INFO.tagline}
               </p>
 
               <p
-                className="animate-hero-up mt-4 sm:mt-5 text-sm sm:text-base text-white/90 max-w-xl mx-auto leading-relaxed"
+                className="animate-hero-up mt-4 sm:mt-5 text-sm sm:text-base text-white max-w-xl mx-auto leading-relaxed drop-shadow-[0_2px_10px_rgba(8,34,48,0.95)]"
                 style={{ animationDelay: "360ms" }}
               >
                 A warm, quiet coastal home just a 3 minute walk from Mount
@@ -125,14 +121,14 @@ export default function HomePage() {
               >
                 <Link
                   href="/booking"
-                  className="btn-coastal-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 sm:py-4 rounded-xl bg-[#B69156] hover:bg-[#a37f46] hover:-translate-y-0.5 text-white font-semibold text-sm sm:text-base shadow-lg shadow-black/25 transition-all duration-300"
+                  className="btn-coastal-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 sm:py-4 rounded-xl bg-[#B69156] hover:bg-[#a37f46] hover:-translate-y-0.5 text-white font-semibold text-sm sm:text-base shadow-lg shadow-black/30 transition-all duration-300"
                 >
                   Book Your Stay
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="#rooms"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 sm:py-4 rounded-xl bg-white/15 hover:bg-white/25 hover:-translate-y-0.5 backdrop-blur-md border border-white/25 text-white font-semibold text-sm sm:text-base transition-all duration-300"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 sm:py-4 rounded-xl bg-[#0D3B52]/70 hover:bg-[#0D3B52]/90 hover:-translate-y-0.5 backdrop-blur-md border border-[#DFC89F]/45 text-white font-semibold text-sm sm:text-base shadow-md transition-all duration-300"
                 >
                   View Rooms &amp; Rates
                 </Link>
@@ -141,7 +137,7 @@ export default function HomePage() {
 
             {/* Quick Highlights Strip */}
             <div
-              className="animate-hero-up mt-10 sm:mt-14 max-w-4xl mx-auto bg-[#F8EFE0]/10 backdrop-blur-md border border-[#DFC89F]/25 rounded-2xl p-3.5 sm:p-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-white"
+              className="animate-hero-up mt-10 sm:mt-14 max-w-4xl mx-auto bg-[#0D3B52]/75 backdrop-blur-md border border-[#DFC89F]/35 rounded-2xl p-3.5 sm:p-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-white shadow-xl"
               style={{ animationDelay: "580ms" }}
             >
               <div className="flex items-center gap-2.5 sm:gap-3 p-1.5 rounded-xl hover:bg-white/10 transition-colors duration-300">
@@ -399,7 +395,7 @@ export default function HomePage() {
             </ScrollReveal>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
-              {TOURISM_DESTINATIONS.map((dest, idx) => (
+              {TOURISM_DESTINATIONS.slice(0, 3).map((dest, idx) => (
                 <ScrollReveal
                   key={dest.id}
                   delay={(idx % 3) * 100}
@@ -436,7 +432,7 @@ export default function HomePage() {
                 href="/places"
                 className="btn-coastal-shine inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#0D3B52] hover:bg-[#156173] hover:-translate-y-0.5 text-white font-semibold text-sm transition-all duration-300 shadow-sm group"
               >
-                View All Places to Visit
+                See All Places to Visit
                 <ArrowRight className="w-4 h-4 text-[#DFC89F] transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </ScrollReveal>

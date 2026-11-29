@@ -63,7 +63,7 @@ export const ROOMS: RoomOption[] = [
     priceUsd: 50,
     accessLabel: "Exclusive Full Access",
     tagline: "Private full apartment for families and friends",
-    beds: ['2 Super King Beds (6 × 6.5 ft / 72" × 78")'],
+    beds: ['2 Super King Beds (72" × 78")'],
     maxGuests: 4,
     sizeNote: "Full Apartment • Exclusive Access • 2 Bedrooms • Lounge & Kitchen",
     description:
@@ -77,7 +77,7 @@ export const ROOMS: RoomOption[] = [
       "/images/bathroom-shower.jpeg",
     ],
     highlights: [
-      '2 Super King Beds (6 × 6.5 ft / 72" × 78")',
+      '2 Super King Beds (72" × 78")',
       "Private use of the whole apartment (up to 4 guests)",
       "Air conditioning in both rooms",
       "SLT Fiber 5G & work desk",
@@ -91,7 +91,7 @@ export const ROOMS: RoomOption[] = [
     priceUsd: 30,
     accessLabel: "Shared Facilities",
     tagline: "Cozy Super King room for couples and solo guests",
-    beds: ['1 Super King Bed (6 × 6.5 ft / 72" × 78")'],
+    beds: ['1 Super King Bed (72" × 78")'],
     maxGuests: 2,
     sizeNote: "Super King Bed • Shared Lounge, Kitchen, Workspace & Bathroom",
     description:
@@ -104,7 +104,7 @@ export const ROOMS: RoomOption[] = [
       "/images/bathroom-vanity.jpeg",
     ],
     highlights: [
-      '1 Super King Bed (6 × 6.5 ft / 72" × 78")',
+      '1 Super King Bed (72" × 78")',
       "Shared Dedicated Workspace & SLT Fiber 5G",
       "Shared Kitchen, Lounge & Sitting Area",
       "Shared bathroom (3 separate spaces: Shower, Vanity & Toilet)",
@@ -118,7 +118,7 @@ export const ROOMS: RoomOption[] = [
     priceUsd: 30,
     accessLabel: "Shared Facilities",
     tagline: "Bright Super King room with coastal comfort",
-    beds: ['1 Super King Bed (6 × 6.5 ft / 72" × 78")'],
+    beds: ['1 Super King Bed (72" × 78")'],
     maxGuests: 2,
     sizeNote: "Super King Bed • Shared Lounge, Kitchen, Workspace & Bathroom",
     description:
@@ -131,7 +131,7 @@ export const ROOMS: RoomOption[] = [
       "/images/bathroom-vanity.jpeg",
     ],
     highlights: [
-      '1 Super King Bed (6 × 6.5 ft / 72" × 78")',
+      '1 Super King Bed (72" × 78")',
       "Shared Dedicated Workspace & SLT Fiber 5G",
       "Shared Kitchen, Lounge & Sitting Area",
       "Shared bathroom (3 separate spaces: Shower, Vanity & Toilet)",
