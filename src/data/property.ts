@@ -29,10 +29,10 @@ export interface FaqItem {
 }
 
 export const PROPERTY_INFO = {
-  name: "Tidal Haven",
+  name: "Tidal Heaven",
   subtitle: "Mount Lavinia, Sri Lanka",
   tagline: "Where Cozy Meets the Coast",
-  address: "Tidal Haven, 2B Peiris Road, Mount Lavinia, Sri Lanka",
+  address: "Tidal Heaven, 2B Peiris Road, Mount Lavinia, Sri Lanka",
   shortAddress: "2B Peiris Road, Mount Lavinia",
   hostName: "Chanaka",
   hostType: "Private Host",
@@ -40,17 +40,18 @@ export const PROPERTY_INFO = {
   hostBackground: "Frequent traveler who lived in the USA & Australia",
   hostImage: "/images/host-chanaka.jpg",
   hostBio:
-    "Hi there! I'm Chanaka, and I'm excited to welcome you to Tidal Haven in Mount Lavinia. Having lived in both the USA and Australia, I know what makes a stay feel easy and truly like home. I live right across the street, giving you full privacy to relax while knowing I'm just steps away for local beach tips, food spots or a quick fix.",
+    "Hi there! I'm Chanaka, and I'm excited to welcome you to Tidal Heaven in Mount Lavinia. Having lived in both the USA and Australia, I know what makes a stay feel easy and truly like home. I live right across the street, giving you full privacy to relax while knowing I'm just steps away for local beach tips, food spots or a quick fix.",
   phones: [
     { display: "077 944 9555", raw: "94779449555", tel: "+94779449555" },
     { display: "077 369 9555", raw: "94773699555", tel: "+94773699555" },
   ],
   wifiName: "SLT fiber 5G",
-  checkOutTime: "Strictly by 10:00 AM",
+  checkOutTime: "Strictly by 11:00 AM",
   googleMapsEmbedUrl:
     "https://maps.google.com/maps?q=Tidal+Heaven+%40+Mount+Lavinia,+2B+Peiris+Rd,+Mount+Lavinia&t=&z=17&ie=UTF8&iwloc=&output=embed",
   googleMapsLink:
     "https://www.google.com/maps/place/Tidal+Heaven+@+Mount+Lavinia,+2B+Peiris+Rd,+Dehiwala-Mount+Lavinia+10370/data=!4m2!3m1!1s0x3ae25be6b0ee4731:0x6fe69bdfe144505a",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61595235995853",
 };
 
 export const SHARED_BATHROOM_NOTE =
@@ -362,7 +363,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What time is check out and how do I return the keys?",
     answer:
-      "Check out is strictly by 10:00 AM. Please turn off the monitor, AC and lights, drop the keys in the downstairs Key Box and pull the door shut.",
+      "Check out is strictly by 11:00 AM. Please turn off the monitor, AC and lights, drop the keys in the downstairs Key Box and pull the door shut.",
   },
   {
     question: "Is parking available?",

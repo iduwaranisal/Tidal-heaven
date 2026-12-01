@@ -13,14 +13,14 @@ export default function Footer() {
             <div className="relative w-11 h-11 rounded-full overflow-hidden border border-[#DFC89F]/50 bg-[#FBF7F0] shrink-0">
               <Image
                 src="/images/logo.jpeg"
-                alt="Tidal Haven"
+                alt="Tidal Heaven"
                 fill
                 className="object-cover"
               />
             </div>
             <div>
               <h3 className="font-serif-display text-2xl font-semibold text-white leading-none">
-                Tidal Haven
+                Tidal Heaven
               </h3>
               <p className="text-[11px] text-[#DFC89F] tracking-wider uppercase mt-1">
                 {PROPERTY_INFO.tagline}
@@ -119,22 +119,40 @@ export default function Footer() {
               </a>
             ))}
           </div>
-          <a
-            href={`https://wa.me/${PROPERTY_INFO.phones[0].raw}?text=${encodeURIComponent(
-              "Hello Chanaka! I would like to ask about staying at Tidal Haven in Mount Lavinia."
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-2 px-4 py-2.5 rounded-xl bg-[#B69156] hover:bg-[#a37f46] text-white text-sm font-medium transition-colors"
-          >
-            <MessageCircle className="w-4 h-4 text-[#FFFDF9]" />
-            WhatsApp Host
-          </a>
+          <div className="flex flex-wrap gap-2 mt-2">
+            <a
+              href={`https://wa.me/${PROPERTY_INFO.phones[0].raw}?text=${encodeURIComponent(
+                "Hello Chanaka! I would like to ask about staying at Tidal Heaven in Mount Lavinia."
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#B69156] hover:bg-[#a37f46] text-white text-sm font-medium transition-colors"
+            >
+              <MessageCircle className="w-4 h-4 text-[#FFFDF9]" />
+              WhatsApp Host
+            </a>
+            <a
+              href={PROPERTY_INFO.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Tidal Heaven Facebook Page"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-colors"
+            >
+              <svg
+                className="w-4 h-4 text-[#DFC89F] fill-current"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+              </svg>
+              Facebook
+            </a>
+          </div>
         </div>
       </div>
 
       <div className="border-t border-white/10 py-4 px-4 text-center text-xs text-white/60">
-        © 2026 Tidal Haven, Mount Lavinia. 2B Peiris Road, Mount Lavinia, Sri Lanka.
+        © 2026 Tidal Heaven, Mount Lavinia. 2B Peiris Road, Mount Lavinia, Sri Lanka.
       </div>
     </footer>
   );

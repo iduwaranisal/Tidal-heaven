@@ -52,7 +52,7 @@ export default function HomePage() {
         <section className="relative z-10 min-h-[82vh] sm:min-h-[88vh] flex items-center overflow-hidden bg-[#0D3B52] pb-16 sm:pb-24">
           <Image
             src="/images/destinations/mount-lavinia-beach.jpg"
-            alt="Mount Lavinia Beach near Tidal Haven"
+            alt="Mount Lavinia Beach near Tidal Heaven"
             fill
             priority
             className="object-cover z-0 scale-105 transition-transform duration-[2000ms]"
@@ -361,7 +361,7 @@ export default function HomePage() {
               <div className="relative h-56 sm:h-96 rounded-2xl sm:rounded-3xl overflow-hidden shadow-md sm:translate-y-4 group">
                 <Image
                   src="/images/exterior-entrance.jpeg"
-                  alt="Tidal Haven Entrance"
+                  alt="Tidal Heaven Entrance"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
@@ -539,12 +539,12 @@ export default function HomePage() {
                     <Clock className="w-5 h-5" />
                   </div>
                   <h3 className="font-serif-display text-xl sm:text-2xl font-semibold text-[#0D3B52]">
-                    Check Out at 10:00 AM
+                    Check Out at 11:00 AM
                   </h3>
                   <p className="text-sm text-[#4E4337] leading-relaxed">
                     Check out is{" "}
                     <span className="font-semibold text-[#0D3B52]">
-                      strictly by 10:00 AM
+                      strictly by 11:00 AM
                     </span>
                     . Turn off the monitor, AC and lights, drop the keys in the
                     downstairs Key Box and pull the door shut.
@@ -628,7 +628,7 @@ export default function HomePage() {
                   <div className="pt-2 flex flex-wrap gap-3">
                     <a
                       href={`https://wa.me/${PROPERTY_INFO.phones[0].raw}?text=${encodeURIComponent(
-                        "Hello Chanaka! I would like to inquire about staying at Tidal Haven."
+                        "Hello Chanaka! I would like to inquire about staying at Tidal Heaven."
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -643,6 +643,21 @@ export default function HomePage() {
                     >
                       <Phone className="w-4 h-4 text-[#9E7334]" />
                       Call {PROPERTY_INFO.phones[0].display}
+                    </a>
+                    <a
+                      href={PROPERTY_INFO.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#F8EFE0] hover:bg-[#E9D7BC] hover:-translate-y-0.5 text-[#0D3B52] border border-[#D6BE99] text-sm font-semibold transition-all duration-300"
+                    >
+                      <svg
+                        className="w-4 h-4 text-[#9E7334] fill-current"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                      </svg>
+                      Facebook Page
                     </a>
                   </div>
                 </div>
@@ -716,7 +731,7 @@ export default function HomePage() {
                 className="lg:col-span-7 rounded-2xl sm:rounded-3xl overflow-hidden border border-[#D6BE99] shadow-sm min-h-[300px] sm:min-h-[380px] bg-[#E9D7BC]"
               >
                 <iframe
-                  title="Tidal Haven Mount Lavinia Map"
+                  title="Tidal Heaven Mount Lavinia Map"
                   src={PROPERTY_INFO.googleMapsEmbedUrl}
                   className="w-full h-full min-h-[300px] sm:min-h-[380px] border-0"
                   loading="lazy"
@@ -799,7 +814,7 @@ export default function HomePage() {
       <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#F2E5D0]/95 backdrop-blur-md border-t border-[#D6BE99] px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
         <div>
           <p className="font-serif-display text-lg font-semibold text-[#0D3B52] leading-none">
-            Tidal Haven
+            Tidal Heaven
           </p>
           <p className="text-[11px] text-[#4E4337] mt-0.5">
             From $30 / night • 3 min to Beach

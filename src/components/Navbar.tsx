@@ -57,14 +57,14 @@ export default function Navbar() {
           <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-[#B69156]/60 shadow-sm bg-[#F8EFE0] shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
             <Image
               src="/images/logo.jpeg"
-              alt="Tidal Haven Mount Lavinia Logo"
+              alt="Tidal Heaven Mount Lavinia Logo"
               fill
               className="object-cover"
             />
           </div>
           <div>
             <span className="font-serif-display text-xl sm:text-2xl font-semibold tracking-wide text-[#0D3B52] block leading-none transition-colors group-hover:text-[#156173]">
-              Tidal Haven
+              Tidal Heaven
             </span>
             <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#9E7334] font-medium">
               Mount Lavinia

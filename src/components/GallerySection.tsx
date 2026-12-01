@@ -119,7 +119,7 @@ export default function GallerySection() {
                 {selectedImage.title}
               </span>
               <span className="text-[11px] text-[#DFC89F] uppercase tracking-wider">
-                Tidal Haven
+                Tidal Heaven
               </span>
             </div>
           </div>

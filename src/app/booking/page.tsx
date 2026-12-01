@@ -261,7 +261,7 @@ function BookingContent() {
       .join(", ");
 
     return [
-      `Hello ${PROPERTY_INFO.hostName}! I would like to book *Tidal Haven @ Mount Lavinia*:`,
+      `Hello ${PROPERTY_INFO.hostName}! I would like to book *Tidal Heaven @ Mount Lavinia*:`,
       `• Option: ${selectedRoom.name} ($${selectedRoom.priceUsd} USD/night)`,
       `• Check-In: ${formatReadableDate(checkIn)}`,
       `• Check-Out: ${formatReadableDate(checkOut)} (${nights} night${
@@ -305,7 +305,7 @@ function BookingContent() {
           className="inline-flex items-center gap-2 text-sm font-medium text-[#156173] hover:text-[#0D3B52]"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to Tidal Haven Home
+          Back to Tidal Heaven Home
         </Link>
         <h1 className="font-serif-display text-3xl sm:text-5xl font-semibold text-[#0D3B52] mt-3">
           Book Your Stay
@@ -408,7 +408,7 @@ function BookingContent() {
               />
               <SingleCalendar
                 title="Check-Out Date"
-                subtitle="Departure Calendar (By 10:00 AM)"
+                subtitle="Departure Calendar (By 11:00 AM)"
                 selectedDate={checkOut}
                 minDate={minCheckOut}
                 onSelect={setCheckOut}
@@ -602,7 +602,7 @@ function BookingContent() {
             <div className="space-y-2 text-xs text-white/80">
               <div className="flex items-start gap-2">
                 <Clock className="w-4 h-4 text-[#DFC89F] shrink-0 mt-0.5" />
-                <span>Check-out strictly by 10:00 AM (Key Box drop-off).</span>
+                <span>Check-out strictly by 11:00 AM (Key Box drop-off).</span>
               </div>
               <div className="flex items-start gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#DFC89F] shrink-0 mt-0.5" />
