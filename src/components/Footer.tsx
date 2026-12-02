@@ -13,18 +13,20 @@ function getCrispLogoUrl(url: string) {
   return url;
 }
 
-export default function Footer() {
+export default function Footer({ initialLogo }: { initialLogo?: string } = {}) {
   const [logoSrc, setLogoSrc] = useState(
-    "https://res.cloudinary.com/e45fjydn/image/upload/v1796205788/tidal-heaven/logo.jpg"
+    initialLogo ||
+      "https://res.cloudinary.com/e45fjydn/image/upload/v1796205788/tidal-heaven/logo.jpg"
   );
 
   useEffect(() => {
+    if (initialLogo) return;
     getSiteDataAction()
       .then((d) => {
         if (d.settings?.logoImage) setLogoSrc(d.settings.logoImage);
       })
       .catch(() => {});
-  }, []);
+  }, [initialLogo]);
 
   return (
     <footer className="bg-[#0D3B52] text-white/90 mt-auto pb-20 sm:pb-0">

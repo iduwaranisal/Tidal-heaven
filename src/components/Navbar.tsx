@@ -21,21 +21,23 @@ function getCrispLogoUrl(url: string) {
   return url;
 }
 
-export default function Navbar() {
+export default function Navbar({ initialLogo }: { initialLogo?: string } = {}) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [logoSrc, setLogoSrc] = useState(
-    "https://res.cloudinary.com/e45fjydn/image/upload/v1796205788/tidal-heaven/logo.jpg"
+    initialLogo ||
+      "https://res.cloudinary.com/e45fjydn/image/upload/v1796205788/tidal-heaven/logo.jpg"
   );
 
   useEffect(() => {
+    if (initialLogo) return;
     getSiteDataAction()
       .then((d) => {
         if (d.settings?.logoImage) setLogoSrc(d.settings.logoImage);
       })
       .catch(() => {});
-  }, []);
+  }, [initialLogo]);
 
   useEffect(() => {
     const onScroll = () => {

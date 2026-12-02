@@ -17,14 +17,20 @@ interface ReviewItem {
   source?: string;
 }
 
-export default function GuestStoriesSection() {
+export default function GuestStoriesSection({
+  initialReviews,
+}: {
+  initialReviews?: ReviewItem[];
+} = {}) {
   const [reviews, setReviews] = useState<ReviewItem[]>(() =>
-    GUEST_TESTIMONIALS.map((t) => ({
-      name: t.author,
-      location: t.origin,
-      rating: 5,
-      quote: t.quote,
-    }))
+    initialReviews && initialReviews.length > 0
+      ? initialReviews
+      : GUEST_TESTIMONIALS.map((t) => ({
+          name: t.author,
+          location: t.origin,
+          rating: 5,
+          quote: t.quote,
+        }))
   );
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState("");
@@ -35,6 +41,7 @@ export default function GuestStoriesSection() {
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
+    if (initialReviews && initialReviews.length > 0) return;
     getApprovedReviewsAction()
       .then((list) => {
         if (Array.isArray(list) && list.length > 0) {
@@ -42,7 +49,7 @@ export default function GuestStoriesSection() {
         }
       })
       .catch(() => {});
-  }, []);
+  }, [initialReviews]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -7,8 +7,14 @@ import { GALLERY_IMAGES } from "@/data/property";
 import ScrollReveal from "@/components/ScrollReveal";
 import { getSiteDataAction } from "@/app/actions/public";
 
-export default function GallerySection() {
-  const [images, setImages] = useState(GALLERY_IMAGES);
+export default function GallerySection({
+  initialImages,
+}: {
+  initialImages?: Array<{ src: string; title: string; category: string }>;
+} = {}) {
+  const [images, setImages] = useState(
+    initialImages && initialImages.length > 0 ? initialImages : GALLERY_IMAGES
+  );
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedImage, setSelectedImage] = useState<{
     src: string;
@@ -16,6 +22,7 @@ export default function GallerySection() {
   } | null>(null);
 
   useEffect(() => {
+    if (initialImages && initialImages.length > 0) return;
     getSiteDataAction()
       .then((d) => {
         if (Array.isArray(d.gallery) && d.gallery.length > 0) {
@@ -23,7 +30,7 @@ export default function GallerySection() {
         }
       })
       .catch(() => {});
-  }, []);
+  }, [initialImages]);
 
   const categories = useMemo(() => {
     const cats = Array.from(new Set(images.map((i) => i.category).filter(Boolean)));

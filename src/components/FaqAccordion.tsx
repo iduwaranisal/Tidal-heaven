@@ -5,11 +5,18 @@ import { ChevronDown } from "lucide-react";
 import { FAQ_ITEMS, FaqItem } from "@/data/property";
 import { getSiteDataAction } from "@/app/actions/public";
 
-export default function FaqAccordion() {
-  const [faqs, setFaqs] = useState<FaqItem[]>(FAQ_ITEMS);
+export default function FaqAccordion({
+  initialFaqs,
+}: {
+  initialFaqs?: FaqItem[];
+} = {}) {
+  const [faqs, setFaqs] = useState<FaqItem[]>(
+    initialFaqs && initialFaqs.length > 0 ? initialFaqs : FAQ_ITEMS
+  );
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   useEffect(() => {
+    if (initialFaqs && initialFaqs.length > 0) return;
     getSiteDataAction()
       .then((d) => {
         if (Array.isArray(d.settings?.faqs) && d.settings.faqs.length > 0) {
@@ -17,7 +24,7 @@ export default function FaqAccordion() {
         }
       })
       .catch(() => {});
-  }, []);
+  }, [initialFaqs]);
 
   return (
     <div className="space-y-3">
