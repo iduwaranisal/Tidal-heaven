@@ -2,9 +2,15 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { MapPin, Phone, Wifi, Clock, MessageCircle } from "lucide-react";
 import { PROPERTY_INFO } from "@/data/property";
+
+function getCrispLogoUrl(url: string) {
+  if (url.includes("res.cloudinary.com") && url.includes("/upload/")) {
+    return url.replace("/upload/", "/upload/w_256,h_256,c_fit,q_100,e_sharpen:80/");
+  }
+  return url;
+}
 
 export default function Footer() {
   const [logoSrc, setLogoSrc] = useState(
@@ -26,12 +32,12 @@ export default function Footer() {
         {/* Brand */}
         <div className="space-y-3">
           <div className="flex items-center gap-3">
-            <div className="relative w-11 h-11 rounded-full overflow-hidden border border-[#DFC89F]/50 bg-[#FBF7F0] shrink-0">
-              <Image
-                src={logoSrc}
+            <div className="relative w-13 h-13 rounded-full overflow-hidden border border-[#DFC89F]/60 bg-white shrink-0">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={getCrispLogoUrl(logoSrc)}
                 alt="Tidal Heaven"
-                fill
-                className="object-cover"
+                className="w-full h-full object-contain p-0.5"
               />
             </div>
             <div>

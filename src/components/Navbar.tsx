@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Menu, X, CalendarCheck } from "lucide-react";
 
 const NAV_LINKS = [
@@ -13,6 +12,13 @@ const NAV_LINKS = [
   { label: "FAQ", href: "/#faq" },
   { label: "Location", href: "/#location" },
 ];
+
+function getCrispLogoUrl(url: string) {
+  if (url.includes("res.cloudinary.com") && url.includes("/upload/")) {
+    return url.replace("/upload/", "/upload/w_256,h_256,c_fit,q_100,e_sharpen:80/");
+  }
+  return url;
+}
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -66,16 +72,12 @@ export default function Navbar() {
         }`}
       >
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group">
-          <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border border-[#B69156]/60 shadow-sm bg-[#F8EFE0] shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
-            <Image
-              src={logoSrc}
+          <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-[#B69156]/70 shadow-sm bg-white shrink-0 transition-transform duration-300 group-hover:scale-105">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={getCrispLogoUrl(logoSrc)}
               alt="Tidal Heaven Mount Lavinia Logo"
-              fill
-              sizes="(max-width: 640px) 88px, 96px"
-              quality={100}
-              priority
-              unoptimized
-              className="object-cover"
+              className="w-full h-full object-contain p-0.5"
             />
           </div>
           <div>
