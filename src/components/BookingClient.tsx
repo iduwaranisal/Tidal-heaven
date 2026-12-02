@@ -409,26 +409,28 @@ function BookingContent({
   const selectedRoom =
     rooms.find((r) => r.id === selectedRoomId) ?? rooms[0];
 
-  const [blockedDates, setBlockedDates] = useState<string[]>(
-    initialBlockedByRoom[selectedRoomId] || []
+  const [blockedByRoom, setBlockedByRoom] = useState<Record<string, string[]>>(
+    initialBlockedByRoom
+  );
+
+  const blockedDates = useMemo(
+    () => blockedByRoom[selectedRoomId] || [],
+    [blockedByRoom, selectedRoomId]
   );
 
   useEffect(() => {
-    if (initialBlockedByRoom[selectedRoomId]) {
-      setBlockedDates(initialBlockedByRoom[selectedRoomId]);
-    }
     let active = true;
     getBlockedDatesAction(selectedRoomId)
       .then((dates) => {
         if (active && Array.isArray(dates)) {
-          setBlockedDates(dates);
+          setBlockedByRoom((prev) => ({ ...prev, [selectedRoomId]: dates }));
         }
       })
       .catch(() => {});
     return () => {
       active = false;
     };
-  }, [selectedRoomId, initialBlockedByRoom]);
+  }, [selectedRoomId]);
 
   const blockedSet = useMemo(() => new Set(blockedDates), [blockedDates]);
 
