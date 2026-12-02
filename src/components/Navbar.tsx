@@ -15,7 +15,7 @@ const NAV_LINKS = [
 
 function getCrispLogoUrl(url: string) {
   if (url.includes("res.cloudinary.com") && url.includes("/upload/")) {
-    return url.replace("/upload/", "/upload/w_256,h_256,c_fit,q_100,e_sharpen:80/");
+    return url.replace("/upload/", "/upload/w_256,h_256,c_fill,g_center,q_100,e_sharpen:80/");
   }
   return url;
 }
@@ -72,12 +72,12 @@ export default function Navbar() {
         }`}
       >
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group">
-          <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-[#B69156]/70 shadow-sm bg-white shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-[#B69156]/70 shadow-sm shrink-0 transition-transform duration-300 group-hover:scale-105">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={getCrispLogoUrl(logoSrc)}
               alt="Tidal Heaven Mount Lavinia Logo"
-              className="w-full h-full object-contain p-0.5"
+              className="w-full h-full object-cover"
             />
           </div>
           <div>
