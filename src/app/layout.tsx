@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -14,10 +15,76 @@ const jakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
+export const viewport: Viewport = {
+  themeColor: "#0D3B52",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: "Tidal Heaven @ Mount Lavinia | Warm Coastal Apartment & Suites",
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: {
+    default: "Tidal Heaven | Coastal Apartment & Super King Suites in Mount Lavinia",
+    template: `%s | ${SITE_NAME}`,
+  },
   description:
-    "Where Cosy Meets the Coast. Book your stay at Tidal Heaven, 2B Peiris Road, Mount Lavinia, Sri Lanka. 3 minutes from Mount Lavinia Beach with SLT Fiber 5G, workspace and Super King suites.",
+    "Where Cosy Meets the Coast. Book directly at Tidal Heaven, 2B Peiris Road, Mount Lavinia, Sri Lanka. 3 minutes from Mount Lavinia Beach with Super King beds, SLT Fiber 5G Wi-Fi, workspace, and free parking.",
+  keywords: [
+    "Tidal Heaven",
+    "Tidal Heaven Mount Lavinia",
+    "Mount Lavinia apartment",
+    "Mount Lavinia beach accommodation",
+    "Sri Lanka coastal apartment",
+    "Mount Lavinia suites",
+    "Colombo beach stay",
+    "holiday apartment Mount Lavinia",
+    "remote work apartment Sri Lanka",
+    "Super King suite Mount Lavinia",
+    "2B Peiris Road Mount Lavinia",
+  ],
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "travel",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: "Tidal Heaven | Coastal Apartment & Super King Suites in Mount Lavinia",
+    description:
+      "Where Cosy Meets the Coast. Stay 3 minutes from Mount Lavinia Beach with Super King beds, SLT Fiber 5G, dedicated workspace, and direct booking rates.",
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Tidal Heaven — Coastal Apartment & Suites in Mount Lavinia, Sri Lanka",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tidal Heaven | Coastal Apartment & Super King Suites in Mount Lavinia",
+    description:
+      "Where Cosy Meets the Coast. Stay 3 minutes from Mount Lavinia Beach in Sri Lanka with Super King beds and SLT Fiber 5G.",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({
