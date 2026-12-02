@@ -97,11 +97,15 @@ export default function AdminPage() {
 
   const saveSettings = async () => {
     if (!settings) return;
-    await fetch("/api/admin/content", {
+    const res = await fetch("/api/admin/content", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ type: "settings", data: settings }),
     });
+    if (!res.ok) {
+      flash("Error: Failed to save settings");
+      return;
+    }
     flash("Settings saved!");
   };
 

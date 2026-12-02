@@ -31,14 +31,17 @@ export async function PUT(req: NextRequest) {
   const db = await getDb();
 
   if (type === "settings") {
+    const cleanData = { ...data };
+    delete cleanData._id;
     await db
       .collection("settings")
-      .updateOne({ key: "site_settings" }, { $set: data }, { upsert: true });
+      .updateOne({ key: "site_settings" }, { $set: cleanData }, { upsert: true });
     return NextResponse.json({ ok: true });
   }
 
   if (type === "room") {
     const { id, ...rest } = data;
+    delete rest._id;
     await db.collection("rooms").updateOne({ id }, { $set: rest });
     return NextResponse.json({ ok: true });
   }
