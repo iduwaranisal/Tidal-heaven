@@ -6,6 +6,8 @@ import {
   GUEST_TESTIMONIALS,
   LONG_STAY_DISCOUNTS,
   USD_TO_LKR_RATE,
+  PROPERTY_INFO,
+  FAQ_ITEMS,
 } from "@/data/property";
 
 let seeded = false;
@@ -31,6 +33,24 @@ export async function ensureSeeded() {
       logoImage: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205788/tidal-heaven/logo.jpg",
       aboutImage1: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205782/tidal-heaven/exterior-entrance.jpg",
       aboutImage2: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205765/tidal-heaven/beach-sign.jpg",
+      propertyInfo: {
+        name: PROPERTY_INFO.name,
+        subtitle: PROPERTY_INFO.subtitle,
+        tagline: PROPERTY_INFO.tagline,
+        shortAddress: PROPERTY_INFO.shortAddress,
+        address: PROPERTY_INFO.address,
+        heroDescription:
+          "A warm, quiet coastal home just a 3 minute walk from Mount Lavinia Beach. Wake up to soft sea breezes, cosy rooms and golden sunsets by the shore.",
+        hostName: PROPERTY_INFO.hostName,
+        hostBio: PROPERTY_INFO.hostBio,
+        hostLanguages: PROPERTY_INFO.hostLanguages,
+        hostBackground: PROPERTY_INFO.hostBackground,
+        phone1: PROPERTY_INFO.phones[0].display,
+        phone2: PROPERTY_INFO.phones[1].display,
+        wifiName: PROPERTY_INFO.wifiName,
+        checkOutTime: PROPERTY_INFO.checkOutTime,
+      },
+      faqs: FAQ_ITEMS,
       icalImports: {
         "two-bedroom-full-apartment": [],
         "superior-king-room-1": [],

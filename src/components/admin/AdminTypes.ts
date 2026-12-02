@@ -1,4 +1,26 @@
-export type AdminTab = "bookings" | "ical" | "rooms" | "gallery" | "places";
+export type AdminTab = "bookings" | "ical" | "rooms" | "gallery" | "places" | "content";
+
+export interface FaqEntry {
+  question: string;
+  answer: string;
+}
+
+export interface PropertyInfoSettings {
+  name: string;
+  subtitle: string;
+  tagline: string;
+  shortAddress: string;
+  address: string;
+  heroDescription: string;
+  hostName: string;
+  hostBio: string;
+  hostLanguages: string;
+  hostBackground: string;
+  phone1: string;
+  phone2: string;
+  wifiName: string;
+  checkOutTime: string;
+}
 
 export interface Booking {
   _id: string;
@@ -24,6 +46,7 @@ export interface Room {
   maxGuests: number;
   image?: string;
   gallery?: string[];
+  highlights?: string[];
 }
 
 export interface SiteSettings {
@@ -36,6 +59,8 @@ export interface SiteSettings {
   aboutImage1?: string;
   aboutImage2?: string;
   icalImports: Record<string, string | string[]>;
+  propertyInfo?: PropertyInfoSettings;
+  faqs?: FaqEntry[];
 }
 
 export interface GalleryItem {

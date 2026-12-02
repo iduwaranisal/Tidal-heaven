@@ -58,6 +58,23 @@ export default function HomePage() {
   const [hostImage, setHostImage] = useState(PROPERTY_INFO.hostImage);
   const [aboutImage1, setAboutImage1] = useState("https://res.cloudinary.com/e45fjydn/image/upload/v1796205782/tidal-heaven/exterior-entrance.jpg");
   const [aboutImage2, setAboutImage2] = useState("https://res.cloudinary.com/e45fjydn/image/upload/v1796205765/tidal-heaven/beach-sign.jpg");
+  const [info, setInfo] = useState({
+    name: PROPERTY_INFO.name,
+    subtitle: PROPERTY_INFO.subtitle,
+    tagline: PROPERTY_INFO.tagline,
+    shortAddress: PROPERTY_INFO.shortAddress,
+    address: PROPERTY_INFO.address,
+    heroDescription:
+      "A warm, quiet coastal home just a 3 minute walk from Mount Lavinia Beach. Wake up to soft sea breezes, cosy rooms and golden sunsets by the shore.",
+    hostName: PROPERTY_INFO.hostName,
+    hostBio: PROPERTY_INFO.hostBio,
+    hostLanguages: PROPERTY_INFO.hostLanguages,
+    hostBackground: PROPERTY_INFO.hostBackground,
+    phone1: PROPERTY_INFO.phones[0].display,
+    phone2: PROPERTY_INFO.phones[1].display,
+    wifiName: PROPERTY_INFO.wifiName,
+    checkOutTime: PROPERTY_INFO.checkOutTime,
+  });
 
   useEffect(() => {
     getSiteDataAction()
@@ -71,6 +88,7 @@ export default function HomePage() {
         if (d.settings?.hostImage) setHostImage(d.settings.hostImage);
         if (d.settings?.aboutImage1) setAboutImage1(d.settings.aboutImage1);
         if (d.settings?.aboutImage2) setAboutImage2(d.settings.aboutImage2);
+        if (d.settings?.propertyInfo) setInfo(d.settings.propertyInfo);
       })
       .catch(() => {});
   }, []);
@@ -122,7 +140,7 @@ export default function HomePage() {
                 style={{ animationDelay: "60ms" }}
               >
                 <MapPin className="w-3.5 h-3.5 text-[#DFC89F] shrink-0" />
-                {PROPERTY_INFO.shortAddress}
+                {info.shortAddress}
               </div>
 
               {/* Line 2: Brand Name */}
@@ -130,7 +148,7 @@ export default function HomePage() {
                 className="animate-hero-up font-serif-display text-5xl sm:text-7xl lg:text-8xl font-semibold text-white leading-[1.02] tracking-tight drop-shadow-[0_4px_20px_rgba(8,34,48,0.85)]"
                 style={{ animationDelay: "160ms" }}
               >
-                {PROPERTY_INFO.name}
+                {info.name}
               </h1>
 
               {/* Line 3: Tagline */}
@@ -138,16 +156,14 @@ export default function HomePage() {
                 className="animate-hero-up mt-3 sm:mt-4 font-serif-display text-xl sm:text-3xl text-[#FFF5E1] italic tracking-wide drop-shadow-[0_2px_12px_rgba(8,34,48,0.9)]"
                 style={{ animationDelay: "260ms" }}
               >
-                {PROPERTY_INFO.tagline}
+                {info.tagline}
               </p>
 
               <p
                 className="animate-hero-up mt-4 sm:mt-5 text-sm sm:text-base font-semibold sm:font-medium text-white max-w-xl mx-auto leading-relaxed bg-[#082230]/45 sm:bg-transparent backdrop-blur-[2px] sm:backdrop-blur-none px-3.5 py-2.5 sm:p-0 rounded-xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]"
                 style={{ animationDelay: "360ms" }}
               >
-                A warm, quiet coastal home just a 3 minute walk from Mount
-                Lavinia Beach. Wake up to soft sea breezes, cosy rooms and
-                golden sunsets by the shore.
+                {info.heroDescription}
               </p>
 
               <div
@@ -671,12 +687,12 @@ export default function HomePage() {
                       {PROPERTY_INFO.hostType}
                     </span>
                     <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#0D3B52] mt-1">
-                      Hosted by {PROPERTY_INFO.hostName}
+                      Hosted by {info.hostName}
                     </h2>
                   </div>
 
                   <p className="text-sm sm:text-base text-[#495B63] leading-relaxed">
-                    {PROPERTY_INFO.hostBio}
+                    {info.hostBio}
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-[#0D3B52]">
@@ -686,7 +702,7 @@ export default function HomePage() {
                     </div>
                     <div className="flex items-center gap-2 bg-[#EFE2CC] px-3.5 py-2.5 rounded-xl border border-[#D6BE99]">
                       <Globe className="w-4 h-4 text-[#9E7334] shrink-0" />
-                      <span>Speaks {PROPERTY_INFO.hostLanguages}</span>
+                      <span>Speaks {info.hostLanguages}</span>
                     </div>
                     <div className="flex items-center gap-2 bg-[#EFE2CC] px-3.5 py-2.5 rounded-xl border border-[#D6BE99]">
                       <ShieldCheck className="w-4 h-4 text-[#9E7334] shrink-0" />
@@ -787,17 +803,17 @@ export default function HomePage() {
                     Location
                   </span>
                   <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold">
-                    {PROPERTY_INFO.name}
+                    {info.name}
                   </h2>
                   <p className="text-sm text-white/80 leading-relaxed">
-                    2B Peiris Road, Mount Lavinia. Just 10 meters off Galle Road
+                    {info.shortAddress}. Just 10 meters off Galle Road
                     and a 3 minute walk to the beach.
                   </p>
 
                   <div className="space-y-2.5 pt-2 text-sm">
                     <div className="flex items-start gap-3">
                       <MapPin className="w-5 h-5 text-[#DFC89F] shrink-0 mt-0.5" />
-                      <span>{PROPERTY_INFO.address}</span>
+                      <span>{info.address}</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <Coffee className="w-5 h-5 text-[#DFC89F] shrink-0" />
@@ -806,7 +822,7 @@ export default function HomePage() {
                     <div className="flex items-center gap-3">
                       <Phone className="w-5 h-5 text-[#DFC89F] shrink-0" />
                       <span>
-                        {PROPERTY_INFO.hostName}: 077 944 9555 / 077 369 9555
+                        {info.hostName}: {info.phone1} / {info.phone2}
                       </span>
                     </div>
                   </div>
@@ -851,7 +867,7 @@ export default function HomePage() {
       <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#F2E5D0]/95 backdrop-blur-md border-t border-[#D6BE99] px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
         <div>
           <p className="font-serif-display text-lg font-semibold text-[#0D3B52] leading-none">
-            Tidal Heaven
+            {info.name}
           </p>
           <p className="text-[11px] text-[#4E4337] mt-0.5">
             From $30 / night • 3 min to Beach

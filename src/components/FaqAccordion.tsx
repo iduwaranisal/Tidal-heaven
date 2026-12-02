@@ -1,15 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
-import { FAQ_ITEMS } from "@/data/property";
+import { FAQ_ITEMS, FaqItem } from "@/data/property";
+import { getSiteDataAction } from "@/app/actions/public";
 
 export default function FaqAccordion() {
+  const [faqs, setFaqs] = useState<FaqItem[]>(FAQ_ITEMS);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  useEffect(() => {
+    getSiteDataAction()
+      .then((d) => {
+        if (Array.isArray(d.settings?.faqs) && d.settings.faqs.length > 0) {
+          setFaqs(d.settings.faqs);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <div className="space-y-3">
-      {FAQ_ITEMS.map((item, idx) => {
+      {faqs.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
           <div

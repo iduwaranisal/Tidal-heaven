@@ -185,20 +185,40 @@ export default function RoomsPricingTab({
                 </div>
               </div>
 
-              <div className="flex-1">
-                <label className="text-[11px] font-semibold text-[#4B6875]">
-                  Description
-                </label>
-                <textarea
-                  rows={4}
-                  value={room.description}
-                  onChange={(e) => {
-                    const next = [...rooms];
-                    next[idx] = { ...room, description: e.target.value };
-                    setRooms(next);
-                  }}
-                  className="mt-1 w-full px-3 py-2 rounded-xl border border-[#DCCBB2] bg-[#FAF6F0] text-xs leading-relaxed"
-                />
+              <div className="flex-1 space-y-2.5">
+                <div>
+                  <label className="text-[11px] font-semibold text-[#4B6875]">
+                    Description
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={room.description}
+                    onChange={(e) => {
+                      const next = [...rooms];
+                      next[idx] = { ...room, description: e.target.value };
+                      setRooms(next);
+                    }}
+                    className="mt-1 w-full px-3 py-2 rounded-xl border border-[#DCCBB2] bg-[#FAF6F0] text-xs leading-relaxed"
+                  />
+                </div>
+                <div>
+                  <label className="text-[11px] font-semibold text-[#4B6875]">
+                    Highlights (one per line)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={(room.highlights || []).join("\n")}
+                    onChange={(e) => {
+                      const next = [...rooms];
+                      next[idx] = {
+                        ...room,
+                        highlights: e.target.value.split("\n"),
+                      };
+                      setRooms(next);
+                    }}
+                    className="mt-1 w-full px-3 py-2 rounded-xl border border-[#DCCBB2] bg-[#FAF6F0] text-xs leading-relaxed"
+                  />
+                </div>
               </div>
 
               <button

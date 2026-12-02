@@ -51,6 +51,8 @@ export async function getSiteDataAction() {
           aboutImage2:
             settings.aboutImage2 ||
             "https://res.cloudinary.com/e45fjydn/image/upload/v1796205765/tidal-heaven/beach-sign.jpg",
+          propertyInfo: settings.propertyInfo || null,
+          faqs: settings.faqs || null,
         }
       : null,
     gallery,

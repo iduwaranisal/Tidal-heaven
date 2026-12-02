@@ -11,6 +11,7 @@ import {
   LogOut,
   ArrowLeft,
   ShieldCheck,
+  FileText,
 } from "lucide-react";
 import {
   AdminTab,
@@ -26,6 +27,7 @@ import IcalSyncTab from "@/components/admin/IcalSyncTab";
 import RoomsPricingTab from "@/components/admin/RoomsPricingTab";
 import ImagesGalleryTab from "@/components/admin/ImagesGalleryTab";
 import PlacesReviewsTab from "@/components/admin/PlacesReviewsTab";
+import SiteContentTab from "@/components/admin/SiteContentTab";
 import {
   checkAdminAuthAction,
   loginAdminAction,
@@ -174,6 +176,7 @@ export default function AdminPage() {
     ["rooms", "Rooms & Pricing", Settings],
     ["gallery", "Images & Gallery", ImageIcon],
     ["places", "Places & Reviews", MapPin],
+    ["content", "Site Content & FAQs", FileText],
   ];
 
   return (
@@ -280,6 +283,13 @@ export default function AdminPage() {
               reviews={reviews}
               onRefresh={loadAll}
               flash={flash}
+            />
+          )}
+          {tab === "content" && settings && (
+            <SiteContentTab
+              settings={settings}
+              setSettings={setSettings}
+              onSaveSettings={saveSettings}
             />
           )}
         </main>
