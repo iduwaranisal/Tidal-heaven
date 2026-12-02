@@ -18,6 +18,18 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [logoSrc, setLogoSrc] = useState(
+    "https://res.cloudinary.com/e45fjydn/image/upload/v1796205788/tidal-heaven/logo.jpg"
+  );
+
+  useEffect(() => {
+    fetch("/api/site-data")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.settings?.logoImage) setLogoSrc(d.settings.logoImage);
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -54,11 +66,15 @@ export default function Navbar() {
         }`}
       >
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group">
-          <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-[#B69156]/60 shadow-sm bg-[#F8EFE0] shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
+          <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border border-[#B69156]/60 shadow-sm bg-[#F8EFE0] shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
             <Image
-              src="/images/logo.jpeg"
+              src={logoSrc}
               alt="Tidal Heaven Mount Lavinia Logo"
               fill
+              sizes="(max-width: 640px) 88px, 96px"
+              quality={100}
+              priority
+              unoptimized
               className="object-cover"
             />
           </div>

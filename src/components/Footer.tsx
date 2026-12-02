@@ -1,9 +1,25 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone, Wifi, Clock, MessageCircle } from "lucide-react";
 import { PROPERTY_INFO } from "@/data/property";
 
 export default function Footer() {
+  const [logoSrc, setLogoSrc] = useState(
+    "https://res.cloudinary.com/e45fjydn/image/upload/v1796205788/tidal-heaven/logo.jpg"
+  );
+
+  useEffect(() => {
+    fetch("/api/site-data")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.settings?.logoImage) setLogoSrc(d.settings.logoImage);
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <footer className="bg-[#0D3B52] text-white/90 mt-auto pb-20 sm:pb-0">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
@@ -12,7 +28,7 @@ export default function Footer() {
           <div className="flex items-center gap-3">
             <div className="relative w-11 h-11 rounded-full overflow-hidden border border-[#DFC89F]/50 bg-[#FBF7F0] shrink-0">
               <Image
-                src="/images/logo.jpeg"
+                src={logoSrc}
                 alt="Tidal Heaven"
                 fill
                 className="object-cover"

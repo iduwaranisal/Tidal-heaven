@@ -31,19 +31,19 @@ export interface FaqItem {
 export const PROPERTY_INFO = {
   name: "Tidal Heaven",
   subtitle: "Mount Lavinia, Sri Lanka",
-  tagline: "Where Cozy Meets the Coast",
+  tagline: "Where Cosy Meets the Coast",
   address: "Tidal Heaven, 2B Peiris Road, Mount Lavinia, Sri Lanka",
   shortAddress: "2B Peiris Road, Mount Lavinia",
   hostName: "Chanaka",
   hostType: "Private Host",
   hostLanguages: "English, Sinhalese and Tamil",
   hostBackground: "Frequent traveler who lived in the USA & Australia",
-  hostImage: "/images/host-chanaka.jpg",
+  hostImage: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205784/tidal-heaven/host-chanaka.jpg",
   hostBio:
     "Hi there! I'm Chanaka, and I'm excited to welcome you to Tidal Heaven in Mount Lavinia. Having lived in both the USA and Australia, I know what makes a stay feel easy and truly like home. I live right across the street, giving you full privacy to relax while knowing I'm just steps away for local beach tips, food spots or a quick fix.",
   phones: [
-    { display: "077 944 9555", raw: "94779449555", tel: "+94779449555" },
-    { display: "077 369 9555", raw: "94773699555", tel: "+94773699555" },
+    { display: "+94 77 944 9555", raw: "94779449555", tel: "+94779449555" },
+    { display: "+94 77 369 9555", raw: "94773699555", tel: "+94773699555" },
   ],
   wifiName: "SLT fiber 5G",
   checkOutTime: "Strictly by 11:00 AM",
@@ -53,6 +53,22 @@ export const PROPERTY_INFO = {
     "https://www.google.com/maps/place/Tidal+Heaven+@+Mount+Lavinia,+2B+Peiris+Rd,+Dehiwala-Mount+Lavinia+10370/data=!4m2!3m1!1s0x3ae25be6b0ee4731:0x6fe69bdfe144505a",
   facebookUrl: "https://www.facebook.com/profile.php?id=61595235995853",
 };
+
+export const USD_TO_LKR_RATE = 300;
+
+export function formatLkr(usd: number): string {
+  return `LKR ${Math.round(usd * USD_TO_LKR_RATE).toLocaleString("en-US")}`;
+}
+
+export const LONG_STAY_DISCOUNTS = [
+  { minNights: 30, percent: 20, label: "Monthly Stay (30+ nights)" },
+  { minNights: 10, percent: 12, label: "Extended Stay (10+ nights)" },
+  { minNights: 7, percent: 10, label: "Weekly Stay (7+ nights)" },
+];
+
+export function getLongStayDiscount(nights: number) {
+  return LONG_STAY_DISCOUNTS.find((tier) => nights >= tier.minNights) ?? null;
+}
 
 export const SHARED_BATHROOM_NOTE =
   "Room 1 and Room 2 share one bathroom, but the Shower, Vanity Area and Toilet each have their own separate door and space. Up to 3 guests can use them at the same time with no waiting.";
@@ -69,13 +85,13 @@ export const ROOMS: RoomOption[] = [
     sizeNote: "Full Apartment • Exclusive Access • 2 Bedrooms • Lounge & Kitchen",
     description:
       "The whole apartment is yours, for up to 4 guests. Includes two Super King bedrooms, AC, a lounge and sitting area, a work desk, a clean kitchen and a hot water bathroom.",
-    image: "/images/lounge-workspace.jpeg",
+    image: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205789/tidal-heaven/lounge-workspace.jpg",
     gallery: [
-      "/images/lounge-workspace.jpeg",
-      "/images/bedroom-1-main.jpeg",
-      "/images/bedroom-2-main.jpeg",
-      "/images/kitchenette-window.jpeg",
-      "/images/bathroom-shower.jpeg",
+      "https://res.cloudinary.com/e45fjydn/image/upload/v1796205789/tidal-heaven/lounge-workspace.jpg",
+      "https://res.cloudinary.com/e45fjydn/image/upload/v1796205768/tidal-heaven/bedroom-1-main.jpg",
+      "https://res.cloudinary.com/e45fjydn/image/upload/v1796205771/tidal-heaven/bedroom-2-main.jpg",
+      "https://res.cloudinary.com/e45fjydn/image/upload/v1796205786/tidal-heaven/kitchenette-window.jpg",
+      "https://res.cloudinary.com/e45fjydn/image/upload/v1796205762/tidal-heaven/bathroom-shower.jpg",
     ],
     highlights: [
       '2 Super King Beds (72" × 78")',
@@ -91,18 +107,18 @@ export const ROOMS: RoomOption[] = [
     name: "Superior King Room 1",
     priceUsd: 30,
     accessLabel: "Shared Facilities",
-    tagline: "Cozy Super King room for couples and solo guests",
+    tagline: "Cosy Super King room for couples and solo guests",
     beds: ['1 Super King Bed (72" × 78")'],
     maxGuests: 2,
     sizeNote: "Super King Bed • Shared Lounge, Kitchen, Workspace & Bathroom",
     description:
-      "A quiet room for up to 2 guests with a soft Super King Bed, light sheets, AC, ceiling fan and wardrobe. Includes shared access to the workspace, kitchen, lounge, sitting area and bathroom.",
-    image: "/images/bedroom-1-main.jpeg",
+      "A quiet room for up to 2 guests with a soft Super King Bed, comfy mattresses, light sheets, AC, ceiling fan and wardrobe. Includes shared access to the workspace, kitchen, lounge, sitting area and bathroom.",
+    image: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205768/tidal-heaven/bedroom-1-main.jpg",
     gallery: [
-      "/images/bedroom-1-main.jpeg",
-      "/images/bedroom-1-wide.jpeg",
-      "/images/vanity-1.jpeg",
-      "/images/bathroom-vanity.jpeg",
+      "https://res.cloudinary.com/e45fjydn/image/upload/v1796205768/tidal-heaven/bedroom-1-main.jpg",
+      "https://res.cloudinary.com/e45fjydn/image/upload/v1796205769/tidal-heaven/bedroom-1-wide.jpg",
+      "https://res.cloudinary.com/e45fjydn/image/upload/v1796205791/tidal-heaven/vanity-1.jpg",
+      "https://res.cloudinary.com/e45fjydn/image/upload/v1796205764/tidal-heaven/bathroom-vanity.jpg",
     ],
     highlights: [
       '1 Super King Bed (72" × 78")',
@@ -123,13 +139,13 @@ export const ROOMS: RoomOption[] = [
     maxGuests: 2,
     sizeNote: "Super King Bed • Shared Lounge, Kitchen, Workspace & Bathroom",
     description:
-      "A bright room for up to 2 guests with a soft Super King Bed, light sheets, AC, ceiling fan, mirror and wardrobe. Includes shared access to the workspace, kitchen, lounge, sitting area and bathroom.",
-    image: "/images/bedroom-2-main.jpeg",
+      "A bright room for up to 2 guests with a soft Super King Bed, comfy mattresses, light sheets, AC, ceiling fan, mirror and wardrobe. Includes shared access to the workspace, kitchen, lounge, sitting area and bathroom.",
+    image: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205771/tidal-heaven/bedroom-2-main.jpg",
     gallery: [
-      "/images/bedroom-2-main.jpeg",
-      "/images/vanity-2.jpeg",
-      "/images/bedroom-2-angle.jpeg",
-      "/images/bathroom-vanity.jpeg",
+      "https://res.cloudinary.com/e45fjydn/image/upload/v1796205771/tidal-heaven/bedroom-2-main.jpg",
+      "https://res.cloudinary.com/e45fjydn/image/upload/v1796205792/tidal-heaven/vanity-2.jpg",
+      "https://res.cloudinary.com/e45fjydn/image/upload/v1796205770/tidal-heaven/bedroom-2-angle.jpg",
+      "https://res.cloudinary.com/e45fjydn/image/upload/v1796205764/tidal-heaven/bathroom-vanity.jpg",
     ],
     highlights: [
       '1 Super King Bed (72" × 78")',
@@ -144,67 +160,67 @@ export const ROOMS: RoomOption[] = [
 
 export const GALLERY_IMAGES = [
   {
-    src: "/images/bedroom-1-wide.jpeg",
+    src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205769/tidal-heaven/bedroom-1-wide.jpg",
     title: "Superior King Room 1",
     category: "Bedrooms",
   },
   {
-    src: "/images/bedroom-2-main.jpeg",
+    src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205771/tidal-heaven/bedroom-2-main.jpg",
     title: "Superior King Room 2",
     category: "Bedrooms",
   },
   {
-    src: "/images/lounge-workspace.jpeg",
+    src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205789/tidal-heaven/lounge-workspace.jpg",
     title: "Lounge & Work Bar",
     category: "Living",
   },
   {
-    src: "/images/workspace-bar.jpeg",
+    src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205792/tidal-heaven/workspace-bar.jpg",
     title: "Dedicated Workspace",
     category: "Living",
   },
   {
-    src: "/images/kitchenette-window.jpeg",
+    src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205786/tidal-heaven/kitchenette-window.jpg",
     title: "Bright Kitchenette",
     category: "Kitchen",
   },
   {
-    src: "/images/kitchenette-fridge.jpeg",
+    src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205785/tidal-heaven/kitchenette-fridge.jpg",
     title: "Breakfast Corner",
     category: "Kitchen",
   },
   {
-    src: "/images/bathroom-shower.jpeg",
+    src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205762/tidal-heaven/bathroom-shower.jpg",
     title: "Rain Shower Zone",
     category: "Bathroom",
   },
   {
-    src: "/images/bathroom-vanity.jpeg",
+    src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205764/tidal-heaven/bathroom-vanity.jpg",
     title: "Separate Vanity Area",
     category: "Bathroom",
   },
   {
-    src: "/images/bathroom-wc.jpeg",
+    src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205765/tidal-heaven/bathroom-wc.jpg",
     title: "Separate Commode & LED Niche",
     category: "Bathroom",
   },
   {
-    src: "/images/exterior-entrance.jpeg",
+    src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205782/tidal-heaven/exterior-entrance.jpg",
     title: "Private Entrance",
     category: "Exterior",
   },
   {
-    src: "/images/balcony-nook.jpeg",
+    src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205760/tidal-heaven/balcony-nook.jpg",
     title: "Coffee & Bar Corner",
     category: "Living",
   },
   {
-    src: "/images/led-mirror-hall.jpeg",
+    src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205787/tidal-heaven/led-mirror-hall.jpg",
     title: "Hallway",
     category: "Exterior",
   },
   {
-    src: "/images/ocean-painting.jpeg",
+    src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205790/tidal-heaven/ocean-painting.jpg",
     title: "Coastal Wall Art",
     category: "Living",
   },
@@ -245,16 +261,7 @@ export const TOURISM_DESTINATIONS: DestinationItem[] = [
     category: "Beach & Sunset",
     description:
       "Walk down Beach Road for soft golden sand, calm waves and sunset drinks by the sea.",
-    image: "/images/destinations/mount-lavinia-beach.jpg",
-  },
-  {
-    id: "mount-lavinia-hotel",
-    name: "Mount Lavinia Hotel",
-    distance: "Within 1 km",
-    category: "Heritage",
-    description:
-      "Visit the famous oceanfront hotel for sunset tea and great sea views.",
-    image: "/images/destinations/mount-lavinia-hotel.jpg",
+    image: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205779/tidal-heaven/destinations/mount-lavinia-beach.jpg",
   },
   {
     id: "dehiwala-zoo",
@@ -263,7 +270,25 @@ export const TOURISM_DESTINATIONS: DestinationItem[] = [
     category: "Family Visit",
     description:
       "A quick TukTuk ride takes you to the shaded paths and animals at Dehiwala Zoo.",
-    image: "/images/destinations/dehiwala-zoo.jpg",
+    image: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205777/tidal-heaven/destinations/dehiwala-zoo.jpg",
+  },
+  {
+    id: "mount-lavinia-hotel",
+    name: "Mount Lavinia Hotel",
+    distance: "Within 1 km",
+    category: "Heritage",
+    description:
+      "Visit the famous oceanfront hotel for sunset tea and great sea views.",
+    image: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205780/tidal-heaven/destinations/mount-lavinia-hotel.jpg",
+  },
+  {
+    id: "port-city-colombo",
+    name: "Port City Colombo",
+    distance: "25 min drive",
+    category: "Waterfront & Marina",
+    description:
+      "Explore Colombo's modern oceanfront promenade, marina, dining spots and sunset views along the water.",
+    image: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205781/tidal-heaven/destinations/port-city-colombo.jpg",
   },
   {
     id: "bellanwila-wetland",
@@ -272,7 +297,7 @@ export const TOURISM_DESTINATIONS: DestinationItem[] = [
     category: "Nature Walk",
     description:
       "A quiet lakeside park for easy evening walks and birdwatching.",
-    image: "/images/destinations/bellanwila-wetland.jpg",
+    image: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205775/tidal-heaven/destinations/bellanwila-wetland.jpg",
   },
   {
     id: "coastal-train",
@@ -281,7 +306,7 @@ export const TOURISM_DESTINATIONS: DestinationItem[] = [
     category: "Scenic Ride",
     description:
       "Take the coastal train from Mount Lavinia or Dehiwala station for ocean views to Colombo or Galle.",
-    image: "/images/destinations/coastal-train.jpg",
+    image: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205776/tidal-heaven/destinations/coastal-train.jpg",
   },
   {
     id: "colombo-dining",
@@ -290,7 +315,7 @@ export const TOURISM_DESTINATIONS: DestinationItem[] = [
     category: "Dining",
     description:
       "Enjoy fresh grilled seafood and dinner right on the sand along Beach Road.",
-    image: "/images/destinations/beachfront-seafood.jpg",
+    image: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205773/tidal-heaven/destinations/beachfront-seafood.jpg",
   },
 ];
 
@@ -303,7 +328,7 @@ export const ALL_DESTINATIONS: DestinationItem[] = [
     category: "Culture & Heritage",
     description:
       "A famous and peaceful Buddhist temple known for its sacred Bodhi tree, calm grounds and colorful wall paintings.",
-    image: "/images/destinations/bellanwila-wetland.jpg",
+    image: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205773/tidal-heaven/destinations/bellanwila-rajamaha-viharaya.jpg",
     highlights: ["Sacred Bodhi Tree", "Peaceful Temple Grounds", "Wall Paintings"],
   },
   {
@@ -313,7 +338,7 @@ export const ALL_DESTINATIONS: DestinationItem[] = [
     category: "City & Oceanfront",
     description:
       "Take the coastal train or a short drive north to enjoy Colombo's seaside park, street food and old buildings.",
-    image: "/images/destinations/coastal-train.jpg",
+    image: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205778/tidal-heaven/destinations/galle-face-green.jpg",
     highlights: ["Sunset Walk", "Street Food", "Old Colombo"],
   },
 ];

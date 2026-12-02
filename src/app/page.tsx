@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -12,7 +15,6 @@ import {
   Users,
   Check,
   ArrowRight,
-  Star,
   Phone,
   MessageCircle,
   Navigation,
@@ -33,16 +35,49 @@ import GallerySection from "@/components/GallerySection";
 import FaqAccordion from "@/components/FaqAccordion";
 import CoastalWaveDivider from "@/components/CoastalWaveDivider";
 import ScrollReveal from "@/components/ScrollReveal";
+import GuestStoriesSection from "@/components/GuestStoriesSection";
 import {
   PROPERTY_INFO,
   ROOMS,
   SHARED_BATHROOM_NOTE,
   STEP_OUT_CONVENIENCES,
   TOURISM_DESTINATIONS,
-  GUEST_TESTIMONIALS,
+  LONG_STAY_DISCOUNTS,
+  USD_TO_LKR_RATE,
+  RoomOption,
+  DestinationItem,
 } from "@/data/property";
 
 export default function HomePage() {
+  const [rooms, setRooms] = useState<RoomOption[]>(ROOMS);
+  const [destinations, setDestinations] = useState<DestinationItem[]>(TOURISM_DESTINATIONS);
+  const [discounts, setDiscounts] = useState(LONG_STAY_DISCOUNTS);
+  const [usdToLkrRate, setUsdToLkrRate] = useState(USD_TO_LKR_RATE);
+  const [heroImage, setHeroImage] = useState("https://res.cloudinary.com/e45fjydn/image/upload/v1796205779/tidal-heaven/destinations/mount-lavinia-beach.jpg");
+  const [hostImage, setHostImage] = useState(PROPERTY_INFO.hostImage);
+  const [aboutImage1, setAboutImage1] = useState("https://res.cloudinary.com/e45fjydn/image/upload/v1796205782/tidal-heaven/exterior-entrance.jpg");
+  const [aboutImage2, setAboutImage2] = useState("https://res.cloudinary.com/e45fjydn/image/upload/v1796205765/tidal-heaven/beach-sign.jpg");
+
+  useEffect(() => {
+    fetch("/api/site-data")
+      .then((r) => r.json())
+      .then((d) => {
+        if (Array.isArray(d.rooms) && d.rooms.length > 0) setRooms(d.rooms);
+        if (Array.isArray(d.destinations) && d.destinations.length > 0)
+          setDestinations(d.destinations);
+        if (d.settings?.longStayDiscounts) setDiscounts(d.settings.longStayDiscounts);
+        if (d.settings?.usdToLkrRate) setUsdToLkrRate(d.settings.usdToLkrRate);
+        if (d.settings?.heroImage) setHeroImage(d.settings.heroImage);
+        if (d.settings?.hostImage) setHostImage(d.settings.hostImage);
+        if (d.settings?.aboutImage1) setAboutImage1(d.settings.aboutImage1);
+        if (d.settings?.aboutImage2) setAboutImage2(d.settings.aboutImage2);
+      })
+      .catch(() => {});
+  }, []);
+
+  const toLkr = (usd: number) =>
+    `LKR ${Math.round(usd * usdToLkrRate).toLocaleString("en-US")}`;
+
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#F2E5D0]">
       <Navbar />
@@ -51,7 +86,7 @@ export default function HomePage() {
         {/* HERO SECTION */}
         <section className="relative z-10 min-h-[82vh] sm:min-h-[88vh] flex items-center overflow-hidden bg-[#0D3B52] pb-16 sm:pb-24">
           <Image
-            src="/images/destinations/mount-lavinia-beach.jpg"
+            src={heroImage}
             alt="Mount Lavinia Beach near Tidal Heaven"
             fill
             priority
@@ -107,11 +142,11 @@ export default function HomePage() {
               </p>
 
               <p
-                className="animate-hero-up mt-4 sm:mt-5 text-sm sm:text-base text-white max-w-xl mx-auto leading-relaxed drop-shadow-[0_2px_10px_rgba(8,34,48,0.95)]"
+                className="animate-hero-up mt-4 sm:mt-5 text-sm sm:text-base font-semibold sm:font-medium text-white max-w-xl mx-auto leading-relaxed bg-[#082230]/45 sm:bg-transparent backdrop-blur-[2px] sm:backdrop-blur-none px-3.5 py-2.5 sm:p-0 rounded-xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]"
                 style={{ animationDelay: "360ms" }}
               >
                 A warm, quiet coastal home just a 3 minute walk from Mount
-                Lavinia Beach. Wake up to soft sea breezes, cozy rooms and
+                Lavinia Beach. Wake up to soft sea breezes, cosy rooms and
                 golden sunsets by the shore.
               </p>
 
@@ -207,7 +242,7 @@ export default function HomePage() {
             </ScrollReveal>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-7">
-              {ROOMS.map((room, idx) => (
+              {rooms.map((room, idx) => (
                 <ScrollReveal key={room.id} delay={idx * 110} className="flex">
                   <div className="coastal-card-hover bg-[#F8EFE0] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#D6BE99] shadow-xs flex flex-col w-full">
                     <div className="relative h-60 sm:h-64 w-full overflow-hidden">
@@ -221,11 +256,16 @@ export default function HomePage() {
                         <Users className="w-3.5 h-3.5 text-[#DFC89F]" />
                         Up to {room.maxGuests} Guests
                       </div>
-                      <div className="absolute top-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-[#B69156] text-white text-sm font-bold shadow-md">
-                        ${room.priceUsd}{" "}
-                        <span className="text-[11px] font-normal text-white/90">
-                          / night
-                        </span>
+                      <div className="absolute top-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-[#B69156] text-white text-sm font-bold shadow-md text-right leading-tight">
+                        <div>
+                          ${room.priceUsd}{" "}
+                          <span className="text-[11px] font-normal text-white/90">
+                            / night
+                          </span>
+                        </div>
+                        <div className="text-[10px] font-medium text-[#FFF5E1]">
+                          {toLkr(room.priceUsd)}
+                        </div>
                       </div>
                     </div>
 
@@ -270,10 +310,15 @@ export default function HomePage() {
 
                       <div className="mt-6 pt-5 border-t border-[#E2CEAD] flex items-center justify-between gap-3">
                         <div>
-                          <span className="text-xl font-bold text-[#0D3B52]">
-                            ${room.priceUsd}
+                          <div className="flex items-baseline gap-1">
+                            <span className="text-xl font-bold text-[#0D3B52]">
+                              ${room.priceUsd}
+                            </span>
+                            <span className="text-xs text-[#4E4337]"> / night</span>
+                          </div>
+                          <span className="text-xs font-semibold text-[#9E7334]">
+                            {toLkr(room.priceUsd)} / night
                           </span>
-                          <span className="text-xs text-[#4E4337]"> / night</span>
                         </div>
                         <Link
                           href={`/booking?room=${room.id}`}
@@ -288,6 +333,34 @@ export default function HomePage() {
                 </ScrollReveal>
               ))}
             </div>
+
+            {/* Long-Stay Discounts */}
+            <ScrollReveal delay={120}>
+              <div className="mt-8 rounded-2xl bg-[#0D3B52] text-white p-5 sm:p-6 shadow-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                  <span className="text-[11px] uppercase tracking-[0.2em] text-[#DFC89F] font-semibold">
+                    Extended Stay Concession Rates
+                  </span>
+                  <h3 className="font-serif-display text-2xl font-semibold mt-0.5">
+                    Staying 7+ nights, 10+ nights, or a month?
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#DCE9EE] mt-1">
+                    Enjoy automatic long-stay discounts on all rooms and the full apartment.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2.5">
+                  {[...discounts].reverse().map((tier) => (
+                    <div
+                      key={tier.minNights}
+                      className="px-3.5 py-2 rounded-xl bg-white/10 border border-[#DFC89F]/35 text-xs sm:text-sm"
+                    >
+                      <span className="font-bold text-[#DFC89F]">{tier.percent}% OFF</span>{" "}
+                      <span className="text-white/90">{tier.minNights}+ nights</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </ScrollReveal>
 
             {/* 3-Zone Shared Bathroom Highlight */}
             <ScrollReveal delay={150}>
@@ -360,7 +433,7 @@ export default function HomePage() {
             >
               <div className="relative h-56 sm:h-96 rounded-2xl sm:rounded-3xl overflow-hidden shadow-md sm:translate-y-4 group">
                 <Image
-                  src="/images/exterior-entrance.jpeg"
+                  src={aboutImage1}
                   alt="Tidal Heaven Entrance"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -368,7 +441,7 @@ export default function HomePage() {
               </div>
               <div className="relative h-64 sm:h-[26rem] rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg sm:-translate-y-4 group">
                 <Image
-                  src="/images/beach-sign.jpeg"
+                  src={aboutImage2}
                   alt="Happiness is Barefoot on the Beach"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -395,7 +468,7 @@ export default function HomePage() {
             </ScrollReveal>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
-              {TOURISM_DESTINATIONS.slice(0, 3).map((dest, idx) => (
+              {destinations.slice(0, 3).map((dest, idx) => (
                 <ScrollReveal
                   key={dest.id}
                   delay={(idx % 3) * 100}
@@ -579,7 +652,7 @@ export default function HomePage() {
                 <div className="md:col-span-4 flex flex-col items-center text-center">
                   <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-4 border-[#DFC89F] shadow-md transition-transform duration-500 hover:scale-105">
                     <Image
-                      src={PROPERTY_INFO.hostImage}
+                      src={hostImage}
                       alt={`Host ${PROPERTY_INFO.hostName}`}
                       fill
                       className="object-cover"
@@ -666,44 +739,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* GUEST TESTIMONIALS */}
-        <section className="py-14 sm:py-20 bg-[#E9D7BC]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <ScrollReveal className="text-center max-w-xl mx-auto mb-10 sm:mb-12">
-              <span className="text-xs uppercase tracking-[0.22em] text-[#9E7334] font-semibold">
-                Guest Stories
-              </span>
-              <h2 className="font-serif-display text-3xl sm:text-5xl font-semibold text-[#0D3B52] mt-1.5">
-                What Guests Loved
-              </h2>
-            </ScrollReveal>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-              {GUEST_TESTIMONIALS.map((t, idx) => (
-                <ScrollReveal key={t.author} delay={idx * 100} className="flex">
-                  <div className="coastal-card-hover bg-[#F8EFE0] rounded-2xl p-6 sm:p-7 shadow-xs border border-[#D6BE99] flex flex-col justify-between w-full">
-                    <div>
-                      <div className="flex items-center gap-1 text-[#9E7334] mb-3.5">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <Star key={i} className="w-4 h-4 fill-current" />
-                        ))}
-                      </div>
-                      <p className="text-sm sm:text-base text-[#2A4A58] leading-relaxed">
-                        &ldquo;{t.quote}&rdquo;
-                      </p>
-                    </div>
-                    <div className="mt-5 pt-3.5 border-t border-[#E2CEAD]">
-                      <p className="font-semibold text-[#0D3B52] text-sm">
-                        {t.author}
-                      </p>
-                      <p className="text-xs text-[#6B7E86]">{t.origin}</p>
-                    </div>
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* GUEST TESTIMONIALS & GOOGLE REVIEWS */}
+        <GuestStoriesSection />
 
         {/* FAQ SECTION */}
         <section id="faq" className="py-14 sm:py-20 bg-[#F2E5D0]">

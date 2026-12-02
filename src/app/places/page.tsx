@@ -1,11 +1,26 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { ALL_DESTINATIONS, PROPERTY_INFO } from "@/data/property";
+import { ALL_DESTINATIONS, PROPERTY_INFO, DestinationItem } from "@/data/property";
 
 export default function PlacesPage() {
+  const [destinations, setDestinations] = useState<DestinationItem[]>(ALL_DESTINATIONS);
+
+  useEffect(() => {
+    fetch("/api/site-data")
+      .then((r) => r.json())
+      .then((d) => {
+        if (Array.isArray(d.destinations) && d.destinations.length > 0) {
+          setDestinations(d.destinations);
+        }
+      })
+      .catch(() => {});
+  }, []);
   return (
     <div className="min-h-screen flex flex-col bg-[#F2E5D0]">
       <Navbar />
@@ -37,7 +52,7 @@ export default function PlacesPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-            {ALL_DESTINATIONS.map((dest) => (
+            {destinations.map((dest) => (
               <div
                 key={dest.id}
                 className="group bg-[#F8EFE0] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#D6BE99] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col"

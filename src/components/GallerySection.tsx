@@ -1,24 +1,39 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
 import { X, Expand } from "lucide-react";
 import { GALLERY_IMAGES } from "@/data/property";
 import ScrollReveal from "@/components/ScrollReveal";
 
-const CATEGORIES = ["All", "Bedrooms", "Living", "Kitchen", "Bathroom", "Exterior"];
-
 export default function GallerySection() {
+  const [images, setImages] = useState(GALLERY_IMAGES);
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedImage, setSelectedImage] = useState<{
     src: string;
     title: string;
   } | null>(null);
 
+  useEffect(() => {
+    fetch("/api/site-data")
+      .then((r) => r.json())
+      .then((d) => {
+        if (Array.isArray(d.gallery) && d.gallery.length > 0) {
+          setImages(d.gallery);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const categories = useMemo(() => {
+    const cats = Array.from(new Set(images.map((i) => i.category).filter(Boolean)));
+    return ["All", ...cats];
+  }, [images]);
+
   const filtered =
     activeCategory === "All"
-      ? GALLERY_IMAGES
-      : GALLERY_IMAGES.filter((img) => img.category === activeCategory);
+      ? images
+      : images.filter((img) => img.category === activeCategory);
 
   return (
     <section id="gallery" className="py-14 sm:py-20 bg-[#E9D7BC]">
@@ -37,7 +52,7 @@ export default function GallerySection() {
 
         {/* Category Filter Pills (scrollable on mobile) */}
         <div className="flex items-center justify-start sm:justify-center gap-2 mb-8 overflow-x-auto pb-2 no-scrollbar">
-          {CATEGORIES.map((cat) => (
+          {categories.map((cat) => (
             <button
               key={cat}
               type="button"

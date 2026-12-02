@@ -1,0 +1,75 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getDb } from "@/lib/db";
+import { ensureSeeded } from "@/lib/seed";
+import { getConflictingRoomIds } from "@/lib/availability";
+
+export async function GET(
+  _req: NextRequest,
+  context: { params: Promise<{ roomId: string }> }
+) {
+  try {
+    await ensureSeeded();
+    const { roomId: file } = await context.params;
+
+    if (!file.endsWith(".ics")) {
+      return new NextResponse("Not Found", { status: 404 });
+    }
+
+    const roomSlug = file.replace(/\.ics$/, "");
+    const db = await getDb();
+
+    const conflictingRooms = getConflictingRoomIds(roomSlug);
+    const bookings = await db
+      .collection("bookings")
+      .find({
+        roomId: { $in: conflictingRooms },
+        status: { $ne: "cancelled" },
+      })
+      .toArray();
+
+    const nowStamp =
+      new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+
+    const events = bookings
+      .filter((b) => b.checkIn && b.checkOut)
+      .map((b) => {
+        const dtStart = String(b.checkIn).replace(/-/g, "");
+        const dtEnd = String(b.checkOut).replace(/-/g, "");
+        const uid = b.externalUid || `booking-${b._id.toString()}@tidalheaven.lk`;
+        return [
+          "BEGIN:VEVENT",
+          `UID:${uid}`,
+          `DTSTAMP:${nowStamp}`,
+          `DTSTART;VALUE=DATE:${dtStart}`,
+          `DTEND;VALUE=DATE:${dtEnd}`,
+          `SUMMARY:Reserved - ${b.roomName || roomSlug}`,
+          "STATUS:CONFIRMED",
+          "TRANSP:OPAQUE",
+          "END:VEVENT",
+        ].join("\r\n");
+      })
+      .join("\r\n");
+
+    const icsLines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Tidal Heaven//Booking Calendar//EN",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      ...(events ? [events] : []),
+      "END:VCALENDAR",
+    ];
+
+    return new NextResponse(icsLines.join("\r\n"), {
+      status: 200,
+      headers: {
+        "Content-Type": "text/calendar; charset=utf-8",
+        "Content-Disposition": `inline; filename="${file}"`,
+        "Cache-Control": "no-cache, no-store, must-revalidate",
+      },
+    });
+  } catch (err) {
+    console.error("GET /api/ical/[roomId] error:", err);
+    return new NextResponse("Internal Server Error", { status: 500 });
+  }
+}

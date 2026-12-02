@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, Suspense } from "react";
+import { useState, useMemo, useEffect, useCallback, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -19,7 +19,13 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { ROOMS, PROPERTY_INFO } from "@/data/property";
+import {
+  ROOMS,
+  PROPERTY_INFO,
+  LONG_STAY_DISCOUNTS,
+  USD_TO_LKR_RATE,
+  RoomOption,
+} from "@/data/property";
 
 const MONTHS = [
   "January",
@@ -55,23 +61,25 @@ function formatReadableDate(dateStr: string): string {
   });
 }
 
-interface SingleCalendarProps {
-  title: string;
-  subtitle: string;
-  selectedDate: string;
-  minDate: string;
-  onSelect: (dateStr: string) => void;
-  accentColor?: "ocean" | "sand";
-}
-
 function SingleCalendar({
   title,
   subtitle,
   selectedDate,
   minDate,
+  maxDate,
+  blockedSet,
   onSelect,
   accentColor = "ocean",
-}: SingleCalendarProps) {
+}: {
+  title: string;
+  subtitle: string;
+  selectedDate: string;
+  minDate: string;
+  maxDate?: string;
+  blockedSet?: Set<string>;
+  onSelect: (date: string) => void;
+  accentColor?: "ocean" | "sand";
+}) {
   const initialDate = useMemo(() => {
     if (selectedDate) {
       const [y, m] = selectedDate.split("-").map(Number);
@@ -157,7 +165,9 @@ function SingleCalendar({
           const dateKey = `${year}-${String(month + 1).padStart(2, "0")}-${String(
             day
           ).padStart(2, "0")}`;
-          const isDisabled = dateKey < minDate;
+          const isBlocked = blockedSet?.has(dateKey) ?? false;
+          const isPastOrOut = dateKey < minDate || (maxDate ? dateKey > maxDate : false);
+          const isDisabled = isBlocked || isPastOrOut;
           const isSelected = dateKey === selectedDate;
 
           return (
@@ -166,12 +176,154 @@ function SingleCalendar({
               type="button"
               disabled={isDisabled}
               onClick={() => onSelect(dateKey)}
+              title={isBlocked ? "Booked / Unavailable" : undefined}
               className={`h-10 rounded-lg text-sm font-medium transition-all ${
-                isSelected
+                isBlocked
+                  ? "bg-red-100 text-red-600 border border-red-300 line-through cursor-not-allowed"
+                  : isSelected
                   ? selectedBg
                   : isDisabled
                   ? "text-gray-300 cursor-not-allowed"
                   : "text-[#0D3B52] hover:bg-[#E9D7BC]"
+              }`}
+            >
+              {day}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function MobileRangeCalendar({
+  checkIn,
+  checkOut,
+  minDate,
+  blockedSet,
+  onSelectRange,
+}: {
+  checkIn: string;
+  checkOut: string;
+  minDate: string;
+  blockedSet: Set<string>;
+  onSelectRange: (newCheckIn: string, newCheckOut?: string) => void;
+}) {
+  const initialDate = checkIn ? new Date(`${checkIn}T00:00:00`) : new Date();
+  const [viewYear, setViewYear] = useState(initialDate.getFullYear());
+  const [viewMonth, setViewMonth] = useState(initialDate.getMonth());
+  const [pickingCheckOut, setPickingCheckOut] = useState(false);
+
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+  const firstDayOfWeek = new Date(viewYear, viewMonth, 1).getDay();
+
+  const handleDayClick = (dateStr: string) => {
+    if (blockedSet.has(dateStr)) return;
+    if (!pickingCheckOut || dateStr <= checkIn) {
+      onSelectRange(dateStr);
+      setPickingCheckOut(true);
+    } else {
+      // Prevent jumping over any blocked date
+      const hasBlockedBetween = Array.from(blockedSet).some(
+        (b) => b > checkIn && b < dateStr
+      );
+      if (hasBlockedBetween) {
+        onSelectRange(dateStr);
+        setPickingCheckOut(true);
+        return;
+      }
+      onSelectRange(checkIn, dateStr);
+      setPickingCheckOut(false);
+    }
+  };
+
+  return (
+    <div className="bg-[#F8EFE0] rounded-2xl border border-[#D6BE99] p-4 shadow-xs">
+      <div className="flex items-center justify-between mb-3">
+        <div>
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9E7334]">
+            {pickingCheckOut ? "Step 2: Tap Check-Out Date" : "Step 1: Tap Check-In Date"}
+          </span>
+          <h3 className="font-serif-display text-xl font-semibold text-[#0D3B52]">
+            {MONTHS[viewMonth]} {viewYear}
+          </h3>
+        </div>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => {
+              if (viewMonth === 0) {
+                setViewMonth(11);
+                setViewYear((y) => y - 1);
+              } else {
+                setViewMonth((m) => m - 1);
+              }
+            }}
+            className="p-2 rounded-lg hover:bg-[#EFE2CC] text-[#0D3B52]"
+            aria-label="Previous month"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              if (viewMonth === 11) {
+                setViewMonth(0);
+                setViewYear((y) => y + 1);
+              } else {
+                setViewMonth((m) => m + 1);
+              }
+            }}
+            className="p-2 rounded-lg hover:bg-[#EFE2CC] text-[#0D3B52]"
+            aria-label="Next month"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-[#4B6875] mb-1.5">
+        {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((d) => (
+          <div key={d} className="py-1">
+            {d}
+          </div>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-7 gap-1">
+        {Array.from({ length: firstDayOfWeek }).map((_, i) => (
+          <div key={`empty-${i}`} />
+        ))}
+        {Array.from({ length: daysInMonth }).map((_, idx) => {
+          const day = idx + 1;
+          const dateStr = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-${String(
+            day
+          ).padStart(2, "0")}`;
+          const isBlocked = blockedSet.has(dateStr);
+          const isDisabled = isBlocked || dateStr < minDate;
+          const isCheckIn = dateStr === checkIn;
+          const isCheckOut = dateStr === checkOut;
+          const isInRange = checkIn && checkOut && dateStr > checkIn && dateStr < checkOut;
+
+          return (
+            <button
+              key={dateStr}
+              type="button"
+              disabled={isDisabled}
+              onClick={() => handleDayClick(dateStr)}
+              title={isBlocked ? "Booked / Unavailable" : undefined}
+              className={`h-9 rounded-lg text-xs font-medium transition-colors ${
+                isBlocked
+                  ? "bg-red-100 text-red-600 border border-red-300 line-through cursor-not-allowed"
+                  : isDisabled
+                  ? "text-[#4B6875]/35 cursor-not-allowed"
+                  : isCheckIn
+                  ? "bg-[#0D3B52] text-white font-bold shadow-xs"
+                  : isCheckOut
+                  ? "bg-[#B69156] text-white font-bold shadow-xs"
+                  : isInRange
+                  ? "bg-[#DFC89F]/55 text-[#0D3B52] font-semibold"
+                  : "hover:bg-[#EFE2CC] text-[#0D3B52]"
               }`}
             >
               {day}
@@ -215,9 +367,63 @@ function BookingContent() {
   const [laptopRentalRequested, setLaptopRentalRequested] = useState(false);
   const [specialNotes, setSpecialNotes] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [bookingError, setBookingError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  const [rooms, setRooms] = useState<RoomOption[]>(ROOMS);
+  const [usdToLkrRate, setUsdToLkrRate] = useState(USD_TO_LKR_RATE);
+  const [discounts, setDiscounts] = useState(LONG_STAY_DISCOUNTS);
+
+  useEffect(() => {
+    fetch("/api/site-data")
+      .then((r) => r.json())
+      .then((d) => {
+        if (Array.isArray(d.rooms) && d.rooms.length > 0) setRooms(d.rooms);
+        if (d.settings?.usdToLkrRate) setUsdToLkrRate(d.settings.usdToLkrRate);
+        if (d.settings?.longStayDiscounts) setDiscounts(d.settings.longStayDiscounts);
+      })
+      .catch(() => {});
+  }, []);
+
+  const formatLkr = useCallback(
+    (usd: number) => `LKR ${Math.round(usd * usdToLkrRate).toLocaleString("en-US")}`,
+    [usdToLkrRate]
+  );
+
+  const getLongStayDiscount = useCallback(
+    (n: number) => {
+      const sorted = [...discounts].sort((a, b) => b.minNights - a.minNights);
+      return sorted.find((tier) => n >= tier.minNights) ?? null;
+    },
+    [discounts]
+  );
 
   const selectedRoom =
-    ROOMS.find((r) => r.id === selectedRoomId) ?? ROOMS[0];
+    rooms.find((r) => r.id === selectedRoomId) ?? rooms[0];
+
+  const [blockedDates, setBlockedDates] = useState<string[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/availability?roomId=${encodeURIComponent(selectedRoomId)}`)
+      .then((r) => r.json())
+      .then((d) => {
+        if (active && Array.isArray(d.blockedDates)) {
+          setBlockedDates(d.blockedDates);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [selectedRoomId]);
+
+  const blockedSet = useMemo(() => new Set(blockedDates), [blockedDates]);
+
+  const maxCheckOut = useMemo(() => {
+    const nextBlocked = blockedDates.find((d) => d > checkIn);
+    return nextBlocked;
+  }, [blockedDates, checkIn]);
 
   const minCheckOut = useMemo(() => {
     if (!checkIn) return todayStr;
@@ -267,7 +473,18 @@ function BookingContent() {
       `• Check-Out: ${formatReadableDate(checkOut)} (${nights} night${
         nights === 1 ? "" : "s"
       })`,
-      nights > 0 ? `• Estimated Total: $${selectedRoom.priceUsd * nights} USD` : null,
+      nights > 0
+        ? (() => {
+            const base = selectedRoom.priceUsd * nights;
+            const discount = getLongStayDiscount(nights);
+            const finalUsd = discount
+              ? Math.round(base * (1 - discount.percent / 100))
+              : base;
+            return discount
+              ? `• Estimated Total: $${finalUsd} USD (${formatLkr(finalUsd)}) — includes ${discount.percent}% ${discount.label} discount`
+              : `• Estimated Total: $${finalUsd} USD (${formatLkr(finalUsd)})`;
+          })()
+        : null,
       `• Guests: ${guests}`,
       guestName ? `• Name: ${guestName}` : null,
       guestPhone ? `• Phone/WhatsApp: ${guestPhone}` : null,
@@ -290,11 +507,42 @@ function BookingContent() {
     monitorRequested,
     laptopRentalRequested,
     specialNotes,
+    formatLkr,
+    getLongStayDiscount,
   ]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setBookingError("");
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          roomId: selectedRoom.id,
+          checkIn,
+          checkOut,
+          guests,
+          guestName,
+          guestPhone,
+          guestEmail,
+          monitorRequested,
+          laptopRentalRequested,
+          specialNotes,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setBookingError(data.error || "Unable to complete booking.");
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setBookingError("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -329,7 +577,7 @@ function BookingContent() {
               Choose Your Stay Option
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {ROOMS.map((room) => {
+              {rooms.map((room) => {
                 const active = room.id === selectedRoomId;
                 return (
                   <button
@@ -397,12 +645,28 @@ function BookingContent() {
               Select Check-In &amp; Check-Out Dates
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Mobile: Single Range Calendar */}
+            <div className="md:hidden">
+              <MobileRangeCalendar
+                checkIn={checkIn}
+                checkOut={checkOut}
+                minDate={todayStr}
+                blockedSet={blockedSet}
+                onSelectRange={(newIn, newOut) => {
+                  handleCheckInChange(newIn);
+                  if (newOut) setCheckOut(newOut);
+                }}
+              />
+            </div>
+
+            {/* Desktop: Two Side-by-Side Calendars */}
+            <div className="hidden md:grid md:grid-cols-2 gap-6">
               <SingleCalendar
                 title="Check-In Date"
                 subtitle="Arrival Calendar"
                 selectedDate={checkIn}
                 minDate={todayStr}
+                blockedSet={blockedSet}
                 onSelect={handleCheckInChange}
                 accentColor="ocean"
               />
@@ -411,9 +675,26 @@ function BookingContent() {
                 subtitle="Departure Calendar (By 11:00 AM)"
                 selectedDate={checkOut}
                 minDate={minCheckOut}
+                maxDate={maxCheckOut}
+                blockedSet={blockedSet}
                 onSelect={setCheckOut}
                 accentColor="sand"
               />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 text-xs text-[#4E4337]">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-3.5 h-3.5 rounded bg-red-100 border border-red-300 inline-block" />
+                Booked / Unavailable (Red)
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-3.5 h-3.5 rounded bg-[#0D3B52] inline-block" />
+                Check-In
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-3.5 h-3.5 rounded bg-[#B69156] inline-block" />
+                Check-Out
+              </span>
             </div>
           </div>
 
@@ -573,9 +854,14 @@ function BookingContent() {
               </div>
               <div className="border-t border-white/15 pt-2.5 flex items-center justify-between">
                 <span className="text-white/70">Rate</span>
-                <span className="font-semibold">
-                  ${selectedRoom.priceUsd} USD / night
-                </span>
+                <div className="text-right">
+                  <span className="font-semibold block">
+                    ${selectedRoom.priceUsd} USD / night
+                  </span>
+                  <span className="text-xs text-[#DFC89F]">
+                    {formatLkr(selectedRoom.priceUsd)} / night
+                  </span>
+                </div>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-white/70">Duration</span>
@@ -583,14 +869,34 @@ function BookingContent() {
                   {nights} {nights === 1 ? "Night" : "Nights"}
                 </span>
               </div>
-              {nights > 0 && (
-                <div className="flex items-center justify-between">
-                  <span className="text-white/70">Estimated Total</span>
-                  <span className="font-bold text-base text-[#DFC89F]">
-                    ${selectedRoom.priceUsd * nights} USD
-                  </span>
-                </div>
-              )}
+              {nights > 0 && (() => {
+                const baseUsd = selectedRoom.priceUsd * nights;
+                const discount = getLongStayDiscount(nights);
+                const finalUsd = discount
+                  ? Math.round(baseUsd * (1 - discount.percent / 100))
+                  : baseUsd;
+                return (
+                  <>
+                    {discount && (
+                      <div className="flex items-center justify-between text-emerald-300 text-xs">
+                        <span>{discount.label}</span>
+                        <span className="font-semibold">-{discount.percent}% OFF</span>
+                      </div>
+                    )}
+                    <div className="flex items-center justify-between">
+                      <span className="text-white/70">Estimated Total</span>
+                      <div className="text-right">
+                        <span className="font-bold text-base text-[#DFC89F] block">
+                          ${finalUsd} USD
+                        </span>
+                        <span className="text-xs text-white/80">
+                          {formatLkr(finalUsd)}
+                        </span>
+                      </div>
+                    </div>
+                  </>
+                );
+              })()}
               <div className="flex items-center justify-between">
                 <span className="text-white/70">Guests</span>
                 <span className="font-semibold">
@@ -613,11 +919,18 @@ function BookingContent() {
               </div>
             </div>
 
+            {bookingError && (
+              <div className="p-3 rounded-xl bg-red-500/20 border border-red-300/40 text-xs text-red-100">
+                {bookingError}
+              </div>
+            )}
+
             <button
               type="submit"
-              className="w-full py-3.5 px-6 rounded-xl bg-[#B69156] hover:bg-[#a37f46] text-white font-semibold text-sm transition-colors shadow-lg"
+              disabled={submitting}
+              className="w-full py-3.5 px-6 rounded-xl bg-[#B69156] hover:bg-[#a37f46] disabled:opacity-60 text-white font-semibold text-sm transition-colors shadow-lg"
             >
-              Confirm Booking Request
+              {submitting ? "Checking Availability..." : "Confirm Booking Request"}
             </button>
 
             <a
@@ -642,7 +955,7 @@ function BookingContent() {
                   Thank you{guestName ? `, ${guestName}` : ""}! Click{" "}
                   <strong>Send via WhatsApp to {PROPERTY_INFO.hostName}</strong>{" "}
                   above for instant confirmation, or call{" "}
-                  <strong>077 944 9555 / 077 369 9555</strong>.
+                  <strong>+94 77 944 9555 / +94 77 369 9555</strong>.
                 </p>
               </div>
             )}

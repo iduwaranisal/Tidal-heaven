@@ -17,7 +17,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Tidal Heaven @ Mount Lavinia | Warm Coastal Apartment & Suites",
   description:
-    "Where Cozy Meets the Coast. Book your stay at Tidal Heaven, 2B Peiris Road, Mount Lavinia, Sri Lanka. 3 minutes from Mount Lavinia Beach with SLT Fiber 5G, workspace and Super King suites.",
+    "Where Cosy Meets the Coast. Book your stay at Tidal Heaven, 2B Peiris Road, Mount Lavinia, Sri Lanka. 3 minutes from Mount Lavinia Beach with SLT Fiber 5G, workspace and Super King suites.",
 };
 
 export default function RootLayout({
