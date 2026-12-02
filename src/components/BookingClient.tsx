@@ -999,7 +999,10 @@ export default function BookingClient({
           />
         </Suspense>
       </main>
-      <Footer initialLogo={initialData?.settings?.logoImage} />
+      <Footer
+        initialLogo={initialData?.settings?.logoImage}
+        initialInfo={initialData?.settings?.propertyInfo}
+      />
     </div>
   );
 }

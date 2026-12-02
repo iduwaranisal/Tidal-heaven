@@ -115,7 +115,10 @@ export default function PlacesClient({
         </div>
       </main>
 
-      <Footer initialLogo={initialData?.settings?.logoImage} />
+      <Footer
+        initialLogo={initialData?.settings?.logoImage}
+        initialInfo={initialData?.settings?.propertyInfo}
+      />
     </div>
   );
 }

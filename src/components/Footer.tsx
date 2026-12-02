@@ -13,20 +13,60 @@ function getCrispLogoUrl(url: string) {
   return url;
 }
 
-export default function Footer({ initialLogo }: { initialLogo?: string } = {}) {
+export default function Footer({
+  initialLogo,
+  initialInfo,
+}: {
+  initialLogo?: string;
+  initialInfo?: {
+    name?: string;
+    tagline?: string;
+    address?: string;
+    wifiName?: string;
+    checkOutTime?: string;
+    hostName?: string;
+    phone1?: string;
+    phone2?: string;
+  } | null;
+} = {}) {
   const [logoSrc, setLogoSrc] = useState(
     initialLogo ||
       "https://res.cloudinary.com/e45fjydn/image/upload/v1796205788/tidal-heaven/logo.jpg"
   );
+  const [info, setInfo] = useState(initialInfo || null);
 
   useEffect(() => {
-    if (initialLogo) return;
+    if (initialLogo && initialInfo) return;
     getSiteDataAction()
       .then((d) => {
-        if (d.settings?.logoImage) setLogoSrc(d.settings.logoImage);
+        if (!initialLogo && d.settings?.logoImage) setLogoSrc(d.settings.logoImage);
+        if (!initialInfo && d.settings?.propertyInfo) setInfo(d.settings.propertyInfo);
       })
       .catch(() => {});
-  }, [initialLogo]);
+  }, [initialLogo, initialInfo]);
+
+  const brandName = info?.name || PROPERTY_INFO.name;
+  const tagline = info?.tagline || PROPERTY_INFO.tagline;
+  const address = info?.address || PROPERTY_INFO.address;
+  const wifiName = info?.wifiName || PROPERTY_INFO.wifiName;
+  const checkOutTime = info?.checkOutTime || PROPERTY_INFO.checkOutTime;
+  const hostName = info?.hostName || PROPERTY_INFO.hostName;
+  const phones = [
+    info?.phone1
+      ? {
+          display: info.phone1,
+          tel: info.phone1.replace(/\s+/g, ""),
+          raw: info.phone1.replace(/[^0-9]/g, ""),
+        }
+      : PROPERTY_INFO.phones[0],
+    info?.phone2
+      ? {
+          display: info.phone2,
+          tel: info.phone2.replace(/\s+/g, ""),
+          raw: info.phone2.replace(/[^0-9]/g, ""),
+        }
+      : PROPERTY_INFO.phones[1],
+  ];
 
   return (
     <footer className="bg-[#0D3B52] text-white/90 mt-auto pb-20 sm:pb-0">
@@ -44,10 +84,10 @@ export default function Footer({ initialLogo }: { initialLogo?: string } = {}) {
             </div>
             <div>
               <h3 className="font-serif-display text-2xl font-semibold text-white leading-none">
-                Tidal Heaven
+                {brandName}
               </h3>
               <p className="text-[11px] text-[#DFC89F] tracking-wider uppercase mt-1">
-                {PROPERTY_INFO.tagline}
+                {tagline}
               </p>
             </div>
           </div>
@@ -64,15 +104,15 @@ export default function Footer({ initialLogo }: { initialLogo?: string } = {}) {
           </h4>
           <div className="flex items-start gap-2.5 text-sm text-white/80">
             <MapPin className="w-4 h-4 text-[#DFC89F] shrink-0 mt-0.5" />
-            <span>{PROPERTY_INFO.address}</span>
+            <span>{address}</span>
           </div>
           <div className="flex items-center gap-2.5 text-sm text-white/80">
             <Wifi className="w-4 h-4 text-[#DFC89F] shrink-0" />
-            <span>Wi-Fi: {PROPERTY_INFO.wifiName}</span>
+            <span>Wi-Fi: {wifiName}</span>
           </div>
           <div className="flex items-center gap-2.5 text-sm text-white/80">
             <Clock className="w-4 h-4 text-[#DFC89F] shrink-0" />
-            <span>Check Out: {PROPERTY_INFO.checkOutTime}</span>
+            <span>Check Out: {checkOutTime}</span>
           </div>
         </div>
 
@@ -127,12 +167,12 @@ export default function Footer({ initialLogo }: { initialLogo?: string } = {}) {
           <p className="text-sm text-white/80">
             Call or WhatsApp{" "}
             <span className="font-semibold text-white">
-              {PROPERTY_INFO.hostName}
+              {hostName}
             </span>{" "}
             directly:
           </p>
           <div className="space-y-1.5">
-            {PROPERTY_INFO.phones.map((p) => (
+            {phones.map((p) => (
               <a
                 key={p.raw}
                 href={`tel:${p.tel}`}

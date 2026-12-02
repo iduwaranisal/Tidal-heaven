@@ -894,7 +894,10 @@ export default function HomeClient({
         </Link>
       </div>
 
-      <Footer initialLogo={initialData?.settings?.logoImage} />
+      <Footer
+        initialLogo={initialData?.settings?.logoImage}
+        initialInfo={initialData?.settings?.propertyInfo}
+      />
     </div>
   );
 }
