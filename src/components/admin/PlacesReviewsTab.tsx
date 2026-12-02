@@ -4,6 +4,12 @@ import { useState } from "react";
 import { Trash2, Plus, MapPin, MessageSquareQuote } from "lucide-react";
 import { DestinationItem, ReviewItem, uploadSectionImage } from "./AdminTypes";
 import ImageUploadButton from "./ImageUploadButton";
+import {
+  saveDestinationAction,
+  deleteContentAction,
+  addReviewAction,
+  approveReviewAction,
+} from "@/app/actions/admin";
 
 interface PlacesReviewsTabProps {
   destinations: DestinationItem[];
@@ -40,21 +46,14 @@ export default function PlacesReviewsTab({
         pImageUrl ||
         "https://res.cloudinary.com/e45fjydn/image/upload/v1796205779/tidal-heaven/destinations/mount-lavinia-beach.jpg";
 
-      await fetch("/api/admin/content", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "destination",
-          data: {
-            id: pName.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
-            name: pName,
-            distance: pDistance,
-            category: pCategory,
-            description: pDesc,
-            image,
-            order: destinations.length,
-          },
-        }),
+      await saveDestinationAction({
+        id: pName.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        name: pName,
+        distance: pDistance,
+        category: pCategory,
+        description: pDesc,
+        image,
+        order: destinations.length,
       });
       setPName("");
       setPDistance("");
@@ -68,37 +67,26 @@ export default function PlacesReviewsTab({
   };
 
   const savePlace = async (dest: DestinationItem) => {
-    await fetch("/api/admin/content", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "destination", data: dest }),
-    });
+    await saveDestinationAction(dest as unknown as Record<string, unknown>);
     flash(`Saved ${dest.name}!`);
     onRefresh();
   };
 
   const deleteItem = async (type: "destination" | "review", id: string) => {
     if (!window.confirm(`Are you sure you want to delete this ${type}?`)) return;
-    await fetch(`/api/admin/content?type=${type}&id=${id}`, { method: "DELETE" });
+    await deleteContentAction(type, id);
     flash(`${type} deleted!`);
     onRefresh();
   };
 
   const addManualGoogleReview = async (e: React.FormEvent) => {
     e.preventDefault();
-    await fetch("/api/admin/content", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        type: "add_review",
-        data: {
-          name: grName,
-          location: grLocation,
-          rating: grRating,
-          quote: grQuote,
-          source: "google",
-        },
-      }),
+    await addReviewAction({
+      name: grName,
+      location: grLocation,
+      rating: grRating,
+      quote: grQuote,
+      source: "google",
     });
     setGrName("");
     setGrQuote("");
@@ -107,14 +95,7 @@ export default function PlacesReviewsTab({
   };
 
   const approveReview = async (id: string) => {
-    await fetch("/api/admin/content", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        type: "approve_review",
-        data: { id, status: "approved" },
-      }),
-    });
+    await approveReviewAction(id);
     flash("Review approved and published!");
     onRefresh();
   };

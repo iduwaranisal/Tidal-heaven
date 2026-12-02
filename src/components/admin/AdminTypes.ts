@@ -65,6 +65,8 @@ export interface ReviewItem {
   status?: string;
 }
 
+import { uploadImageAction } from "@/app/actions/admin";
+
 export async function uploadSectionImage(
   file: File,
   oldSrc?: string
@@ -73,7 +75,6 @@ export async function uploadSectionImage(
   fd.append("file", file);
   fd.append("addToGallery", "false");
   if (oldSrc) fd.append("oldSrc", oldSrc);
-  const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
-  const data = await res.json();
-  return res.ok ? data.src : null;
+  const res = await uploadImageAction(fd);
+  return res.ok && res.src ? res.src : null;
 }

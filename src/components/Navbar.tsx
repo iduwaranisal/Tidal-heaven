@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X, CalendarCheck } from "lucide-react";
+import { getSiteDataAction } from "@/app/actions/public";
 
 const NAV_LINKS = [
   { label: "Rooms", href: "/#rooms" },
@@ -29,8 +30,7 @@ export default function Navbar() {
   );
 
   useEffect(() => {
-    fetch("/api/site-data")
-      .then((r) => r.json())
+    getSiteDataAction()
       .then((d) => {
         if (d.settings?.logoImage) setLogoSrc(d.settings.logoImage);
       })

@@ -3,6 +3,7 @@
 import { DollarSign, BedDouble } from "lucide-react";
 import { Room, SiteSettings, uploadSectionImage } from "./AdminTypes";
 import ImageUploadButton from "./ImageUploadButton";
+import { saveRoomAction } from "@/app/actions/admin";
 
 interface RoomsPricingTabProps {
   rooms: Room[];
@@ -22,11 +23,7 @@ export default function RoomsPricingTab({
   flash,
 }: RoomsPricingTabProps) {
   const saveRoom = async (room: Room) => {
-    await fetch("/api/admin/content", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "room", data: room }),
-    });
+    await saveRoomAction(room as unknown as Record<string, unknown>);
     flash(`Saved ${room.name}!`);
   };
 

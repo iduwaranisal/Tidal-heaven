@@ -4,6 +4,11 @@ import { useState } from "react";
 import { Image as ImageIcon, Trash2, Sparkles } from "lucide-react";
 import { GalleryItem, SiteSettings, uploadSectionImage } from "./AdminTypes";
 import ImageUploadButton from "./ImageUploadButton";
+import {
+  saveSettingsAction,
+  uploadImageAction,
+  deleteContentAction,
+} from "@/app/actions/admin";
 
 interface ImagesGalleryTabProps {
   settings: SiteSettings | null;
@@ -32,11 +37,7 @@ export default function ImagesGalleryTab({
     if (newSrc) {
       const updated = { ...settings, [field]: newSrc };
       setSettings(updated);
-      await fetch("/api/admin/content", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "settings", data: updated }),
-      });
+      await saveSettingsAction(updated as unknown as Record<string, unknown>);
       flash("Image updated!");
     } else {
       flash("Error: Upload failed");
@@ -48,9 +49,8 @@ export default function ImagesGalleryTab({
     fd.append("file", file);
     fd.append("title", uploadTitle || file.name.replace(/\.[^.]+$/, ""));
     fd.append("category", uploadCategory);
-    const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
-    const data = await res.json();
-    if (res.ok) {
+    const data = await uploadImageAction(fd);
+    if (data.ok) {
       flash("Image uploaded to gallery!");
       setUploadTitle("");
       onRefresh();
@@ -61,7 +61,7 @@ export default function ImagesGalleryTab({
 
   const deleteGalleryItem = async (id: string) => {
     if (!window.confirm("Are you sure you want to delete this gallery image?")) return;
-    await fetch(`/api/admin/content?type=gallery&id=${id}`, { method: "DELETE" });
+    await deleteContentAction("gallery", id);
     flash("Gallery image deleted!");
     onRefresh();
   };

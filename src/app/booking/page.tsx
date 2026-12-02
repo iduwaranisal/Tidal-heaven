@@ -26,6 +26,11 @@ import {
   USD_TO_LKR_RATE,
   RoomOption,
 } from "@/data/property";
+import {
+  getSiteDataAction,
+  getBlockedDatesAction,
+  createDirectBookingAction,
+} from "@/app/actions/public";
 
 const MONTHS = [
   "January",
@@ -375,8 +380,7 @@ function BookingContent() {
   const [discounts, setDiscounts] = useState(LONG_STAY_DISCOUNTS);
 
   useEffect(() => {
-    fetch("/api/site-data")
-      .then((r) => r.json())
+    getSiteDataAction()
       .then((d) => {
         if (Array.isArray(d.rooms) && d.rooms.length > 0) setRooms(d.rooms);
         if (d.settings?.usdToLkrRate) setUsdToLkrRate(d.settings.usdToLkrRate);
@@ -405,11 +409,10 @@ function BookingContent() {
 
   useEffect(() => {
     let active = true;
-    fetch(`/api/availability?roomId=${encodeURIComponent(selectedRoomId)}`)
-      .then((r) => r.json())
-      .then((d) => {
-        if (active && Array.isArray(d.blockedDates)) {
-          setBlockedDates(d.blockedDates);
+    getBlockedDatesAction(selectedRoomId)
+      .then((dates) => {
+        if (active && Array.isArray(dates)) {
+          setBlockedDates(dates);
         }
       })
       .catch(() => {});
@@ -516,24 +519,19 @@ function BookingContent() {
     setBookingError("");
     setSubmitting(true);
     try {
-      const res = await fetch("/api/bookings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          roomId: selectedRoom.id,
-          checkIn,
-          checkOut,
-          guests,
-          guestName,
-          guestPhone,
-          guestEmail,
-          monitorRequested,
-          laptopRentalRequested,
-          specialNotes,
-        }),
+      const data = await createDirectBookingAction({
+        roomId: selectedRoom.id,
+        checkIn,
+        checkOut,
+        guests,
+        guestName,
+        guestPhone,
+        guestEmail,
+        monitorRequested,
+        laptopRentalRequested,
+        specialNotes,
       });
-      const data = await res.json();
-      if (!res.ok) {
+      if (!data.ok) {
         setBookingError(data.error || "Unable to complete booking.");
         return;
       }

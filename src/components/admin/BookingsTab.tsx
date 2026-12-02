@@ -3,6 +3,11 @@
 import { useState } from "react";
 import { Plus, CheckCircle2, XCircle, Trash2, CalendarCheck } from "lucide-react";
 import { Booking } from "./AdminTypes";
+import {
+  createManualBookingAction,
+  updateBookingStatusAction,
+  deleteBookingAction,
+} from "@/app/actions/admin";
 
 interface BookingsTabProps {
   bookings: Booking[];
@@ -27,20 +32,15 @@ export default function BookingsTab({
 
   const handleManualBooking = async (e: React.FormEvent) => {
     e.preventDefault();
-    const res = await fetch("/api/admin/bookings", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        roomId,
-        checkIn,
-        checkOut,
-        guestName,
-        guestPhone,
-        guests,
-      }),
+    const data = await createManualBookingAction({
+      roomId,
+      checkIn,
+      checkOut,
+      guestName,
+      guestPhone,
+      guests,
     });
-    const data = await res.json();
-    if (!res.ok) {
+    if (!data.ok) {
       flash(`Error: ${data.error}`);
       return;
     }
@@ -53,11 +53,7 @@ export default function BookingsTab({
   const updateStatus = async (id: string, status: string) => {
     const label = status === "confirmed" ? "confirm/approve" : "cancel";
     if (!window.confirm(`Are you sure you want to ${label} this booking?`)) return;
-    await fetch("/api/admin/bookings", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, status }),
-    });
+    await updateBookingStatusAction(id, status);
     flash(`Booking ${status}!`);
     onRefresh();
   };
@@ -66,7 +62,7 @@ export default function BookingsTab({
     if (!window.confirm("Are you sure you want to permanently delete this booking?")) {
       return;
     }
-    await fetch(`/api/admin/bookings?id=${id}`, { method: "DELETE" });
+    await deleteBookingAction(id);
     flash("Booking deleted!");
     onRefresh();
   };

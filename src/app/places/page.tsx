@@ -7,13 +7,13 @@ import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ALL_DESTINATIONS, PROPERTY_INFO, DestinationItem } from "@/data/property";
+import { getSiteDataAction } from "@/app/actions/public";
 
 export default function PlacesPage() {
   const [destinations, setDestinations] = useState<DestinationItem[]>(ALL_DESTINATIONS);
 
   useEffect(() => {
-    fetch("/api/site-data")
-      .then((r) => r.json())
+    getSiteDataAction()
       .then((d) => {
         if (Array.isArray(d.destinations) && d.destinations.length > 0) {
           setDestinations(d.destinations);

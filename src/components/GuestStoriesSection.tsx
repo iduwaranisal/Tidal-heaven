@@ -3,6 +3,10 @@
 import { useState, useEffect } from "react";
 import { Star, Send, CheckCircle2 } from "lucide-react";
 import { GUEST_TESTIMONIALS } from "@/data/property";
+import {
+  getApprovedReviewsAction,
+  submitGuestReviewAction,
+} from "@/app/actions/public";
 
 interface ReviewItem {
   _id?: string;
@@ -31,11 +35,10 @@ export default function GuestStoriesSection() {
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    fetch("/api/reviews")
-      .then((r) => r.json())
-      .then((d) => {
-        if (Array.isArray(d.reviews) && d.reviews.length > 0) {
-          setReviews(d.reviews);
+    getApprovedReviewsAction()
+      .then((list) => {
+        if (Array.isArray(list) && list.length > 0) {
+          setReviews(list);
         }
       })
       .catch(() => {});
@@ -45,11 +48,7 @@ export default function GuestStoriesSection() {
     e.preventDefault();
     setSubmitting(true);
     try {
-      const res = await fetch("/api/reviews", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, location, rating, quote }),
-      });
+      const res = await submitGuestReviewAction({ name, location, rating, quote });
       if (res.ok) {
         setSubmitted(true);
         setName("");

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { X, Expand } from "lucide-react";
 import { GALLERY_IMAGES } from "@/data/property";
 import ScrollReveal from "@/components/ScrollReveal";
+import { getSiteDataAction } from "@/app/actions/public";
 
 export default function GallerySection() {
   const [images, setImages] = useState(GALLERY_IMAGES);
@@ -15,8 +16,7 @@ export default function GallerySection() {
   } | null>(null);
 
   useEffect(() => {
-    fetch("/api/site-data")
-      .then((r) => r.json())
+    getSiteDataAction()
       .then((d) => {
         if (Array.isArray(d.gallery) && d.gallery.length > 0) {
           setImages(d.gallery);

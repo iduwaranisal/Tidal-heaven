@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { MapPin, Phone, Wifi, Clock, MessageCircle } from "lucide-react";
 import { PROPERTY_INFO } from "@/data/property";
+import { getSiteDataAction } from "@/app/actions/public";
 
 function getCrispLogoUrl(url: string) {
   if (url.includes("res.cloudinary.com") && url.includes("/upload/")) {
@@ -18,8 +19,7 @@ export default function Footer() {
   );
 
   useEffect(() => {
-    fetch("/api/site-data")
-      .then((r) => r.json())
+    getSiteDataAction()
       .then((d) => {
         if (d.settings?.logoImage) setLogoSrc(d.settings.logoImage);
       })

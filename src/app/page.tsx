@@ -36,6 +36,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import CoastalWaveDivider from "@/components/CoastalWaveDivider";
 import ScrollReveal from "@/components/ScrollReveal";
 import GuestStoriesSection from "@/components/GuestStoriesSection";
+import { getSiteDataAction } from "@/app/actions/public";
 import {
   PROPERTY_INFO,
   ROOMS,
@@ -59,8 +60,7 @@ export default function HomePage() {
   const [aboutImage2, setAboutImage2] = useState("https://res.cloudinary.com/e45fjydn/image/upload/v1796205765/tidal-heaven/beach-sign.jpg");
 
   useEffect(() => {
-    fetch("/api/site-data")
-      .then((r) => r.json())
+    getSiteDataAction()
       .then((d) => {
         if (Array.isArray(d.rooms) && d.rooms.length > 0) setRooms(d.rooms);
         if (Array.isArray(d.destinations) && d.destinations.length > 0)

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Copy, RefreshCw, Trash2, Link2 } from "lucide-react";
 import { SiteSettings } from "./AdminTypes";
+import { syncIcalFeedsAction } from "@/app/actions/admin";
 
 interface IcalSyncTabProps {
   settings: SiteSettings;
@@ -24,8 +25,7 @@ export default function IcalSyncTab({
 
   const syncAll = async () => {
     await onSaveSettings();
-    const res = await fetch("/api/admin/ical/sync", { method: "POST" });
-    const data = await res.json();
+    const data = await syncIcalFeedsAction();
     flash(`iCal Sync complete (${JSON.stringify(data.summary)})`);
     onRefresh();
   };

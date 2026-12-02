@@ -26,6 +26,13 @@ import IcalSyncTab from "@/components/admin/IcalSyncTab";
 import RoomsPricingTab from "@/components/admin/RoomsPricingTab";
 import ImagesGalleryTab from "@/components/admin/ImagesGalleryTab";
 import PlacesReviewsTab from "@/components/admin/PlacesReviewsTab";
+import {
+  checkAdminAuthAction,
+  loginAdminAction,
+  logoutAdminAction,
+  getAdminDashboardDataAction,
+  saveSettingsAction,
+} from "@/app/actions/admin";
 
 export default function AdminPage() {
   const [authed, setAuthed] = useState<boolean | null>(null);
@@ -47,66 +54,51 @@ export default function AdminPage() {
   };
 
   const loadAll = useCallback(async () => {
-    const [bRes, cRes] = await Promise.all([
-      fetch("/api/admin/bookings"),
-      fetch("/api/admin/content"),
-    ]);
-    if (bRes.ok) {
-      const bJson = await bRes.json();
-      setBookings(bJson.bookings || []);
-    }
-    if (cRes.ok) {
-      const cJson = await cRes.json();
-      setRooms(cJson.rooms || []);
-      setSettings(cJson.settings || null);
-      setGallery(cJson.gallery || []);
-      setDestinations(cJson.destinations || []);
-      setReviews(cJson.reviews || []);
+    try {
+      const data = await getAdminDashboardDataAction();
+      setBookings(data.bookings || []);
+      setRooms(data.rooms || []);
+      setSettings(data.settings || null);
+      setGallery(data.gallery || []);
+      setDestinations(data.destinations || []);
+      setReviews(data.reviews || []);
+    } catch {
+      flash("Error: Failed to load dashboard data");
     }
   }, []);
 
   useEffect(() => {
-    fetch("/api/admin/auth")
-      .then((r) => r.json())
-      .then((d) => {
-        setAuthed(Boolean(d.authenticated));
-        if (d.authenticated) loadAll();
-      });
+    checkAdminAuthAction().then((ok) => {
+      setAuthed(ok);
+      if (ok) loadAll();
+    });
   }, [loadAll]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError("");
-    const res = await fetch("/api/admin/auth", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password }),
-    });
+    const res = await loginAdminAction(password);
     if (res.ok) {
       setAuthed(true);
       loadAll();
     } else {
-      setAuthError("Invalid admin password");
+      setAuthError(res.error || "Invalid admin password");
     }
   };
 
   const handleLogout = async () => {
-    await fetch("/api/admin/auth", { method: "DELETE" });
+    await logoutAdminAction();
     setAuthed(false);
   };
 
   const saveSettings = async () => {
     if (!settings) return;
-    const res = await fetch("/api/admin/content", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "settings", data: settings }),
-    });
-    if (!res.ok) {
+    try {
+      await saveSettingsAction(settings as unknown as Record<string, unknown>);
+      flash("Settings saved!");
+    } catch {
       flash("Error: Failed to save settings");
-      return;
     }
-    flash("Settings saved!");
   };
 
   if (authed === null) {
