@@ -24,7 +24,7 @@ export async function sendBookingEmail(
 ): Promise<{ sent: boolean; reason?: string }> {
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
-  const to = hostEmailOverride || process.env.HOST_EMAIL || user;
+  const to = hostEmailOverride || process.env.HOST_EMAIL || "tidalheaven@gmail.com";
 
   if (!user || !pass || !to) {
     console.warn("[Mailer] SMTP_USER, SMTP_PASS, or HOST_EMAIL not configured; skipping email.");

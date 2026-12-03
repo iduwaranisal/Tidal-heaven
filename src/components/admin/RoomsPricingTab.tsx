@@ -68,7 +68,7 @@ export default function RoomsPricingTab({
               onChange={(e) =>
                 setSettings({ ...settings, hostEmail: e.target.value })
               }
-              placeholder="heaventidal@gmail.com"
+              placeholder="tidalheaven@gmail.com"
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#DCCBB2] bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#0D3B52]"
             />
           </div>
