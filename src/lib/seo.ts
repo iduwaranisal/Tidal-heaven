@@ -6,7 +6,7 @@ import {
   ROOMS,
 } from "@/data/property";
 
-export const SITE_URL = "https://tidalheaven.com";
+export const SITE_URL = "https://www.tidalheaven.com";
 export const SITE_NAME = "Tidal Heaven";
 export const SITE_TAGLINE = "Where Cosy Meets the Coast";
 
