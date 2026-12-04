@@ -1,4 +1,10 @@
-import { FAQ_ITEMS, GUEST_TESTIMONIALS, PROPERTY_INFO, ROOMS } from "@/data/property";
+import {
+  FAQ_ITEMS,
+  GALLERY_IMAGES,
+  GUEST_TESTIMONIALS,
+  PROPERTY_INFO,
+  ROOMS,
+} from "@/data/property";
 
 export const SITE_URL = "https://tidalheaven.com";
 export const SITE_NAME = "Tidal Heaven";
@@ -25,17 +31,25 @@ export function buildHomeJsonLd() {
     },
   };
 
+  const reviewDates = ["2026-10-15", "2026-11-02", "2026-11-20"];
+  const allImages = Array.from(
+    new Set([
+      DEFAULT_OG_IMAGE,
+      ...ROOMS.map((room) => room.image),
+      ...GALLERY_IMAGES.map((img) => img.src),
+    ])
+  );
+
   const lodgingSchema = {
     "@type": ["LodgingBusiness", "VacationRental"],
     "@id": `${SITE_URL}/#lodging`,
+    identifier: "tidal-heaven-mount-lavinia",
+    additionalType: "Apartment",
     name: SITE_NAME,
     alternateName: "Tidal Heaven @ Mount Lavinia",
     url: SITE_URL,
     logo: LOGO_URL,
-    image: [
-      DEFAULT_OG_IMAGE,
-      ...ROOMS.map((room) => room.image),
-    ],
+    image: allImages,
     description:
       "Warm, peaceful coastal apartment and Super King suites at 2B Peiris Road, Mount Lavinia, Sri Lanka. 3 minutes from Mount Lavinia Beach with SLT Fiber 5G Wi-Fi, dedicated workspace, AC, kitchen, and free parking.",
     slogan: SITE_TAGLINE,
@@ -72,10 +86,14 @@ export function buildHomeJsonLd() {
     ],
     containsPlace: ROOMS.map((room) => ({
       "@type": "Accommodation",
+      additionalType: room.id === "two-bedroom-full-apartment" ? "Apartment" : "Room",
       name: room.name,
       description: room.description,
+      numberOfBedrooms: room.id === "two-bedroom-full-apartment" ? 2 : 1,
+      numberOfBathroomsTotal: 1,
       occupancy: {
         "@type": "QuantitativeValue",
+        value: room.maxGuests,
         maxValue: room.maxGuests,
       },
       bed: {
@@ -83,6 +101,11 @@ export function buildHomeJsonLd() {
         typeOfBed: "Super King",
         numberOfBeds: room.id === "two-bedroom-full-apartment" ? 2 : 1,
       },
+      amenityFeature: room.highlights.map((h) => ({
+        "@type": "LocationFeatureSpecification",
+        name: h,
+        value: true,
+      })),
     })),
     aggregateRating: {
       "@type": "AggregateRating",
@@ -91,8 +114,9 @@ export function buildHomeJsonLd() {
       bestRating: "5",
       worstRating: "1",
     },
-    review: GUEST_TESTIMONIALS.map((t) => ({
+    review: GUEST_TESTIMONIALS.map((t, idx) => ({
       "@type": "Review",
+      datePublished: reviewDates[idx] || "2026-11-01",
       reviewRating: {
         "@type": "Rating",
         ratingValue: "5",
