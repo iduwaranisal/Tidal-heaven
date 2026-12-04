@@ -84,29 +84,32 @@ export function buildHomeJsonLd() {
       { "@type": "LocationFeatureSpecification", name: "Free On-Site Parking", value: true },
       { "@type": "LocationFeatureSpecification", name: "3-Minute Walk to Mount Lavinia Beach", value: true },
     ],
-    containsPlace: ROOMS.map((room) => ({
+    containsPlace: {
       "@type": "Accommodation",
-      additionalType: room.id === "two-bedroom-full-apartment" ? "Apartment" : "Room",
-      name: room.name,
-      description: room.description,
-      numberOfBedrooms: room.id === "two-bedroom-full-apartment" ? 2 : 1,
+      name: "Tidal Heaven 2-Bedroom Coastal Apartment & Super King Suites",
+      description:
+        "2-bedroom coastal apartment with 2 Super King beds (72\" x 78\"), AC, SLT Fiber 5G Wi-Fi, dedicated workspace, kitchen, lounge, and hot water rain shower — bookable as a full apartment (up to 4 guests) or individual Super King suites.",
+      numberOfBedrooms: 2,
       numberOfBathroomsTotal: 1,
       occupancy: {
         "@type": "QuantitativeValue",
-        value: room.maxGuests,
-        maxValue: room.maxGuests,
+        value: 4,
+        maxValue: 4,
       },
       bed: {
         "@type": "BedDetails",
         typeOfBed: "Super King",
-        numberOfBeds: room.id === "two-bedroom-full-apartment" ? 2 : 1,
+        numberOfBeds: 2,
       },
-      amenityFeature: room.highlights.map((h) => ({
-        "@type": "LocationFeatureSpecification",
-        name: h,
-        value: true,
-      })),
-    })),
+      amenityFeature: [
+        { "@type": "LocationFeatureSpecification", name: "2 Super King Beds (72\" x 78\")", value: true },
+        { "@type": "LocationFeatureSpecification", name: "SLT Fiber 5G Wi-Fi", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Dedicated Remote Workspace", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Air Conditioning", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Private Lounge & Kitchenette", value: true },
+        { "@type": "LocationFeatureSpecification", name: "Free On-Site Parking", value: true },
+      ],
+    },
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: "5.0",
