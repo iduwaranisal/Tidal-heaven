@@ -276,7 +276,7 @@ export default function HomeClient({
                     <div className="relative h-60 sm:h-64 w-full overflow-hidden">
                       <Image
                         src={room.image}
-                        alt={room.name}
+                        alt={`${room.name} at Tidal Heaven Mount Lavinia`}
                         fill
                         className="object-cover hover:scale-105 transition-transform duration-700 ease-out"
                       />
@@ -506,7 +506,7 @@ export default function HomeClient({
                     <div className="relative h-52 sm:h-56 overflow-hidden">
                       <Image
                         src={dest.image}
-                        alt={dest.name}
+                        alt={`${dest.name} near Tidal Heaven Mount Lavinia`}
                         fill
                         className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                       />

@@ -3,7 +3,7 @@ import PlacesClient from "@/components/PlacesClient";
 import { getSiteDataAction } from "@/app/actions/public";
 import { buildBreadcrumbJsonLd, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Places to Visit in Mount Lavinia & Colombo",

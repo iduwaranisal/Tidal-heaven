@@ -2,7 +2,7 @@ import HomeClient from "@/components/HomeClient";
 import { getSiteDataAction } from "@/app/actions/public";
 import { buildHomeJsonLd } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function HomePage() {
   const initialData = await getSiteDataAction();

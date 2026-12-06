@@ -1,7 +1,7 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { ObjectId } from "mongodb";
 import ical from "node-ical";
 import { getDb } from "@/lib/db";
@@ -23,6 +23,7 @@ function serialize(doc: unknown): any {
 }
 
 function revalidateAll() {
+  revalidateTag("site-data", "max");
   revalidatePath("/");
   revalidatePath("/booking");
   revalidatePath("/places");
