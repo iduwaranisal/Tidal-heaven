@@ -8,6 +8,7 @@ import {
   USD_TO_LKR_RATE,
   PROPERTY_INFO,
   FAQ_ITEMS,
+  SITE_IMAGE_DEFAULTS,
 } from "@/data/property";
 
 let seeded = false;
@@ -28,11 +29,7 @@ export async function ensureSeeded() {
       usdToLkrRate: USD_TO_LKR_RATE,
       longStayDiscounts: LONG_STAY_DISCOUNTS,
       hostEmail: process.env.HOST_EMAIL || "tidalheaven@gmail.com",
-      heroImage: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205779/tidal-heaven/destinations/mount-lavinia-beach.jpg",
-      hostImage: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205784/tidal-heaven/host-chanaka.jpg",
-      logoImage: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205788/tidal-heaven/logo.jpg",
-      aboutImage1: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205782/tidal-heaven/exterior-entrance.jpg",
-      aboutImage2: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205765/tidal-heaven/beach-sign.jpg",
+      ...SITE_IMAGE_DEFAULTS,
       propertyInfo: {
         name: PROPERTY_INFO.name,
         subtitle: PROPERTY_INFO.subtitle,

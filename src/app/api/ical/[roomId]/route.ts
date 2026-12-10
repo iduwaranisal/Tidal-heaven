@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { ensureSeeded } from "@/lib/seed";
-import { getConflictingRoomIds } from "@/lib/availability";
+import { getConflictingRoomIds } from "@/lib/roomConflicts";
 
 export async function GET(
   _req: NextRequest,
@@ -27,22 +27,43 @@ export async function GET(
       })
       .toArray();
 
+    // Closed dates are exported too, so other platforms stop selling them.
+    const closures = await db
+      .collection("blocks")
+      .find({ roomId: { $in: conflictingRooms } })
+      .toArray();
+
     const nowStamp =
       new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
 
-    const events = bookings
-      .filter((b) => b.checkIn && b.checkOut)
-      .map((b) => {
-        const dtStart = String(b.checkIn).replace(/-/g, "");
-        const dtEnd = String(b.checkOut).replace(/-/g, "");
-        const uid = b.externalUid || `booking-${b._id.toString()}@tidalheaven.lk`;
+    const ranges = [
+      ...bookings
+        .filter((b) => b.checkIn && b.checkOut)
+        .map((b) => ({
+          start: String(b.checkIn),
+          end: String(b.checkOut),
+          uid: b.externalUid || `booking-${b._id.toString()}@tidalheaven.lk`,
+          summary: `Reserved - ${b.roomName || roomSlug}`,
+        })),
+      ...closures.map((c) => ({
+        start: String(c.startDate),
+        end: String(c.endDate),
+        uid: `block-${c._id.toString()}@tidalheaven.lk`,
+        summary: "Closed",
+      })),
+    ];
+
+    const events = ranges
+      .map(({ start, end, uid, summary }) => {
+        const dtStart = start.replace(/-/g, "");
+        const dtEnd = end.replace(/-/g, "");
         return [
           "BEGIN:VEVENT",
           `UID:${uid}`,
           `DTSTAMP:${nowStamp}`,
           `DTSTART;VALUE=DATE:${dtStart}`,
           `DTEND;VALUE=DATE:${dtEnd}`,
-          `SUMMARY:Reserved - ${b.roomName || roomSlug}`,
+          `SUMMARY:${summary}`,
           "STATUS:CONFIRMED",
           "TRANSP:OPAQUE",
           "END:VEVENT",

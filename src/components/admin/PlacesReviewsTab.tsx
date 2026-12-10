@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { Trash2, Plus, MapPin, MessageSquareQuote } from "lucide-react";
-import { DestinationItem, ReviewItem, uploadSectionImage } from "./AdminTypes";
+import { DestinationItem, ReviewItem } from "./AdminTypes";
 import ImageUploadButton from "./ImageUploadButton";
+import { uploadImage, errorMessage } from "./uploadImage";
 import {
   saveDestinationAction,
   deleteContentAction,
@@ -161,10 +162,11 @@ export default function PlacesReviewsTab({
             title="Upload destination photo"
             hasFile={Boolean(pImageUrl)}
             onFileSelect={async (file) => {
-              const url = await uploadSectionImage(file, pImageUrl);
-              if (url) {
-                setPImageUrl(url);
+              try {
+                setPImageUrl(await uploadImage(file));
                 flash("Destination photo ready!");
+              } catch (err) {
+                flash(errorMessage(err));
               }
             }}
           />
@@ -200,9 +202,10 @@ export default function PlacesReviewsTab({
                   variant="overlay"
                   title="Upload new destination image"
                   onFileSelect={async (file) => {
-                    const newSrc = await uploadSectionImage(file, d.image);
-                    if (newSrc) {
-                      await savePlace({ ...d, image: newSrc });
+                    try {
+                      await savePlace({ ...d, image: await uploadImage(file) });
+                    } catch (err) {
+                      flash(errorMessage(err));
                     }
                   }}
                 />

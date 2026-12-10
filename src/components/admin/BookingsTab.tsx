@@ -50,11 +50,11 @@ export default function BookingsTab({
     onRefresh();
   };
 
-  const updateStatus = async (id: string, status: string) => {
+  const updateStatus = async (id: string, status: "confirmed" | "cancelled") => {
     const label = status === "confirmed" ? "confirm/approve" : "cancel";
     if (!window.confirm(`Are you sure you want to ${label} this booking?`)) return;
-    await updateBookingStatusAction(id, status);
-    flash(`Booking ${status}!`);
+    const res = await updateBookingStatusAction(id, status);
+    flash(res.ok ? `Booking ${status}!` : `Error: ${res.error}`);
     onRefresh();
   };
 

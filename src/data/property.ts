@@ -54,6 +54,16 @@ export const PROPERTY_INFO = {
   facebookUrl: "https://www.facebook.com/profile.php?id=61595235995853",
 };
 
+export const SITE_IMAGE_DEFAULTS = {
+  logoImage: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205788/tidal-heaven/logo.jpg",
+  heroImage: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205779/tidal-heaven/destinations/mount-lavinia-beach.jpg",
+  hostImage: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205784/tidal-heaven/host-chanaka.jpg",
+  aboutImage1: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205782/tidal-heaven/exterior-entrance.jpg",
+  aboutImage2: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205765/tidal-heaven/beach-sign.jpg",
+};
+
+export type SiteImageField = keyof typeof SITE_IMAGE_DEFAULTS;
+
 export const USD_TO_LKR_RATE = 300;
 
 export function formatLkr(usd: number): string {
@@ -85,9 +95,9 @@ export const ROOMS: RoomOption[] = [
     sizeNote: "Full Apartment • Exclusive Access • 2 Bedrooms • Lounge & Kitchen",
     description:
       "The whole apartment is yours, for up to 4 guests. Includes two Super King bedrooms, AC, a lounge and sitting area, a work desk, a clean kitchen and a hot water bathroom.",
-    image: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205789/tidal-heaven/lounge-workspace.jpg",
+    image: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205792/tidal-heaven/workspace-bar.jpg",
     gallery: [
-      "https://res.cloudinary.com/e45fjydn/image/upload/v1796205789/tidal-heaven/lounge-workspace.jpg",
+      "https://res.cloudinary.com/e45fjydn/image/upload/v1796205792/tidal-heaven/workspace-bar.jpg",
       "https://res.cloudinary.com/e45fjydn/image/upload/v1796205768/tidal-heaven/bedroom-1-main.jpg",
       "https://res.cloudinary.com/e45fjydn/image/upload/v1796205771/tidal-heaven/bedroom-2-main.jpg",
       "https://res.cloudinary.com/e45fjydn/image/upload/v1796205786/tidal-heaven/kitchenette-window.jpg",
@@ -170,11 +180,6 @@ export const GALLERY_IMAGES = [
     category: "Bedrooms",
   },
   {
-    src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205789/tidal-heaven/lounge-workspace.jpg",
-    title: "Lounge & Work Bar",
-    category: "Living",
-  },
-  {
     src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205792/tidal-heaven/workspace-bar.jpg",
     title: "Dedicated Workspace",
     category: "Living",
@@ -213,11 +218,6 @@ export const GALLERY_IMAGES = [
     src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205760/tidal-heaven/balcony-nook.jpg",
     title: "Coffee & Bar Corner",
     category: "Living",
-  },
-  {
-    src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205787/tidal-heaven/led-mirror-hall.jpg",
-    title: "Hallway",
-    category: "Exterior",
   },
   {
     src: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205790/tidal-heaven/ocean-painting.jpg",

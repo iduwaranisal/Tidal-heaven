@@ -12,6 +12,7 @@ import {
   ArrowLeft,
   ShieldCheck,
   FileText,
+  CalendarOff,
 } from "lucide-react";
 import {
   AdminTab,
@@ -21,8 +22,10 @@ import {
   GalleryItem,
   DestinationItem,
   ReviewItem,
+  Closure,
 } from "@/components/admin/AdminTypes";
 import BookingsTab from "@/components/admin/BookingsTab";
+import AvailabilityTab from "@/components/admin/AvailabilityTab";
 import IcalSyncTab from "@/components/admin/IcalSyncTab";
 import RoomsPricingTab from "@/components/admin/RoomsPricingTab";
 import ImagesGalleryTab from "@/components/admin/ImagesGalleryTab";
@@ -49,6 +52,7 @@ export default function AdminPage() {
   const [gallery, setGallery] = useState<GalleryItem[]>([]);
   const [destinations, setDestinations] = useState<DestinationItem[]>([]);
   const [reviews, setReviews] = useState<ReviewItem[]>([]);
+  const [closures, setClosures] = useState<Closure[]>([]);
 
   const flash = (msg: string) => {
     setToast(msg);
@@ -64,6 +68,7 @@ export default function AdminPage() {
       setGallery(data.gallery || []);
       setDestinations(data.destinations || []);
       setReviews(data.reviews || []);
+      setClosures(data.blocks || []);
     } catch {
       flash("Error: Failed to load dashboard data");
     }
@@ -172,6 +177,7 @@ export default function AdminPage() {
 
   const navItems: Array<[AdminTab, string, typeof Calendar]> = [
     ["bookings", "Bookings", Calendar],
+    ["calendar", "Calendar & Closures", CalendarOff],
     ["ical", "iCal Sync", RefreshCw],
     ["rooms", "Rooms & Pricing", Settings],
     ["gallery", "Images & Gallery", ImageIcon],
@@ -248,6 +254,14 @@ export default function AdminPage() {
           {tab === "bookings" && (
             <BookingsTab bookings={bookings} onRefresh={loadAll} flash={flash} />
           )}
+          {tab === "calendar" && (
+            <AvailabilityTab
+              bookings={bookings}
+              closures={closures}
+              onRefresh={loadAll}
+              flash={flash}
+            />
+          )}
           {tab === "ical" && settings && (
             <IcalSyncTab
               settings={settings}
@@ -272,6 +286,7 @@ export default function AdminPage() {
               settings={settings}
               setSettings={setSettings}
               gallery={gallery}
+              setGallery={setGallery}
               onRefresh={loadAll}
               flash={flash}
             />

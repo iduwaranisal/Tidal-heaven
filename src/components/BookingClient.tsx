@@ -31,6 +31,13 @@ import {
   getBlockedDatesAction,
   createDirectBookingAction,
 } from "@/app/actions/public";
+import {
+  addDays,
+  firstBlockedNight,
+  isStayAvailable,
+  nightsBetween,
+  todayAtProperty,
+} from "@/lib/dates";
 
 const MONTHS = [
   "January",
@@ -47,13 +54,6 @@ const MONTHS = [
   "December",
 ];
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
-
-function toDateKey(d: Date): string {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
-}
 
 function formatReadableDate(dateStr: string): string {
   if (!dateStr) return "Select date";
@@ -73,6 +73,8 @@ function SingleCalendar({
   minDate,
   maxDate,
   blockedSet,
+  turnoverDate,
+  initialMonth,
   onSelect,
   accentColor = "ocean",
 }: {
@@ -82,19 +84,17 @@ function SingleCalendar({
   minDate: string;
   maxDate?: string;
   blockedSet?: Set<string>;
+  /** A booked or closed date that can still be used to check out. */
+  turnoverDate?: string;
+  /** "YYYY-MM" to open on; defaults to the selected date's month. */
+  initialMonth?: string;
   onSelect: (date: string) => void;
   accentColor?: "ocean" | "sand";
 }) {
-  const initialDate = useMemo(() => {
-    if (selectedDate) {
-      const [y, m] = selectedDate.split("-").map(Number);
-      return new Date(y, m - 1, 1);
-    }
-    const now = new Date();
-    return new Date(now.getFullYear(), now.getMonth(), 1);
-  }, [selectedDate]);
-
-  const [viewMonth, setViewMonth] = useState<Date>(initialDate);
+  const [viewMonth, setViewMonth] = useState<Date>(() => {
+    const [y, m] = (initialMonth || selectedDate).split("-").map(Number);
+    return new Date(y, m - 1, 1);
+  });
 
   const year = viewMonth.getFullYear();
   const month = viewMonth.getMonth();
@@ -170,7 +170,8 @@ function SingleCalendar({
           const dateKey = `${year}-${String(month + 1).padStart(2, "0")}-${String(
             day
           ).padStart(2, "0")}`;
-          const isBlocked = blockedSet?.has(dateKey) ?? false;
+          const isTurnover = dateKey === turnoverDate;
+          const isBlocked = !isTurnover && (blockedSet?.has(dateKey) ?? false);
           const isPastOrOut = dateKey < minDate || (maxDate ? dateKey > maxDate : false);
           const isDisabled = isBlocked || isPastOrOut;
           const isSelected = dateKey === selectedDate;
@@ -179,9 +180,16 @@ function SingleCalendar({
             <button
               key={dateKey}
               type="button"
+              data-date={dateKey}
               disabled={isDisabled}
               onClick={() => onSelect(dateKey)}
-              title={isBlocked ? "Booked / Unavailable" : undefined}
+              title={
+                isBlocked
+                  ? "Booked / Unavailable"
+                  : isTurnover
+                  ? "Check-out only"
+                  : undefined
+              }
               className={`h-10 rounded-lg text-sm font-medium transition-all ${
                 isBlocked
                   ? "bg-red-100 text-red-600 border border-red-300 line-through cursor-not-allowed"
@@ -189,6 +197,8 @@ function SingleCalendar({
                   ? selectedBg
                   : isDisabled
                   ? "text-gray-300 cursor-not-allowed"
+                  : isTurnover
+                  ? "text-[#0D3B52] border border-dashed border-[#B69156] hover:bg-[#E9D7BC]"
                   : "text-[#0D3B52] hover:bg-[#E9D7BC]"
               }`}
             >
@@ -206,39 +216,47 @@ function MobileRangeCalendar({
   checkOut,
   minDate,
   blockedSet,
-  onSelectRange,
+  onSelectCheckIn,
+  onSelectCheckOut,
 }: {
   checkIn: string;
   checkOut: string;
   minDate: string;
   blockedSet: Set<string>;
-  onSelectRange: (newCheckIn: string, newCheckOut?: string) => void;
+  onSelectCheckIn: (date: string) => void;
+  onSelectCheckOut: (date: string) => void;
 }) {
-  const initialDate = checkIn ? new Date(`${checkIn}T00:00:00`) : new Date();
-  const [viewYear, setViewYear] = useState(initialDate.getFullYear());
-  const [viewMonth, setViewMonth] = useState(initialDate.getMonth());
+  const [view, setView] = useState(() => checkIn.slice(0, 7));
+  const [viewYear, viewMonthNumber] = view.split("-").map(Number);
+  const viewMonth = viewMonthNumber - 1;
   const [pickingCheckOut, setPickingCheckOut] = useState(false);
 
   const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
   const firstDayOfWeek = new Date(viewYear, viewMonth, 1).getDay();
 
+  const choosingCheckOut =
+    pickingCheckOut && checkIn >= minDate && !blockedSet.has(checkIn);
+  // The latest possible check-out: the first booked or closed date.
+  const lastCheckOut = firstBlockedNight(blockedSet, checkIn);
+
+  const shiftMonth = (delta: number) => {
+    const next = new Date(Date.UTC(viewYear, viewMonth + delta, 1));
+    setView(next.toISOString().slice(0, 7));
+  };
+
   const handleDayClick = (dateStr: string) => {
-    if (blockedSet.has(dateStr)) return;
-    if (!pickingCheckOut || dateStr <= checkIn) {
-      onSelectRange(dateStr);
-      setPickingCheckOut(true);
-    } else {
-      // Prevent jumping over any blocked date
-      const hasBlockedBetween = Array.from(blockedSet).some(
-        (b) => b > checkIn && b < dateStr
-      );
-      if (hasBlockedBetween) {
-        onSelectRange(dateStr);
-        setPickingCheckOut(true);
-        return;
-      }
-      onSelectRange(checkIn, dateStr);
+    if (
+      choosingCheckOut &&
+      dateStr > checkIn &&
+      (!lastCheckOut || dateStr <= lastCheckOut)
+    ) {
+      onSelectCheckOut(dateStr);
       setPickingCheckOut(false);
+    } else if (!blockedSet.has(dateStr)) {
+      onSelectCheckIn(dateStr);
+      setPickingCheckOut(true);
+      // On the last day of a month, move on to where check-out can be tapped.
+      setView(addDays(dateStr, 1).slice(0, 7));
     }
   };
 
@@ -247,7 +265,7 @@ function MobileRangeCalendar({
       <div className="flex items-center justify-between mb-3">
         <div>
           <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9E7334]">
-            {pickingCheckOut ? "Step 2: Tap Check-Out Date" : "Step 1: Tap Check-In Date"}
+            {choosingCheckOut ? "Step 2: Tap Check-Out Date" : "Step 1: Tap Check-In Date"}
           </span>
           <h3 className="font-serif-display text-xl font-semibold text-[#0D3B52]">
             {MONTHS[viewMonth]} {viewYear}
@@ -256,14 +274,7 @@ function MobileRangeCalendar({
         <div className="flex items-center gap-1">
           <button
             type="button"
-            onClick={() => {
-              if (viewMonth === 0) {
-                setViewMonth(11);
-                setViewYear((y) => y - 1);
-              } else {
-                setViewMonth((m) => m - 1);
-              }
-            }}
+            onClick={() => shiftMonth(-1)}
             className="p-2 rounded-lg hover:bg-[#EFE2CC] text-[#0D3B52]"
             aria-label="Previous month"
           >
@@ -271,14 +282,7 @@ function MobileRangeCalendar({
           </button>
           <button
             type="button"
-            onClick={() => {
-              if (viewMonth === 11) {
-                setViewMonth(0);
-                setViewYear((y) => y + 1);
-              } else {
-                setViewMonth((m) => m + 1);
-              }
-            }}
+            onClick={() => shiftMonth(1)}
             className="p-2 rounded-lg hover:bg-[#EFE2CC] text-[#0D3B52]"
             aria-label="Next month"
           >
@@ -304,7 +308,9 @@ function MobileRangeCalendar({
           const dateStr = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-${String(
             day
           ).padStart(2, "0")}`;
-          const isBlocked = blockedSet.has(dateStr);
+          const isTurnover =
+            choosingCheckOut && dateStr === lastCheckOut && dateStr > checkIn;
+          const isBlocked = !isTurnover && blockedSet.has(dateStr);
           const isDisabled = isBlocked || dateStr < minDate;
           const isCheckIn = dateStr === checkIn;
           const isCheckOut = dateStr === checkOut;
@@ -314,9 +320,16 @@ function MobileRangeCalendar({
             <button
               key={dateStr}
               type="button"
+              data-date={dateStr}
               disabled={isDisabled}
               onClick={() => handleDayClick(dateStr)}
-              title={isBlocked ? "Booked / Unavailable" : undefined}
+              title={
+                isBlocked
+                  ? "Booked / Unavailable"
+                  : isTurnover
+                  ? "Check-out only"
+                  : undefined
+              }
               className={`h-9 rounded-lg text-xs font-medium transition-colors ${
                 isBlocked
                   ? "bg-red-100 text-red-600 border border-red-300 line-through cursor-not-allowed"
@@ -328,6 +341,8 @@ function MobileRangeCalendar({
                   ? "bg-[#B69156] text-white font-bold shadow-xs"
                   : isInRange
                   ? "bg-[#DFC89F]/55 text-[#0D3B52] font-semibold"
+                  : isTurnover
+                  ? "border border-dashed border-[#B69156] text-[#0D3B52]"
                   : "hover:bg-[#EFE2CC] text-[#0D3B52]"
               }`}
             >
@@ -352,24 +367,26 @@ function BookingContent({
   const defaultRoomId =
     ROOMS.find((r) => r.id === initialRoomParam)?.id ?? ROOMS[0].id;
 
-  const today = useMemo(() => new Date(), []);
-  const todayStr = useMemo(() => toDateKey(today), [today]);
+  const todayStr = useMemo(() => todayAtProperty(), []);
 
-  const defaultCheckIn = useMemo(() => {
-    const d = new Date(today);
-    d.setDate(d.getDate() + 2);
-    return toDateKey(d);
-  }, [today]);
-
-  const defaultCheckOut = useMemo(() => {
-    const d = new Date(today);
-    d.setDate(d.getDate() + 5);
-    return toDateKey(d);
-  }, [today]);
+  // Open on the first free stay from the day after tomorrow.
+  const [initialStay] = useState(() => {
+    const blocked = new Set(initialBlockedByRoom[defaultRoomId] || []);
+    let start = addDays(todayStr, 2);
+    while (blocked.has(start)) start = addDays(start, 1);
+    const preferredEnd = addDays(start, 3);
+    const nextBlocked = firstBlockedNight(blocked, start);
+    return {
+      checkIn: start,
+      checkOut: nextBlocked && nextBlocked < preferredEnd ? nextBlocked : preferredEnd,
+    };
+  });
 
   const [selectedRoomId, setSelectedRoomId] = useState(defaultRoomId);
-  const [checkIn, setCheckIn] = useState(defaultCheckIn);
-  const [checkOut, setCheckOut] = useState(defaultCheckOut);
+  const [checkIn, setCheckIn] = useState(initialStay.checkIn);
+  const [checkOut, setCheckOut] = useState(initialStay.checkOut);
+  // Bumped on every check-in choice so the check-out calendar jumps to it.
+  const [checkInPicks, setCheckInPicks] = useState(0);
   const [guests, setGuests] = useState(2);
   const [guestName, setGuestName] = useState("");
   const [guestPhone, setGuestPhone] = useState("");
@@ -434,39 +451,43 @@ function BookingContent({
 
   const blockedSet = useMemo(() => new Set(blockedDates), [blockedDates]);
 
-  const maxCheckOut = useMemo(() => {
-    const nextBlocked = blockedDates.find((d) => d > checkIn);
-    return nextBlocked;
-  }, [blockedDates, checkIn]);
+  const lastCheckOut = useMemo(
+    () => firstBlockedNight(blockedSet, checkIn),
+    [blockedSet, checkIn]
+  );
+  const minCheckOut = addDays(checkIn, 1);
+  const nights = Math.max(0, nightsBetween(checkIn, checkOut));
 
-  const minCheckOut = useMemo(() => {
-    if (!checkIn) return todayStr;
-    const [y, m, d] = checkIn.split("-").map(Number);
-    const nextDay = new Date(y, m - 1, d + 1);
-    return toDateKey(nextDay);
-  }, [checkIn, todayStr]);
+  const stayProblem =
+    checkIn < todayStr
+      ? "The check-in date has passed. Please pick new dates."
+      : !isStayAvailable(checkIn, checkOut, blockedSet)
+      ? `These dates are not available for ${selectedRoom.name}. Please pick new dates.`
+      : "";
 
-  const nights = useMemo(() => {
-    if (!checkIn || !checkOut) return 0;
-    const [y1, m1, d1] = checkIn.split("-").map(Number);
-    const [y2, m2, d2] = checkOut.split("-").map(Number);
-    const diff =
-      new Date(y2, m2 - 1, d2).getTime() - new Date(y1, m1 - 1, d1).getTime();
-    return Math.max(0, Math.round(diff / (1000 * 60 * 60 * 24)));
-  }, [checkIn, checkOut]);
+  const resetFeedback = () => {
+    setSubmitted(false);
+    setBookingError("");
+  };
 
   const handleCheckInChange = (newCheckIn: string) => {
+    resetFeedback();
     setCheckIn(newCheckIn);
-    if (checkOut <= newCheckIn) {
-      const [y, m, d] = newCheckIn.split("-").map(Number);
-      const next = new Date(y, m - 1, d + 1);
-      setCheckOut(toDateKey(next));
+    setCheckInPicks((n) => n + 1);
+    if (!isStayAvailable(newCheckIn, checkOut, blockedSet)) {
+      setCheckOut(addDays(newCheckIn, 1));
     }
   };
 
+  const handleCheckOutChange = (newCheckOut: string) => {
+    resetFeedback();
+    setCheckOut(newCheckOut);
+  };
+
   const handleRoomSelect = (roomId: string) => {
+    resetFeedback();
     setSelectedRoomId(roomId);
-    const room = ROOMS.find((r) => r.id === roomId);
+    const room = rooms.find((r) => r.id === roomId);
     if (room && guests > room.maxGuests) {
       setGuests(room.maxGuests);
     }
@@ -527,6 +548,7 @@ function BookingContent({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (stayProblem) return;
     setBookingError("");
     setSubmitting(true);
     try {
@@ -544,6 +566,9 @@ function BookingContent({
       });
       if (!data.ok) {
         setBookingError(data.error || "Unable to complete booking.");
+        // Someone else may have taken these dates: refresh the calendar.
+        const dates = await getBlockedDatesAction(selectedRoom.id);
+        setBlockedByRoom((prev) => ({ ...prev, [selectedRoom.id]: dates }));
         return;
       }
       setSubmitted(true);
@@ -661,10 +686,8 @@ function BookingContent({
                 checkOut={checkOut}
                 minDate={todayStr}
                 blockedSet={blockedSet}
-                onSelectRange={(newIn, newOut) => {
-                  handleCheckInChange(newIn);
-                  if (newOut) setCheckOut(newOut);
-                }}
+                onSelectCheckIn={handleCheckInChange}
+                onSelectCheckOut={handleCheckOutChange}
               />
             </div>
 
@@ -680,13 +703,18 @@ function BookingContent({
                 accentColor="ocean"
               />
               <SingleCalendar
+                key={`${checkIn}:${checkInPicks}`}
+                initialMonth={minCheckOut.slice(0, 7)}
                 title="Check-Out Date"
                 subtitle="Departure Calendar (By 11:00 AM)"
                 selectedDate={checkOut}
                 minDate={minCheckOut}
-                maxDate={maxCheckOut}
+                maxDate={lastCheckOut}
                 blockedSet={blockedSet}
-                onSelect={setCheckOut}
+                turnoverDate={
+                  lastCheckOut && lastCheckOut > checkIn ? lastCheckOut : undefined
+                }
+                onSelect={handleCheckOutChange}
                 accentColor="sand"
               />
             </div>
@@ -703,6 +731,10 @@ function BookingContent({
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-3.5 h-3.5 rounded bg-[#B69156] inline-block" />
                 Check-Out
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-3.5 h-3.5 rounded border border-dashed border-[#B69156] inline-block" />
+                Check-out only (next guest arrives that day)
               </span>
             </div>
           </div>
@@ -928,6 +960,15 @@ function BookingContent({
               </div>
             </div>
 
+            {stayProblem && !submitted && (
+              <div
+                role="alert"
+                className="p-3 rounded-xl bg-amber-500/20 border border-amber-300/40 text-xs text-amber-100"
+              >
+                {stayProblem}
+              </div>
+            )}
+
             {bookingError && (
               <div className="p-3 rounded-xl bg-red-500/20 border border-red-300/40 text-xs text-red-100">
                 {bookingError}
@@ -936,7 +977,7 @@ function BookingContent({
 
             <button
               type="submit"
-              disabled={submitting}
+              disabled={submitting || Boolean(stayProblem)}
               className="w-full py-3.5 px-6 rounded-xl bg-[#B69156] hover:bg-[#a37f46] disabled:opacity-60 text-white font-semibold text-sm transition-colors shadow-lg"
             >
               {submitting ? "Checking Availability..." : "Confirm Booking Request"}
@@ -948,7 +989,11 @@ function BookingContent({
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-[#156173] hover:bg-[#1b798f] text-white font-semibold text-sm transition-colors"
+              aria-disabled={Boolean(stayProblem)}
+              onClick={(e) => {
+                if (stayProblem) e.preventDefault();
+              }}
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-[#156173] hover:bg-[#1b798f] text-white font-semibold text-sm transition-colors aria-disabled:opacity-60 aria-disabled:cursor-not-allowed"
             >
               <MessageCircle className="w-4 h-4 text-[#DFC89F]" />
               Send via WhatsApp to {PROPERTY_INFO.hostName}

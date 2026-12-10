@@ -161,6 +161,10 @@ export default function HomeClient({
                 style={{ animationDelay: "160ms" }}
               >
                 {info.name}
+                <span className="sr-only">: </span>
+                <span className="mt-3 block text-balance text-2xl sm:text-3xl lg:text-4xl leading-tight tracking-normal">
+                  Apartment and Suites in Mount Lavinia
+                </span>
               </h1>
 
               {/* Line 3: Tagline */}

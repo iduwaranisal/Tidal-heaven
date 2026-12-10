@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { getDb } from "@/lib/db";
 import { ensureSeeded } from "@/lib/seed";
-import { getBlockedDatesForRoom, hasOverlappingBooking } from "@/lib/availability";
+import { getBlockedDatesForRoom, isRangeUnavailable } from "@/lib/availability";
+import { isDateKey, nightsBetween, todayAtProperty } from "@/lib/dates";
 import { sendBookingEmail } from "@/lib/mailer";
 import { LONG_STAY_DISCOUNTS, USD_TO_LKR_RATE } from "@/data/property";
 import { getCachedSiteData, normalizeAndDedupeReviews } from "@/lib/siteData";
@@ -52,19 +53,18 @@ export async function createDirectBookingAction(payload: {
     return { ok: false, error: "Missing required booking fields." };
   }
 
-  const start = new Date(`${checkIn}T00:00:00Z`);
-  const end = new Date(`${checkOut}T00:00:00Z`);
-  const nights = Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
-  if (Number.isNaN(nights) || nights <= 0) {
+  if (!isDateKey(checkIn) || !isDateKey(checkOut) || checkOut <= checkIn) {
     return { ok: false, error: "Check-out date must be after check-in date." };
   }
+  if (checkIn < todayAtProperty()) {
+    return { ok: false, error: "Check-in date cannot be in the past." };
+  }
+  const nights = nightsBetween(checkIn, checkOut);
 
-  const overlap = await hasOverlappingBooking(roomId, checkIn, checkOut);
-  if (overlap) {
+  if (await isRangeUnavailable(roomId, checkIn, checkOut)) {
     return {
       ok: false,
-      error:
-        "Selected dates overlap with an existing booking. Please choose different dates.",
+      error: "Some of these nights are not available. Please choose different dates.",
     };
   }
 

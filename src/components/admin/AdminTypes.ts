@@ -1,4 +1,4 @@
-export type AdminTab = "bookings" | "ical" | "rooms" | "gallery" | "places" | "content";
+export type AdminTab = "bookings" | "calendar" | "ical" | "rooms" | "gallery" | "places" | "content";
 
 export interface FaqEntry {
   question: string;
@@ -90,16 +90,12 @@ export interface ReviewItem {
   status?: string;
 }
 
-import { uploadImageAction } from "@/app/actions/admin";
-
-export async function uploadSectionImage(
-  file: File,
-  oldSrc?: string
-): Promise<string | null> {
-  const fd = new FormData();
-  fd.append("file", file);
-  fd.append("addToGallery", "false");
-  if (oldSrc) fd.append("oldSrc", oldSrc);
-  const res = await uploadImageAction(fd);
-  return res.ok && res.src ? res.src : null;
+export interface Closure {
+  _id: string;
+  roomId: string;
+  /** First closed night. */
+  startDate: string;
+  /** The day the room reopens (not itself closed). */
+  endDate: string;
+  reason?: string;
 }

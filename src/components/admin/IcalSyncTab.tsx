@@ -21,13 +21,34 @@ export default function IcalSyncTab({
   flash,
 }: IcalSyncTabProps) {
   const [icalDraft, setIcalDraft] = useState<Record<string, string>>({});
+  const [syncing, setSyncing] = useState(false);
+  const [failures, setFailures] = useState<
+    Array<{ roomId: string; url: string; reason: string }>
+  >([]);
   const origin = typeof window !== "undefined" ? window.location.origin : "";
 
   const syncAll = async () => {
-    await onSaveSettings();
-    const data = await syncIcalFeedsAction();
-    flash(`iCal Sync complete (${JSON.stringify(data.summary)})`);
-    onRefresh();
+    setSyncing(true);
+    setFailures([]);
+    try {
+      await onSaveSettings();
+      const data = await syncIcalFeedsAction();
+      const failed = data.summary.flatMap((s) =>
+        (s.errors ?? []).map((e) => ({ roomId: s.roomId, ...e }))
+      );
+      const imported = data.summary.reduce((total, s) => total + s.imported, 0);
+      setFailures(failed);
+      flash(
+        failed.length > 0
+          ? `Error: ${failed.length} calendar link(s) could not be read`
+          : `iCal sync complete: ${imported} reservation(s) imported`
+      );
+      onRefresh();
+    } catch {
+      flash("Error: iCal sync failed");
+    } finally {
+      setSyncing(false);
+    }
   };
 
   return (
@@ -154,12 +175,35 @@ export default function IcalSyncTab({
         );
       })}
 
+      {failures.length > 0 && (
+        <div
+          role="alert"
+          className="rounded-2xl border border-red-200 bg-red-50 p-4 text-xs text-red-800 space-y-2"
+        >
+          <p className="font-semibold text-sm">
+            Some links could not be read. Previously imported bookings for those
+            rooms were kept. Fix or remove the link, then sync again.
+          </p>
+          <ul className="space-y-1.5">
+            {failures.map((f) => (
+              <li key={`${f.roomId}-${f.url}`} className="break-all">
+                <span className="font-semibold">{f.roomId}</span>: {f.url} (
+                {f.reason})
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       <button
         onClick={syncAll}
-        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0D3B52] hover:bg-[#156173] text-white font-semibold text-sm shadow-sm transition-colors"
+        disabled={syncing}
+        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0D3B52] hover:bg-[#156173] disabled:opacity-60 text-white font-semibold text-sm shadow-sm transition-colors"
       >
-        <RefreshCw className="w-4 h-4 text-[#DFC89F]" />
-        Save &amp; Sync All iCal Feeds Now
+        <RefreshCw
+          className={`w-4 h-4 text-[#DFC89F] ${syncing ? "animate-spin" : ""}`}
+        />
+        {syncing ? "Syncing..." : <>Save &amp; Sync All iCal Feeds Now</>}
       </button>
     </div>
   );

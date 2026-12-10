@@ -6,7 +6,7 @@ import { Upload, Loader2 } from "lucide-react";
 interface ImageUploadButtonProps {
   onFileSelect: (file: File) => Promise<void> | void;
   title?: string;
-  variant?: "overlay" | "button";
+  variant?: "overlay" | "button" | "compact";
   disabled?: boolean;
   hasFile?: boolean;
 }
@@ -36,6 +36,7 @@ export default function ImageUploadButton({
   return (
     <>
       <input
+        aria-label={title}
         ref={inputRef}
         type="file"
         accept="image/*"
@@ -63,7 +64,9 @@ export default function ImageUploadButton({
           title={title}
           disabled={disabled || busy}
           onClick={() => inputRef.current?.click()}
-          className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-all shrink-0 ${
+          className={`${
+            variant === "compact" ? "w-8 h-8 rounded-lg" : "w-10 h-10 rounded-xl"
+          } border flex items-center justify-center transition-all shrink-0 ${
             hasFile
               ? "bg-emerald-50 border-emerald-400 text-emerald-700"
               : "bg-white border-[#DCCBB2] text-[#0D3B52] hover:bg-[#0D3B52] hover:text-white hover:border-[#0D3B52]"

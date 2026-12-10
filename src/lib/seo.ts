@@ -1,7 +1,6 @@
 import {
   FAQ_ITEMS,
   GALLERY_IMAGES,
-  GUEST_TESTIMONIALS,
   PROPERTY_INFO,
   ROOMS,
 } from "@/data/property";
@@ -16,7 +15,11 @@ export const DEFAULT_OG_IMAGE =
 export const LOGO_URL =
   "https://res.cloudinary.com/e45fjydn/image/upload/v1796205788/tidal-heaven/logo.jpg";
 
-export function buildHomeJsonLd() {
+/** Photos come from the database so replaced or deleted files are not listed. */
+export function buildHomeJsonLd(data: {
+  rooms?: Array<{ image?: string }>;
+  gallery?: Array<{ src?: string }>;
+}) {
   const websiteSchema = {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
@@ -31,13 +34,12 @@ export function buildHomeJsonLd() {
     },
   };
 
-  const reviewDates = ["2026-10-15", "2026-11-02", "2026-11-20"];
   const allImages = Array.from(
     new Set([
       DEFAULT_OG_IMAGE,
-      ...ROOMS.map((room) => room.image),
-      ...GALLERY_IMAGES.map((img) => img.src),
-    ])
+      ...(data.rooms?.length ? data.rooms : ROOMS).map((room) => room.image),
+      ...(data.gallery?.length ? data.gallery : GALLERY_IMAGES).map((img) => img.src),
+    ].filter(Boolean))
   );
 
   const lodgingSchema = {
@@ -110,27 +112,6 @@ export function buildHomeJsonLd() {
         { "@type": "LocationFeatureSpecification", name: "Free On-Site Parking", value: true },
       ],
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "5.0",
-      reviewCount: GUEST_TESTIMONIALS.length,
-      bestRating: "5",
-      worstRating: "1",
-    },
-    review: GUEST_TESTIMONIALS.map((t, idx) => ({
-      "@type": "Review",
-      datePublished: reviewDates[idx] || "2026-11-01",
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: "5",
-        bestRating: "5",
-      },
-      author: {
-        "@type": "Person",
-        name: t.author,
-      },
-      reviewBody: t.quote,
-    })),
   };
 
   const faqSchema = {

@@ -1,8 +1,9 @@
 "use client";
 
 import { DollarSign, BedDouble } from "lucide-react";
-import { Room, SiteSettings, uploadSectionImage } from "./AdminTypes";
+import { Room, SiteSettings } from "./AdminTypes";
 import ImageUploadButton from "./ImageUploadButton";
+import { uploadImage, errorMessage } from "./uploadImage";
 import { saveRoomAction } from "@/app/actions/admin";
 
 interface RoomsPricingTabProps {
@@ -123,13 +124,14 @@ export default function RoomsPricingTab({
                   variant="overlay"
                   title="Upload new room image"
                   onFileSelect={async (file) => {
-                    const newSrc = await uploadSectionImage(file, room.image);
-                    if (newSrc) {
-                      const updated = { ...room, image: newSrc };
+                    try {
+                      const updated = { ...room, image: await uploadImage(file) };
                       const next = [...rooms];
                       next[idx] = updated;
                       setRooms(next);
                       await saveRoom(updated);
+                    } catch (err) {
+                      flash(errorMessage(err));
                     }
                   }}
                 />

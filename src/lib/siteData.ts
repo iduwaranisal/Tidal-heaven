@@ -1,6 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { getDb } from "@/lib/db";
 import { ensureSeeded } from "@/lib/seed";
+import { SITE_IMAGE_DEFAULTS } from "@/data/property";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function serialize(doc: unknown): any {
@@ -48,21 +49,11 @@ export const getCachedSiteData = unstable_cache(
         ? {
             usdToLkrRate: settings.usdToLkrRate,
             longStayDiscounts: settings.longStayDiscounts,
-            heroImage:
-              settings.heroImage ||
-              "https://res.cloudinary.com/e45fjydn/image/upload/v1796205779/tidal-heaven/destinations/mount-lavinia-beach.jpg",
-            hostImage:
-              settings.hostImage ||
-              "https://res.cloudinary.com/e45fjydn/image/upload/v1796205784/tidal-heaven/host-chanaka.jpg",
-            logoImage:
-              settings.logoImage ||
-              "https://res.cloudinary.com/e45fjydn/image/upload/v1796205788/tidal-heaven/logo.jpg",
-            aboutImage1:
-              settings.aboutImage1 ||
-              "https://res.cloudinary.com/e45fjydn/image/upload/v1796205782/tidal-heaven/exterior-entrance.jpg",
-            aboutImage2:
-              settings.aboutImage2 ||
-              "https://res.cloudinary.com/e45fjydn/image/upload/v1796205765/tidal-heaven/beach-sign.jpg",
+            heroImage: settings.heroImage || SITE_IMAGE_DEFAULTS.heroImage,
+            hostImage: settings.hostImage || SITE_IMAGE_DEFAULTS.hostImage,
+            logoImage: settings.logoImage || SITE_IMAGE_DEFAULTS.logoImage,
+            aboutImage1: settings.aboutImage1 || SITE_IMAGE_DEFAULTS.aboutImage1,
+            aboutImage2: settings.aboutImage2 || SITE_IMAGE_DEFAULTS.aboutImage2,
             propertyInfo: settings.propertyInfo || null,
             faqs: settings.faqs || null,
           }
