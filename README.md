@@ -7,7 +7,7 @@ Built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS 4**, **Mong
 ## Features
 
 - **Public Pages (SSR & ISR)**
-  - `/` (`src/app/page.tsx`): Property showcase, rooms overview, photo gallery, guest stories/reviews, host details, FAQs, and contact section.
+  - `/` (`src/app/page.tsx`): Minimal two-line hero (`Tidal Heaven` + tagline), property showcase, rooms overview, photo gallery, guest stories/reviews, host details, FAQs, contact section, and footer (`Apartments and Suites in Mount Lavinia`).
   - `/booking` (`src/app/booking/page.tsx`): Interactive room selection, live availability calendar with blocked dates, turnover/same-day check-out & check-in support, and booking request submission.
   - `/places` (`src/app/places/page.tsx`): Nearby Mount Lavinia & Colombo attractions and guest stories.
 - **Admin Studio (`/admin`)**
@@ -19,7 +19,7 @@ Built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS 4**, **Mong
   - **Places & Reviews** (`PlacesReviewsTab`): Manage local destination guides and guest reviews.
   - **Site Content** (`SiteContentTab`): Customize property info, host profile, contact numbers, and FAQs.
 - **SEO & Metadata**
-  - Canonical metadata, `sitemap.xml` (`src/app/sitemap.ts`), `robots.txt` (`src/app/robots.ts`), `manifest.webmanifest` (`src/app/manifest.ts`), and JSON-LD structured data (`WebSite` and `VacationRental` schemas in `src/lib/seo.ts`).
+  - Canonical metadata (`src/app/layout.tsx`) targeting `"Apartments and Suites in Mount Lavinia"` in Meta Title and Meta Description, `sitemap.xml` (`src/app/sitemap.ts`), `robots.txt` (`src/app/robots.ts`), `manifest.webmanifest` (`src/app/manifest.ts`), and JSON-LD structured data (`WebSite` and `VacationRental` schemas in `src/lib/seo.ts`).
 
 ## Tech Stack
 
