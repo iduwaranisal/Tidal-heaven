@@ -91,6 +91,9 @@ export default function Footer({
               </p>
             </div>
           </div>
+          <p className="text-xs font-medium tracking-wide text-[#DFC89F]/95">
+            Apartments and Suites in Mount Lavinia
+          </p>
           <p className="text-sm text-white/75 leading-relaxed">
             A warm, peaceful coastal apartment in Mount Lavinia, 3 minutes from
             the beach and steps from Galle Road.

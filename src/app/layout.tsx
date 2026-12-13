@@ -25,11 +25,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   title: {
-    default: "Tidal Heaven | Coastal Apartment & Super King Suites in Mount Lavinia",
+    default: "Tidal Heaven | Coastal Apartments and Suites in Mount Lavinia",
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Where Cosy Meets the Coast. Book directly at Tidal Heaven, 2B Peiris Road, Mount Lavinia, Sri Lanka. 3 minutes from Mount Lavinia Beach with Super King beds, SLT Fiber 5G Wi-Fi, workspace, and free parking.",
+    "Where Cosy Meets the Coast. Apartments and Suites in Mount Lavinia, Sri Lanka — book directly at Tidal Heaven, 2B Peiris Road, 3 minutes from Mount Lavinia Beach with Super King beds, SLT Fiber 5G Wi-Fi, workspace, and free parking.",
   keywords: [
     "Tidal Heaven",
     "Tidal Heaven Mount Lavinia",
@@ -52,9 +52,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Tidal Heaven | Coastal Apartment & Super King Suites in Mount Lavinia",
+    title: "Tidal Heaven | Coastal Apartments and Suites in Mount Lavinia",
     description:
-      "Where Cosy Meets the Coast. Stay 3 minutes from Mount Lavinia Beach with Super King beds, SLT Fiber 5G, dedicated workspace, and direct booking rates.",
+      "Where Cosy Meets the Coast. Apartments and Suites in Mount Lavinia — stay 3 minutes from Mount Lavinia Beach with Super King beds, SLT Fiber 5G, dedicated workspace, and direct booking rates.",
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -66,9 +66,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tidal Heaven | Coastal Apartment & Super King Suites in Mount Lavinia",
+    title: "Tidal Heaven | Coastal Apartments and Suites in Mount Lavinia",
     description:
-      "Where Cosy Meets the Coast. Stay 3 minutes from Mount Lavinia Beach in Sri Lanka with Super King beds and SLT Fiber 5G.",
+      "Where Cosy Meets the Coast. Apartments and Suites in Mount Lavinia, Sri Lanka — stay 3 minutes from Mount Lavinia Beach with Super King beds and SLT Fiber 5G.",
     images: [DEFAULT_OG_IMAGE],
   },
   robots: {
