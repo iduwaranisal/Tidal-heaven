@@ -24,6 +24,7 @@ import {
   PROPERTY_INFO,
   LONG_STAY_DISCOUNTS,
   USD_TO_LKR_RATE,
+  formatLkr as formatLkrWithRate,
   RoomOption,
 } from "@/data/property";
 import {
@@ -411,7 +412,7 @@ function BookingContent({
   );
 
   const formatLkr = useCallback(
-    (usd: number) => `LKR ${Math.round(usd * usdToLkrRate).toLocaleString("en-US")}`,
+    (usd: number) => formatLkrWithRate(usd, usdToLkrRate),
     [usdToLkrRate]
   );
 
@@ -503,7 +504,7 @@ function BookingContent({
 
     return [
       `Hello ${PROPERTY_INFO.hostName}! I would like to book *Tidal Heaven @ Mount Lavinia*:`,
-      `• Option: ${selectedRoom.name} ($${selectedRoom.priceUsd} USD/night)`,
+      `• Option: ${selectedRoom.name} ($${selectedRoom.priceUsd} USD / ${formatLkr(selectedRoom.priceUsd)} per night)`,
       `• Check-In: ${formatReadableDate(checkIn)}`,
       `• Check-Out: ${formatReadableDate(checkOut)} (${nights} night${
         nights === 1 ? "" : "s"
@@ -631,9 +632,17 @@ function BookingContent({
                         fill
                         className="object-cover"
                       />
-                      <span className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#B69156] text-white text-xs font-bold shadow-sm">
-                        ${room.priceUsd} / night
-                      </span>
+                      <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#B69156] text-white text-xs font-bold shadow-sm text-right leading-tight">
+                        <div>
+                          ${room.priceUsd}{" "}
+                          <span className="text-[10px] font-normal text-white/90">
+                            / night
+                          </span>
+                        </div>
+                        <div className="text-[10px] font-medium text-[#FFF5E1]">
+                          {formatLkr(room.priceUsd)}
+                        </div>
+                      </div>
                     </div>
                     <div className="p-4 flex-1 flex flex-col justify-between">
                       <div>

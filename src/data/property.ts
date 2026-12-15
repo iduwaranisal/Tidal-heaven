@@ -66,8 +66,9 @@ export type SiteImageField = keyof typeof SITE_IMAGE_DEFAULTS;
 
 export const USD_TO_LKR_RATE = 300;
 
-export function formatLkr(usd: number): string {
-  return `LKR ${Math.round(usd * USD_TO_LKR_RATE).toLocaleString("en-US")}`;
+export function formatLkr(usd: number, rate: number = USD_TO_LKR_RATE): string {
+  const safeRate = Number.isFinite(rate) && rate > 0 ? rate : USD_TO_LKR_RATE;
+  return `LKR ${Math.round(usd * safeRate).toLocaleString("en-US")}`;
 }
 
 export const LONG_STAY_DISCOUNTS = [

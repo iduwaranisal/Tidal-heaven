@@ -6,7 +6,13 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { ALL_DESTINATIONS, PROPERTY_INFO, DestinationItem } from "@/data/property";
+import {
+  ALL_DESTINATIONS,
+  PROPERTY_INFO,
+  USD_TO_LKR_RATE,
+  formatLkr,
+  DestinationItem,
+} from "@/data/property";
 import { getSiteDataAction } from "@/app/actions/public";
 
 export default function PlacesClient({
@@ -19,6 +25,12 @@ export default function PlacesClient({
       ? initialData.destinations
       : ALL_DESTINATIONS
   );
+  const usdToLkrRate = initialData?.settings?.usdToLkrRate || USD_TO_LKR_RATE;
+  const rooms: Array<{ priceUsd: number }> = Array.isArray(initialData?.rooms)
+    ? initialData.rooms
+    : [];
+  const minPriceUsd =
+    rooms.length > 0 ? Math.min(...rooms.map((r) => r.priceUsd)) : 30;
   return (
     <div className="min-h-screen flex flex-col bg-[#F2E5D0]">
       <Navbar initialLogo={initialData?.settings?.logoImage} />
@@ -100,8 +112,8 @@ export default function PlacesClient({
                 Ready to explore Mount Lavinia?
               </h2>
               <p className="text-sm text-white/80 mt-1">
-                Book your stay at {PROPERTY_INFO.name}, starting at $30 USD per
-                night.
+                Book your stay at {PROPERTY_INFO.name}, starting at ${minPriceUsd} USD (
+                {formatLkr(minPriceUsd, usdToLkrRate)}) per night.
               </p>
             </div>
             <Link

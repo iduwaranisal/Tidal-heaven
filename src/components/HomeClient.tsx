@@ -45,6 +45,7 @@ import {
   TOURISM_DESTINATIONS,
   LONG_STAY_DISCOUNTS,
   USD_TO_LKR_RATE,
+  formatLkr,
   RoomOption,
   DestinationItem,
 } from "@/data/property";
@@ -105,8 +106,9 @@ export default function HomeClient({
     }
   );
 
-  const toLkr = (usd: number) =>
-    `LKR ${Math.round(usd * usdToLkrRate).toLocaleString("en-US")}`;
+  const toLkr = (usd: number) => formatLkr(usd, usdToLkrRate);
+  const minPriceUsd =
+    rooms.length > 0 ? Math.min(...rooms.map((r) => r.priceUsd)) : 30;
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden bg-[#F2E5D0]">
@@ -882,7 +884,7 @@ export default function HomeClient({
             {info.name}
           </p>
           <p className="text-[11px] text-[#4E4337] mt-0.5">
-            From $30 / night • 3 min to Beach
+            From ${minPriceUsd} ({toLkr(minPriceUsd)}) / night • 3 min to Beach
           </p>
         </div>
         <Link
