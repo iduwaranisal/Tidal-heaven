@@ -71,14 +71,59 @@ export function formatLkr(usd: number, rate: number = USD_TO_LKR_RATE): string {
   return `LKR ${Math.round(usd * safeRate).toLocaleString("en-US")}`;
 }
 
-export const LONG_STAY_DISCOUNTS = [
-  { minNights: 30, percent: 20, label: "Monthly Stay (30+ nights)" },
-  { minNights: 10, percent: 12, label: "Extended Stay (10+ nights)" },
-  { minNights: 7, percent: 10, label: "Weekly Stay (7+ nights)" },
+export interface LongStayDiscountTier {
+  minNights: number;
+  percent: number;
+  label: string;
+  /** Room IDs this discount applies to. Empty or undefined means all rooms & full apartment. */
+  roomIds?: string[];
+}
+
+export const LONG_STAY_DISCOUNTS: LongStayDiscountTier[] = [
+  { minNights: 30, percent: 20, label: "Monthly Stay (30+ nights)", roomIds: [] },
+  { minNights: 10, percent: 12, label: "Extended Stay (10+ nights)", roomIds: [] },
+  { minNights: 7, percent: 10, label: "Weekly Stay (7+ nights)", roomIds: [] },
 ];
 
-export function getLongStayDiscount(nights: number) {
-  return LONG_STAY_DISCOUNTS.find((tier) => nights >= tier.minNights) ?? null;
+export function discountAppliesToRoom(
+  tier: LongStayDiscountTier,
+  roomId?: string
+): boolean {
+  if (!roomId || !tier.roomIds || tier.roomIds.length === 0) return true;
+  return tier.roomIds.includes(roomId);
+}
+
+export function getLongStayDiscount(
+  nights: number,
+  tiers: LongStayDiscountTier[] = LONG_STAY_DISCOUNTS,
+  roomId?: string
+): LongStayDiscountTier | null {
+  const sorted = [...tiers].sort((a, b) => b.minNights - a.minNights);
+  return (
+    sorted.find(
+      (tier) =>
+        nights >= tier.minNights &&
+        tier.percent > 0 &&
+        discountAppliesToRoom(tier, roomId)
+    ) ?? null
+  );
+}
+
+export function formatDiscountScope(
+  tier: LongStayDiscountTier,
+  rooms: Array<{ id: string; name: string }>
+): string {
+  if (
+    !tier.roomIds ||
+    tier.roomIds.length === 0 ||
+    tier.roomIds.length === rooms.length
+  ) {
+    return "All rooms & full apartment";
+  }
+  const names = tier.roomIds
+    .map((id) => rooms.find((r) => r.id === id)?.name)
+    .filter((name): name is string => Boolean(name));
+  return names.length > 0 ? names.join(", ") : "All rooms & full apartment";
 }
 
 export const SHARED_BATHROOM_NOTE =

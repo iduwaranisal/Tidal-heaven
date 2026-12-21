@@ -92,6 +92,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${cormorant.variable} ${jakarta.variable} scroll-smooth`}
     >
       <body className="relative min-h-screen flex flex-col bg-[#F2E5D0] text-[#123342] font-sans antialiased selection:bg-[#B68945] selection:text-white">

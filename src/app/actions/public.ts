@@ -6,7 +6,12 @@ import { ensureSeeded } from "@/lib/seed";
 import { getBlockedDatesForRoom, isRangeUnavailable } from "@/lib/availability";
 import { isDateKey, nightsBetween, todayAtProperty } from "@/lib/dates";
 import { sendBookingEmail } from "@/lib/mailer";
-import { LONG_STAY_DISCOUNTS, USD_TO_LKR_RATE } from "@/data/property";
+import {
+  LONG_STAY_DISCOUNTS,
+  USD_TO_LKR_RATE,
+  getLongStayDiscount,
+  type LongStayDiscountTier,
+} from "@/data/property";
 import { getCachedSiteData, normalizeAndDedupeReviews } from "@/lib/siteData";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -76,11 +81,10 @@ export async function createDirectBookingAction(payload: {
 
   const settings = await db.collection("settings").findOne({ key: "site_settings" });
   const usdToLkrRate: number = settings?.usdToLkrRate ?? USD_TO_LKR_RATE;
-  const tiers: Array<{ minNights: number; percent: number; label: string }> =
+  const tiers: LongStayDiscountTier[] =
     settings?.longStayDiscounts ?? LONG_STAY_DISCOUNTS;
 
-  const sortedTiers = [...tiers].sort((a, b) => b.minNights - a.minNights);
-  const discount = sortedTiers.find((t) => nights >= t.minNights) ?? null;
+  const discount = getLongStayDiscount(nights, tiers, roomId);
 
   const baseUsd = Number(room.priceUsd) * nights;
   const totalUsd = discount

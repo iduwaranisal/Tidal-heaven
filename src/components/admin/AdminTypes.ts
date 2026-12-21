@@ -49,9 +49,13 @@ export interface Room {
   highlights?: string[];
 }
 
+import type { LongStayDiscountTier } from "@/data/property";
+
+export type { LongStayDiscountTier };
+
 export interface SiteSettings {
   usdToLkrRate: number;
-  longStayDiscounts: Array<{ minNights: number; percent: number; label: string }>;
+  longStayDiscounts: LongStayDiscountTier[];
   hostEmail: string;
   heroImage?: string;
   hostImage?: string;

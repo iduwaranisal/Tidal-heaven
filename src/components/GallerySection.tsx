@@ -88,6 +88,7 @@ export default function GallerySection({
                   src={item.src}
                   alt={item.title}
                   fill
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                   className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0D3B52]/80 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-300" />
@@ -133,6 +134,7 @@ export default function GallerySection({
                 src={selectedImage.src}
                 alt={selectedImage.title}
                 fill
+                sizes="(max-width: 1024px) 100vw, 1024px"
                 className="object-contain"
               />
             </div>

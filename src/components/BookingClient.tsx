@@ -25,6 +25,7 @@ import {
   LONG_STAY_DISCOUNTS,
   USD_TO_LKR_RATE,
   formatLkr as formatLkrWithRate,
+  getLongStayDiscount as resolveLongStayDiscount,
   RoomOption,
 } from "@/data/property";
 import {
@@ -417,11 +418,8 @@ function BookingContent({
   );
 
   const getLongStayDiscount = useCallback(
-    (n: number) => {
-      const sorted = [...discounts].sort((a, b) => b.minNights - a.minNights);
-      return sorted.find((tier) => n >= tier.minNights) ?? null;
-    },
-    [discounts]
+    (n: number) => resolveLongStayDiscount(n, discounts, selectedRoomId),
+    [discounts, selectedRoomId]
   );
 
   const selectedRoom =
@@ -630,6 +628,7 @@ function BookingContent({
                         src={room.image}
                         alt={room.name}
                         fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
                         className="object-cover"
                       />
                       <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#B69156] text-white text-xs font-bold shadow-sm text-right leading-tight">

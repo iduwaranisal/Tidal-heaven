@@ -46,6 +46,8 @@ import {
   LONG_STAY_DISCOUNTS,
   USD_TO_LKR_RATE,
   formatLkr,
+  formatDiscountScope,
+  type LongStayDiscountTier,
   RoomOption,
   DestinationItem,
 } from "@/data/property";
@@ -65,7 +67,7 @@ export default function HomeClient({
       ? initialData.destinations
       : TOURISM_DESTINATIONS
   );
-  const [discounts] = useState(
+  const [discounts] = useState<LongStayDiscountTier[]>(
     initialData?.settings?.longStayDiscounts || LONG_STAY_DISCOUNTS
   );
   const [usdToLkrRate] = useState(
@@ -122,6 +124,7 @@ export default function HomeClient({
             alt="Mount Lavinia Beach near Tidal Heaven"
             fill
             priority
+            sizes="100vw"
             className="object-cover z-0 scale-105 transition-transform duration-[2000ms]"
           />
           <div className="absolute inset-0 z-10 bg-gradient-to-b from-[#082230]/40 via-[#082230]/20 to-[#082230]/45" />
@@ -280,6 +283,7 @@ export default function HomeClient({
                         src={room.image}
                         alt={`${room.name} at Tidal Heaven Mount Lavinia`}
                         fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover hover:scale-105 transition-transform duration-700 ease-out"
                       />
                       <div className="absolute top-3.5 left-3.5 px-3 py-1.5 rounded-full bg-[#0D3B52]/90 backdrop-blur-xs text-white text-xs font-semibold flex items-center gap-1.5">
@@ -375,7 +379,14 @@ export default function HomeClient({
                     Staying 7+ nights, 10+ nights, or a month?
                   </h3>
                   <p className="text-xs sm:text-sm text-[#DCE9EE] mt-1">
-                    Enjoy automatic long-stay discounts on all rooms and the full apartment.
+                    {discounts.every(
+                      (tier) =>
+                        !tier.roomIds ||
+                        tier.roomIds.length === 0 ||
+                        tier.roomIds.length === rooms.length
+                    )
+                      ? "Enjoy automatic long-stay discounts on all rooms and the full apartment."
+                      : "Enjoy automatic long-stay discounts on selected rooms and apartment options."}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2.5">
@@ -384,8 +395,13 @@ export default function HomeClient({
                       key={tier.minNights}
                       className="px-3.5 py-2 rounded-xl bg-white/10 border border-[#DFC89F]/35 text-xs sm:text-sm"
                     >
-                      <span className="font-bold text-[#DFC89F]">{tier.percent}% OFF</span>{" "}
-                      <span className="text-white/90">{tier.minNights}+ nights</span>
+                      <div>
+                        <span className="font-bold text-[#DFC89F]">{tier.percent}% OFF</span>{" "}
+                        <span className="text-white/90">{tier.minNights}+ nights</span>
+                      </div>
+                      <div className="text-[10px] text-[#DCE9EE]/80 mt-0.5">
+                        {formatDiscountScope(tier, rooms)}
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -466,6 +482,7 @@ export default function HomeClient({
                   src={aboutImage1}
                   alt="Tidal Heaven Entrance"
                   fill
+                  sizes="(max-width: 640px) 50vw, 25vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
@@ -474,6 +491,7 @@ export default function HomeClient({
                   src={aboutImage2}
                   alt="Happiness is Barefoot on the Beach"
                   fill
+                  sizes="(max-width: 640px) 50vw, 25vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
@@ -510,6 +528,7 @@ export default function HomeClient({
                         src={dest.image}
                         alt={`${dest.name} near Tidal Heaven Mount Lavinia`}
                         fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0D3B52]/85 via-[#0D3B52]/20 to-transparent" />
@@ -685,6 +704,7 @@ export default function HomeClient({
                       src={hostImage}
                       alt={`Host ${PROPERTY_INFO.hostName}`}
                       fill
+                      sizes="176px"
                       className="object-cover"
                     />
                   </div>

@@ -1,7 +1,8 @@
 "use client";
 
-import { DollarSign, BedDouble } from "lucide-react";
+import { DollarSign, BedDouble, Check } from "lucide-react";
 import { Room, SiteSettings } from "./AdminTypes";
+import { formatDiscountScope } from "@/data/property";
 import ImageUploadButton from "./ImageUploadButton";
 import { uploadImage, errorMessage } from "./uploadImage";
 import { saveRoomAction } from "@/app/actions/admin";
@@ -75,27 +76,101 @@ export default function RoomsPricingTab({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {settings.longStayDiscounts.map((tier, idx) => (
-            <div
-              key={tier.minNights}
-              className="p-3.5 rounded-xl bg-[#FAF6F0] border border-[#E5D7C3]"
-            >
-              <div className="text-xs font-semibold text-[#0D3B52]">
-                {tier.minNights}+ Nights (% OFF)
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          {settings.longStayDiscounts.map((tier, idx) => {
+            const selectedIds = tier.roomIds ?? [];
+            const isAllSelected =
+              selectedIds.length === 0 || selectedIds.length === rooms.length;
+
+            const updateRoomIds = (nextIds: string[]) => {
+              const normalized =
+                nextIds.length === 0 || nextIds.length === rooms.length
+                  ? []
+                  : nextIds;
+              const next = [...settings.longStayDiscounts];
+              next[idx] = { ...tier, roomIds: normalized };
+              setSettings({ ...settings, longStayDiscounts: next });
+            };
+
+            const toggleRoom = (roomId: string) => {
+              if (isAllSelected) {
+                updateRoomIds([roomId]);
+                return;
+              }
+              if (selectedIds.includes(roomId)) {
+                updateRoomIds(selectedIds.filter((id) => id !== roomId));
+              } else {
+                updateRoomIds([...selectedIds, roomId]);
+              }
+            };
+
+            return (
+              <div
+                key={tier.minNights}
+                className="p-4 rounded-xl bg-[#FAF6F0] border border-[#E5D7C3] space-y-3"
+              >
+                <div>
+                  <div className="text-xs font-semibold text-[#0D3B52]">
+                    {tier.minNights}+ Nights (% OFF)
+                  </div>
+                  <input
+                    type="number"
+                    min={0}
+                    max={100}
+                    value={tier.percent}
+                    onChange={(e) => {
+                      const next = [...settings.longStayDiscounts];
+                      next[idx] = { ...tier, percent: Number(e.target.value) };
+                      setSettings({ ...settings, longStayDiscounts: next });
+                    }}
+                    className="mt-1.5 w-full px-3 py-1.5 rounded-lg bg-white border border-[#DCCBB2] text-sm focus:outline-none focus:border-[#0D3B52]"
+                  />
+                </div>
+
+                <div>
+                  <div className="text-[11px] font-semibold text-[#4B6875] mb-1.5">
+                    Apply discount to:
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => updateRoomIds([])}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
+                        isAllSelected
+                          ? "bg-[#0D3B52] text-white border-[#0D3B52]"
+                          : "bg-white text-[#4B6875] border-[#DCCBB2] hover:border-[#0D3B52]"
+                      }`}
+                    >
+                      {isAllSelected && <Check className="w-3 h-3" />}
+                      All Options
+                    </button>
+                    {rooms.map((room) => {
+                      const active =
+                        !isAllSelected && selectedIds.includes(room.id);
+                      return (
+                        <button
+                          key={room.id}
+                          type="button"
+                          onClick={() => toggleRoom(room.id)}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors ${
+                            active
+                              ? "bg-[#B69156] text-white border-[#B69156]"
+                              : "bg-white text-[#4B6875] border-[#DCCBB2] hover:border-[#B69156]"
+                          }`}
+                        >
+                          {active && <Check className="w-3 h-3" />}
+                          {room.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="text-[10px] text-[#5B727D] mt-1.5">
+                    Active for: {formatDiscountScope(tier, rooms)}
+                  </p>
+                </div>
               </div>
-              <input
-                type="number"
-                value={tier.percent}
-                onChange={(e) => {
-                  const next = [...settings.longStayDiscounts];
-                  next[idx] = { ...tier, percent: Number(e.target.value) };
-                  setSettings({ ...settings, longStayDiscounts: next });
-                }}
-                className="mt-1.5 w-full px-3 py-1.5 rounded-lg bg-white border border-[#DCCBB2] text-sm focus:outline-none focus:border-[#0D3B52]"
-              />
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <button
