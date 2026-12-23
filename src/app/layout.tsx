@@ -24,6 +24,14 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
+  alternates: {
+    types: {
+      "text/plain": [
+        { url: "/llms.txt", title: `${SITE_NAME} LLMs.txt` },
+        { url: "/llms-full.txt", title: `${SITE_NAME} Full Guide for AI` },
+      ],
+    },
+  },
   title: {
     default: "Tidal Heaven | Coastal Apartments and Suites in Mount Lavinia",
     template: `%s | ${SITE_NAME}`,

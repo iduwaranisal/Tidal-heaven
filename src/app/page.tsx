@@ -3,7 +3,7 @@ import HomeClient from "@/components/HomeClient";
 import { getSiteDataAction } from "@/app/actions/public";
 import { buildHomeJsonLd } from "@/lib/seo";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },

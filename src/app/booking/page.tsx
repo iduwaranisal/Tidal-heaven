@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import BookingClient from "@/components/BookingClient";
 import { getSiteDataAction, getBlockedDatesAction } from "@/app/actions/public";
-import { buildBreadcrumbJsonLd, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
+import {
+  buildBookingJsonLd,
+  buildBreadcrumbJsonLd,
+  DEFAULT_OG_IMAGE,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -49,12 +55,21 @@ export default async function BookingPage() {
     { name: SITE_NAME, url: SITE_URL },
     { name: "Book Your Stay", url: `${SITE_URL}/booking` },
   ]);
+  const bookingJsonLd = buildBookingJsonLd(initialData?.rooms || []);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(bookingJsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <BookingClient
         initialData={initialData}

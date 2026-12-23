@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect, useCallback, Suspense } from "react";
+import { useState, useMemo, useEffect, useCallback, useRef, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -450,7 +450,14 @@ function BookingContent({
     [blockedByRoom, selectedRoomId]
   );
 
+  const skippedInitialFetchRef = useRef(false);
   useEffect(() => {
+    // SSR already loaded blocked dates for all rooms via initialBlockedByRoom.
+    if (!skippedInitialFetchRef.current && selectedRoomId in initialBlockedByRoom) {
+      skippedInitialFetchRef.current = true;
+      return;
+    }
+    skippedInitialFetchRef.current = true;
     let active = true;
     getBlockedDatesAction(selectedRoomId)
       .then((dates) => {
@@ -462,7 +469,7 @@ function BookingContent({
     return () => {
       active = false;
     };
-  }, [selectedRoomId]);
+  }, [selectedRoomId, initialBlockedByRoom]);
 
   const blockedSet = useMemo(() => new Set(blockedDates), [blockedDates]);
 
