@@ -98,6 +98,7 @@ function SingleCalendar({
     return new Date(y, m - 1, 1);
   });
 
+  const todayStr = todayAtProperty();
   const year = viewMonth.getFullYear();
   const month = viewMonth.getMonth();
   const firstDayOfWeek = new Date(year, month, 1).getDay();
@@ -172,11 +173,14 @@ function SingleCalendar({
           const dateKey = `${year}-${String(month + 1).padStart(2, "0")}-${String(
             day
           ).padStart(2, "0")}`;
-          const isTurnover = dateKey === turnoverDate;
-          const isBlocked = !isTurnover && (blockedSet?.has(dateKey) ?? false);
-          const isPastOrOut = dateKey < minDate || (maxDate ? dateKey > maxDate : false);
+          const isPast = dateKey < todayStr;
+          const isTurnover = !isPast && dateKey === turnoverDate;
+          const isBlocked =
+            !isPast && !isTurnover && (blockedSet?.has(dateKey) ?? false);
+          const isPastOrOut =
+            isPast || dateKey < minDate || (maxDate ? dateKey > maxDate : false);
           const isDisabled = isBlocked || isPastOrOut;
-          const isSelected = dateKey === selectedDate;
+          const isSelected = !isPast && dateKey === selectedDate;
 
           return (
             <button
@@ -184,16 +188,21 @@ function SingleCalendar({
               type="button"
               data-date={dateKey}
               disabled={isDisabled}
+              aria-hidden={isPast || undefined}
               onClick={() => onSelect(dateKey)}
               title={
-                isBlocked
+                isPast
+                  ? undefined
+                  : isBlocked
                   ? "Booked / Unavailable"
                   : isTurnover
                   ? "Check-out only"
                   : undefined
               }
               className={`h-10 rounded-lg text-sm font-medium transition-all ${
-                isBlocked
+                isPast
+                  ? "bg-[#0D3B52]/10 text-transparent select-none cursor-not-allowed"
+                  : isBlocked
                   ? "bg-red-100 text-red-600 border border-red-300 line-through cursor-not-allowed"
                   : isSelected
                   ? selectedBg
@@ -310,13 +319,15 @@ function MobileRangeCalendar({
           const dateStr = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-${String(
             day
           ).padStart(2, "0")}`;
+          const isPast = dateStr < minDate;
           const isTurnover =
-            choosingCheckOut && dateStr === lastCheckOut && dateStr > checkIn;
-          const isBlocked = !isTurnover && blockedSet.has(dateStr);
-          const isDisabled = isBlocked || dateStr < minDate;
-          const isCheckIn = dateStr === checkIn;
-          const isCheckOut = dateStr === checkOut;
-          const isInRange = checkIn && checkOut && dateStr > checkIn && dateStr < checkOut;
+            !isPast && choosingCheckOut && dateStr === lastCheckOut && dateStr > checkIn;
+          const isBlocked = !isPast && !isTurnover && blockedSet.has(dateStr);
+          const isDisabled = isBlocked || isPast;
+          const isCheckIn = !isPast && dateStr === checkIn;
+          const isCheckOut = !isPast && dateStr === checkOut;
+          const isInRange =
+            !isPast && checkIn && checkOut && dateStr > checkIn && dateStr < checkOut;
 
           return (
             <button
@@ -324,16 +335,21 @@ function MobileRangeCalendar({
               type="button"
               data-date={dateStr}
               disabled={isDisabled}
+              aria-hidden={isPast || undefined}
               onClick={() => handleDayClick(dateStr)}
               title={
-                isBlocked
+                isPast
+                  ? undefined
+                  : isBlocked
                   ? "Booked / Unavailable"
                   : isTurnover
                   ? "Check-out only"
                   : undefined
               }
               className={`h-9 rounded-lg text-xs font-medium transition-colors ${
-                isBlocked
+                isPast
+                  ? "bg-[#0D3B52]/10 text-transparent select-none cursor-not-allowed"
+                  : isBlocked
                   ? "bg-red-100 text-red-600 border border-red-300 line-through cursor-not-allowed"
                   : isDisabled
                   ? "text-[#4B6875]/35 cursor-not-allowed"

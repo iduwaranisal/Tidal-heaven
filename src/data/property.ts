@@ -37,7 +37,7 @@ export const PROPERTY_INFO = {
   hostName: "Chanaka",
   hostType: "Private Host",
   hostLanguages: "English, Sinhalese and Tamil",
-  hostBackground: "Frequent traveler who lived in the USA & Australia",
+  hostBackground: "World traveler who lived in the US and Australia",
   hostImage: "https://res.cloudinary.com/e45fjydn/image/upload/v1796205784/tidal-heaven/host-chanaka.jpg",
   hostBio:
     "Hi there! I'm Chanaka, and I'm excited to welcome you to Tidal Heaven in Mount Lavinia. Having lived in both the USA and Australia, I know what makes a stay feel easy and truly like home. I live right across the street, giving you full privacy to relax while knowing I'm just steps away for local beach tips, food spots or a quick fix.",

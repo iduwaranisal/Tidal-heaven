@@ -740,7 +740,7 @@ export default function HomeClient({
                     </div>
                     <div className="flex items-center gap-2 bg-[#EFE2CC] px-3.5 py-2.5 rounded-xl border border-[#D6BE99]">
                       <ShieldCheck className="w-4 h-4 text-[#9E7334] shrink-0" />
-                      <span>{PROPERTY_INFO.hostBackground}</span>
+                      <span>{info.hostBackground || PROPERTY_INFO.hostBackground}</span>
                     </div>
                     <div className="flex items-center gap-2 bg-[#EFE2CC] px-3.5 py-2.5 rounded-xl border border-[#D6BE99]">
                       <MessageCircle className="w-4 h-4 text-[#9E7334] shrink-0" />

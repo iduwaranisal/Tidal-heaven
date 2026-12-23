@@ -201,6 +201,19 @@ export default function SiteContentTab({
         </div>
 
         <div>
+          <label className="text-xs font-semibold text-[#4B6875]">
+            Host Background / Short Description
+          </label>
+          <input
+            type="text"
+            value={info.hostBackground || ""}
+            onChange={(e) => updateInfo({ hostBackground: e.target.value })}
+            placeholder="World traveler who lived in the US and Australia"
+            className="mt-1 w-full px-3.5 py-2.5 rounded-xl border border-[#DCCBB2] bg-[#FAF6F0] text-sm"
+          />
+        </div>
+
+        <div>
           <label className="text-xs font-semibold text-[#4B6875]">Host Bio</label>
           <textarea
             rows={3}
