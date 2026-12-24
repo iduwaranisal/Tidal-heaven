@@ -66,7 +66,7 @@ export default function Footer({
           raw: info.phone2.replace(/[^0-9]/g, ""),
         }
       : PROPERTY_INFO.phones[1],
-  ];
+  ].filter((p): p is { display: string; tel: string; raw: string } => Boolean(p));
 
   return (
     <footer className="bg-[#0D3B52] text-white/90 mt-auto pb-20 sm:pb-0">

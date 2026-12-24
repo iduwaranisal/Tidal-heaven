@@ -1040,7 +1040,7 @@ function BookingContent({
                   Thank you{guestName ? `, ${guestName}` : ""}! Click{" "}
                   <strong>Send via WhatsApp to {PROPERTY_INFO.hostName}</strong>{" "}
                   above for instant confirmation, or call{" "}
-                  <strong>+94 77 944 9555 / +94 77 369 9555</strong>.
+                  <strong>{PROPERTY_INFO.phones.map((p) => p.display).join(" / ")}</strong>.
                 </p>
               </div>
             )}

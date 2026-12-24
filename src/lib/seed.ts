@@ -43,7 +43,7 @@ export async function ensureSeeded() {
         hostLanguages: PROPERTY_INFO.hostLanguages,
         hostBackground: PROPERTY_INFO.hostBackground,
         phone1: PROPERTY_INFO.phones[0].display,
-        phone2: PROPERTY_INFO.phones[1].display,
+        phone2: PROPERTY_INFO.phones[1]?.display || "",
         wifiName: PROPERTY_INFO.wifiName,
         checkOutTime: PROPERTY_INFO.checkOutTime,
       },

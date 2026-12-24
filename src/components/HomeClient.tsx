@@ -102,7 +102,7 @@ export default function HomeClient({
       hostLanguages: PROPERTY_INFO.hostLanguages,
       hostBackground: PROPERTY_INFO.hostBackground,
       phone1: PROPERTY_INFO.phones[0].display,
-      phone2: PROPERTY_INFO.phones[1].display,
+      phone2: PROPERTY_INFO.phones[1]?.display || "",
       wifiName: PROPERTY_INFO.wifiName,
       checkOutTime: PROPERTY_INFO.checkOutTime,
     }
@@ -856,7 +856,7 @@ export default function HomeClient({
                     <div className="flex items-center gap-3">
                       <Phone className="w-5 h-5 text-[#DFC89F] shrink-0" />
                       <span>
-                        {info.hostName}: {info.phone1} / {info.phone2}
+                        {info.hostName}: {[info.phone1, info.phone2].filter(Boolean).join(" / ")}
                       </span>
                     </div>
                   </div>

@@ -42,8 +42,7 @@ export const PROPERTY_INFO = {
   hostBio:
     "Hi there! I'm Chanaka, and I'm excited to welcome you to Tidal Heaven in Mount Lavinia. Having lived in both the USA and Australia, I know what makes a stay feel easy and truly like home. I live right across the street, giving you full privacy to relax while knowing I'm just steps away for local beach tips, food spots or a quick fix.",
   phones: [
-    { display: "+94 77 944 9555", raw: "94779449555", tel: "+94779449555" },
-    { display: "+94 77 369 9555", raw: "94773699555", tel: "+94773699555" },
+    { display: "+94 70 303 9555", raw: "94703039555", tel: "+94703039555" },
   ],
   wifiName: "SLT fiber 5G",
   checkOutTime: "Strictly by 11:00 AM",
