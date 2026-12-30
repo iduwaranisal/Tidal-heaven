@@ -1,7 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { getDb } from "@/lib/db";
 import { ensureSeeded } from "@/lib/seed";
-import { SITE_IMAGE_DEFAULTS } from "@/data/property";
+import { SITE_IMAGE_DEFAULTS, sortRooms } from "@/data/property";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function serialize(doc: unknown): any {
@@ -44,7 +44,7 @@ export const getCachedSiteData = unstable_cache(
     ]);
 
     return serialize({
-      rooms,
+      rooms: sortRooms(rooms),
       settings: settings
         ? {
             usdToLkrRate: settings.usdToLkrRate,

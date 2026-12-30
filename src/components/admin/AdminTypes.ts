@@ -32,6 +32,7 @@ export interface Booking {
   guests: number;
   guestName: string;
   guestPhone: string;
+  specialNotes?: string;
   totalUsd: number;
   source: string;
   status: string;

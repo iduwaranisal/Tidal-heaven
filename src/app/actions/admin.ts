@@ -19,7 +19,14 @@ import { createUploadSignature, isUploadedImageUrl } from "@/lib/cloudinary";
 import { deleteUnusedImages, repointImage } from "@/lib/imageRefs";
 import { addDays, isDateKey, nightsBetween } from "@/lib/dates";
 import { ROOM_IDS } from "@/lib/roomConflicts";
-import { SITE_IMAGE_DEFAULTS } from "@/data/property";
+import {
+  LONG_STAY_DISCOUNTS,
+  SITE_IMAGE_DEFAULTS,
+  USD_TO_LKR_RATE,
+  getLongStayDiscount,
+  sortRooms,
+  type LongStayDiscountTier,
+} from "@/data/property";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function serialize(doc: unknown): any {
@@ -79,7 +86,7 @@ export async function getAdminDashboardDataAction() {
 
   return serialize({
     bookings,
-    rooms,
+    rooms: sortRooms(rooms),
     settings,
     gallery,
     destinations,
@@ -137,6 +144,81 @@ export async function createManualBookingAction(payload: {
     status: "confirmed",
     createdAt: new Date().toISOString(),
   });
+
+  revalidateAll();
+  return { ok: true };
+}
+
+export async function updateBookingAction(payload: {
+  id: string;
+  roomId: string;
+  checkIn: string;
+  checkOut: string;
+  guests: number;
+  guestName: string;
+  guestPhone?: string;
+  specialNotes?: string;
+}): Promise<{ ok: boolean; error?: string }> {
+  if (!(await isAdminAuthenticated())) return { ok: false, error: "Unauthorized" };
+  await ensureSeeded();
+
+  const { id, roomId, checkIn, checkOut, guests, guestName, guestPhone, specialNotes } =
+    payload;
+  if (!ObjectId.isValid(id)) return { ok: false, error: "Invalid booking ID." };
+  if (!roomId || !checkIn || !checkOut || !guestName.trim()) {
+    return { ok: false, error: "Missing required fields." };
+  }
+  if (!isDateKey(checkIn) || !isDateKey(checkOut) || checkOut <= checkIn) {
+    return { ok: false, error: "Check-out date must be after check-in date." };
+  }
+
+  const db = await getDb();
+  const existing = await db.collection("bookings").findOne({ _id: new ObjectId(id) });
+  if (!existing) return { ok: false, error: "Booking not found." };
+
+  if (existing.status !== "cancelled") {
+    if (await isRangeUnavailable(roomId, checkIn, checkOut, id)) {
+      return {
+        ok: false,
+        error:
+          "Dates overlap with another booking or closed dates (including apartment/room conflicts).",
+      };
+    }
+  }
+
+  const nights = nightsBetween(checkIn, checkOut);
+  const room = await db.collection("rooms").findOne({ id: roomId });
+  const settings = await db.collection("settings").findOne({ key: "site_settings" });
+  const rate: number = settings?.usdToLkrRate ?? USD_TO_LKR_RATE;
+  const tiers: LongStayDiscountTier[] =
+    settings?.longStayDiscounts ?? LONG_STAY_DISCOUNTS;
+  const discount = getLongStayDiscount(nights, tiers, roomId);
+  const baseUsd = room ? Number(room.priceUsd) * nights : Number(existing.totalUsd || 0);
+  const totalUsd = discount
+    ? Math.round(baseUsd * (1 - discount.percent / 100))
+    : baseUsd;
+  const totalLkr = Math.round(totalUsd * rate);
+
+  await db.collection("bookings").updateOne(
+    { _id: existing._id },
+    {
+      $set: {
+        roomId,
+        roomName: room?.name || roomId,
+        checkIn,
+        checkOut,
+        nights,
+        guests: Number(guests || 1),
+        guestName: guestName.trim(),
+        guestPhone: (guestPhone || "").trim(),
+        specialNotes: (specialNotes || "").trim(),
+        totalUsd,
+        totalLkr,
+        discountPercent: discount?.percent || 0,
+        updatedAt: new Date().toISOString(),
+      },
+    }
+  );
 
   revalidateAll();
   return { ok: true };

@@ -125,6 +125,25 @@ export function formatDiscountScope(
   return names.length > 0 ? names.join(", ") : "All rooms & full apartment";
 }
 
+export const ROOM_ORDER = [
+  "two-bedroom-full-apartment",
+  "superior-king-room-1",
+  "superior-king-room-2",
+] as const;
+
+export function sortRooms<T extends Record<string, unknown>>(rooms: T[]): T[] {
+  return [...rooms].sort((a, b) => {
+    const idA = typeof a.id === "string" ? a.id : "";
+    const idB = typeof b.id === "string" ? b.id : "";
+    const idxA = ROOM_ORDER.indexOf(idA as (typeof ROOM_ORDER)[number]);
+    const idxB = ROOM_ORDER.indexOf(idB as (typeof ROOM_ORDER)[number]);
+    const rankA = idxA === -1 ? ROOM_ORDER.length : idxA;
+    const rankB = idxB === -1 ? ROOM_ORDER.length : idxB;
+    if (rankA !== rankB) return rankA - rankB;
+    return String(a.name || "").localeCompare(String(b.name || ""));
+  });
+}
+
 export const SHARED_BATHROOM_NOTE =
   "Room 1 and Room 2 share one bathroom, but the Shower, Vanity Area and Toilet each have their own separate door and space. Up to 3 guests can use them at the same time with no waiting.";
 

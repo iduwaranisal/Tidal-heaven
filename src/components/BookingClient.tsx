@@ -78,6 +78,7 @@ function SingleCalendar({
   turnoverDate,
   initialMonth,
   onSelect,
+  onMonthChange,
   accentColor = "ocean",
 }: {
   title: string;
@@ -91,6 +92,7 @@ function SingleCalendar({
   /** "YYYY-MM" to open on; defaults to the selected date's month. */
   initialMonth?: string;
   onSelect: (date: string) => void;
+  onMonthChange?: (monthKey: string) => void;
   accentColor?: "ocean" | "sand";
 }) {
   const [viewMonth, setViewMonth] = useState<Date>(() => {
@@ -133,7 +135,13 @@ function SingleCalendar({
       <div className="flex items-center justify-between py-2 px-1 mb-3 border-b border-[#E2CEAD]">
         <button
           type="button"
-          onClick={() => setViewMonth(new Date(year, month - 1, 1))}
+          onClick={() => {
+            const next = new Date(year, month - 1, 1);
+            setViewMonth(next);
+            onMonthChange?.(
+              `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, "0")}`
+            );
+          }}
           className="p-1.5 rounded-lg hover:bg-[#E9D7BC] text-[#0D3B52]"
           aria-label="Previous month"
         >
@@ -144,7 +152,13 @@ function SingleCalendar({
         </span>
         <button
           type="button"
-          onClick={() => setViewMonth(new Date(year, month + 1, 1))}
+          onClick={() => {
+            const next = new Date(year, month + 1, 1);
+            setViewMonth(next);
+            onMonthChange?.(
+              `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, "0")}`
+            );
+          }}
           className="p-1.5 rounded-lg hover:bg-[#E9D7BC] text-[#0D3B52]"
           aria-label="Next month"
         >
@@ -403,8 +417,9 @@ function BookingContent({
   const [selectedRoomId, setSelectedRoomId] = useState(defaultRoomId);
   const [checkIn, setCheckIn] = useState(initialStay.checkIn);
   const [checkOut, setCheckOut] = useState(initialStay.checkOut);
-  // Bumped on every check-in choice so the check-out calendar jumps to it.
+  // Bumped on every check-in choice or browsed month so the check-out calendar follows.
   const [checkInPicks, setCheckInPicks] = useState(0);
+  const [checkOutMonth, setCheckOutMonth] = useState<string | null>(null);
   const [guests, setGuests] = useState(2);
   const [guestName, setGuestName] = useState("");
   const [guestPhone, setGuestPhone] = useState("");
@@ -495,10 +510,17 @@ function BookingContent({
   const handleCheckInChange = (newCheckIn: string) => {
     resetFeedback();
     setCheckIn(newCheckIn);
+    setCheckOutMonth(addDays(newCheckIn, 1).slice(0, 7));
     setCheckInPicks((n) => n + 1);
     if (!isStayAvailable(newCheckIn, checkOut, blockedSet)) {
       setCheckOut(addDays(newCheckIn, 1));
     }
+  };
+
+  const handleCheckInMonthChange = (monthKey: string) => {
+    const minMonth = minCheckOut.slice(0, 7);
+    setCheckOutMonth(monthKey >= minMonth ? monthKey : minMonth);
+    setCheckInPicks((n) => n + 1);
   };
 
   const handleCheckOutChange = (newCheckOut: string) => {
@@ -731,11 +753,12 @@ function BookingContent({
                 minDate={todayStr}
                 blockedSet={blockedSet}
                 onSelect={handleCheckInChange}
+                onMonthChange={handleCheckInMonthChange}
                 accentColor="ocean"
               />
               <SingleCalendar
-                key={`${checkIn}:${checkInPicks}`}
-                initialMonth={minCheckOut.slice(0, 7)}
+                key={`${checkIn}:${checkOutMonth || minCheckOut.slice(0, 7)}:${checkInPicks}`}
+                initialMonth={checkOutMonth || minCheckOut.slice(0, 7)}
                 title="Check-Out Date"
                 subtitle="Departure Calendar (By 11:00 AM)"
                 selectedDate={checkOut}

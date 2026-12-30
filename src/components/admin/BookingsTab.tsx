@@ -1,19 +1,35 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, CheckCircle2, XCircle, Trash2, CalendarCheck } from "lucide-react";
+import {
+  Plus,
+  CheckCircle2,
+  XCircle,
+  Trash2,
+  CalendarCheck,
+  Pencil,
+  X,
+} from "lucide-react";
 import { Booking } from "./AdminTypes";
 import {
   createManualBookingAction,
+  updateBookingAction,
   updateBookingStatusAction,
   deleteBookingAction,
 } from "@/app/actions/admin";
+import { nightsBetween } from "@/lib/dates";
 
 interface BookingsTabProps {
   bookings: Booking[];
   onRefresh: () => void;
   flash: (msg: string) => void;
 }
+
+const ROOM_OPTIONS = [
+  { id: "two-bedroom-full-apartment", label: "Full Apartment" },
+  { id: "superior-king-room-1", label: "Superior King Room 1" },
+  { id: "superior-king-room-2", label: "Superior King Room 2" },
+];
 
 export default function BookingsTab({
   bookings,
@@ -26,6 +42,19 @@ export default function BookingsTab({
   const [guestName, setGuestName] = useState("");
   const [guestPhone, setGuestPhone] = useState("");
   const [guests, setGuests] = useState(2);
+
+  // Edit booking modal state
+  const [editing, setEditing] = useState<{
+    id: string;
+    roomId: string;
+    checkIn: string;
+    checkOut: string;
+    guestName: string;
+    guestPhone: string;
+    guests: number;
+    specialNotes: string;
+  } | null>(null);
+  const [savingEdit, setSavingEdit] = useState(false);
 
   const confirmedCount = bookings.filter((b) => b.status === "confirmed").length;
   const pendingCount = bookings.filter((b) => b.status === "pending").length;
@@ -50,6 +79,46 @@ export default function BookingsTab({
     onRefresh();
   };
 
+  const openEdit = (b: Booking) => {
+    setEditing({
+      id: b._id,
+      roomId: b.roomId,
+      checkIn: b.checkIn,
+      checkOut: b.checkOut,
+      guestName: b.guestName,
+      guestPhone: b.guestPhone || "",
+      guests: b.guests || 1,
+      specialNotes: b.specialNotes || "",
+    });
+  };
+
+  const handleSaveEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editing) return;
+    setSavingEdit(true);
+    try {
+      const res = await updateBookingAction({
+        id: editing.id,
+        roomId: editing.roomId,
+        checkIn: editing.checkIn,
+        checkOut: editing.checkOut,
+        guestName: editing.guestName,
+        guestPhone: editing.guestPhone,
+        guests: editing.guests,
+        specialNotes: editing.specialNotes,
+      });
+      if (!res.ok) {
+        flash(`Error: ${res.error}`);
+        return;
+      }
+      flash("Booking updated!");
+      setEditing(null);
+      onRefresh();
+    } finally {
+      setSavingEdit(false);
+    }
+  };
+
   const updateStatus = async (id: string, status: "confirmed" | "cancelled") => {
     const label = status === "confirmed" ? "confirm/approve" : "cancel";
     if (!window.confirm(`Are you sure you want to ${label} this booking?`)) return;
@@ -66,6 +135,11 @@ export default function BookingsTab({
     flash("Booking deleted!");
     onRefresh();
   };
+
+  const editNights =
+    editing && editing.checkIn && editing.checkOut && editing.checkOut > editing.checkIn
+      ? nightsBetween(editing.checkIn, editing.checkOut)
+      : 0;
 
   return (
     <div className="space-y-6">
@@ -120,9 +194,11 @@ export default function BookingsTab({
             onChange={(e) => setRoomId(e.target.value)}
             className="px-3 py-2.5 rounded-xl border border-[#DCCBB2] bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#0D3B52]"
           >
-            <option value="two-bedroom-full-apartment">Full Apartment</option>
-            <option value="superior-king-room-1">Superior King Room 1</option>
-            <option value="superior-king-room-2">Superior King Room 2</option>
+            {ROOM_OPTIONS.map((opt) => (
+              <option key={opt.id} value={opt.id}>
+                {opt.label}
+              </option>
+            ))}
           </select>
           <input
             type="date"
@@ -219,6 +295,13 @@ export default function BookingsTab({
                   </td>
                   <td className="p-4 flex items-center gap-2">
                     <button
+                      onClick={() => openEdit(b)}
+                      title="Edit / Extend dates"
+                      className="p-1.5 rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200"
+                    >
+                      <Pencil className="w-4 h-4" />
+                    </button>
+                    <button
                       onClick={() => updateStatus(b._id, "confirmed")}
                       title="Confirm"
                       className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200"
@@ -253,6 +336,161 @@ export default function BookingsTab({
           </table>
         </div>
       </div>
+
+      {/* Edit Booking Modal */}
+      {editing && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => !savingEdit && setEditing(null)}
+        >
+          <form
+            onSubmit={handleSaveEdit}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg bg-white border border-[#E5D7C3] rounded-2xl p-6 shadow-xl space-y-4"
+          >
+            <div className="flex items-center justify-between border-b border-[#EDE3D4] pb-3">
+              <div>
+                <h3 className="font-serif-display text-xl font-semibold text-[#0D3B52]">
+                  Edit Booking
+                </h3>
+                <p className="text-xs text-[#5B727D]">
+                  Extend dates or update guest details without deleting the booking.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEditing(null)}
+                disabled={savingEdit}
+                className="p-1.5 rounded-lg text-[#5B727D] hover:bg-[#FAF6F0]"
+                aria-label="Close edit modal"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-semibold text-[#4B6875] mb-1">
+                  Room / Option
+                </label>
+                <select
+                  value={editing.roomId}
+                  onChange={(e) => setEditing({ ...editing, roomId: e.target.value })}
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#DCCBB2] bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#0D3B52]"
+                >
+                  {ROOM_OPTIONS.map((opt) => (
+                    <option key={opt.id} value={opt.id}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#4B6875] mb-1">
+                  Check-In Date
+                </label>
+                <input
+                  type="date"
+                  required
+                  value={editing.checkIn}
+                  onChange={(e) => setEditing({ ...editing, checkIn: e.target.value })}
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#DCCBB2] bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#0D3B52]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#4B6875] mb-1">
+                  Check-Out Date{" "}
+                  {editNights > 0 && (
+                    <span className="text-[#9E7334]">({editNights}n)</span>
+                  )}
+                </label>
+                <input
+                  type="date"
+                  required
+                  value={editing.checkOut}
+                  onChange={(e) => setEditing({ ...editing, checkOut: e.target.value })}
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#DCCBB2] bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#0D3B52]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#4B6875] mb-1">
+                  Guest Name
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={editing.guestName}
+                  onChange={(e) => setEditing({ ...editing, guestName: e.target.value })}
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#DCCBB2] bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#0D3B52]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#4B6875] mb-1">
+                  Phone / WhatsApp
+                </label>
+                <input
+                  type="text"
+                  value={editing.guestPhone}
+                  onChange={(e) => setEditing({ ...editing, guestPhone: e.target.value })}
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#DCCBB2] bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#0D3B52]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#4B6875] mb-1">
+                  Guests
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  max={6}
+                  value={editing.guests}
+                  onChange={(e) =>
+                    setEditing({ ...editing, guests: Number(e.target.value) })
+                  }
+                  className="w-full px-3 py-2.5 rounded-xl border border-[#DCCBB2] bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#0D3B52]"
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-semibold text-[#4B6875] mb-1">
+                  Notes (Optional)
+                </label>
+                <textarea
+                  rows={2}
+                  value={editing.specialNotes}
+                  onChange={(e) =>
+                    setEditing({ ...editing, specialNotes: e.target.value })
+                  }
+                  className="w-full px-3 py-2 rounded-xl border border-[#DCCBB2] bg-[#FAF6F0] text-sm focus:outline-none focus:border-[#0D3B52]"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#EDE3D4]">
+              <button
+                type="button"
+                onClick={() => setEditing(null)}
+                disabled={savingEdit}
+                className="px-4 py-2 rounded-xl border border-[#DCCBB2] text-[#4B6875] text-sm font-semibold hover:bg-[#FAF6F0]"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={savingEdit}
+                className="px-5 py-2 rounded-xl bg-[#0D3B52] hover:bg-[#156173] disabled:opacity-60 text-white text-sm font-semibold transition-colors"
+              >
+                {savingEdit ? "Saving..." : "Save Changes"}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }
